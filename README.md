@@ -34,7 +34,7 @@ The eZpedia-specific code lives in:
 | `extension/bcauthorconnect`, `bcfetchxml`, `wrapoperator`, `str_replace`, `changelog`, `bccontentdiffnotifications`, `bcsoapsearch`, `nusoap`, `nxc_social_networks` | Further extensions the live site runs |
 | `settings/override/*.example`, `settings/siteaccess/*/*.example` | The site settings, without secrets |
 
-The upstream README of the project this repository started from is kept as
+The stock README of Exponential, as a fresh Exponential 6.0.15 installation ships it, is kept as
 [README.default.md](README.default.md).
 
 ## Requirements
