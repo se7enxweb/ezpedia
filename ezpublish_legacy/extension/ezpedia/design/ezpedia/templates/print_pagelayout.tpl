@@ -21,7 +21,7 @@
 
 {* Main area START *}
 
-<div style="font-size:1.4em; margin-top: 10px; margin-bottom: 15px;"><a href="http://ezpedia.org" target="_self">eZpedia</a> : The Free eZ Publish CMS Documentation Encyclopedia</div>
+<div style="font-size:1.4em; margin-top: 10px; margin-bottom: 15px;"><a href="https://ezpedia.se7enx.com/" target="_self">eZpedia</a> : the community wiki of Exponential</div>
 
 {include uri="design:page_mainarea.tpl"}
 

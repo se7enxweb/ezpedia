@@ -8,8 +8,13 @@ AvailableCustomTags[]=updateddiscussions
 AvailableCustomTags[]=recentsubversion
 AvailableCustomTags[]=recentgit
 AvailableCustomTags[]=calendar
+# the main page's "Ecosystem" block: newest posts of the ecosystem's news and blogs (2026-12-13)
+AvailableCustomTags[]=ecosystemfeeds
+# the main page's book section: the offered eZpedia Book, its edition, version and address (2026-12-14)
+AvailableCustomTags[]=ezpediabook
 IsInline[opensearch]=true
 IsInline[articlecount]=true
+IsInline[ezpediabook]=true
 
 [opensearch]
 CustomAttributes[]

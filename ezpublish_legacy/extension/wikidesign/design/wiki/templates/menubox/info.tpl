@@ -1,3 +1,5 @@
+{* Object information of one node: renewed when the node or anything below it is published (perf 2026-12-02) *}
+{cache-block keys=array( 'ezpedia-info', $object.node_id, $object.modified_subnode ) expiry=86400}
 {* $object|attribute(show,1) *}
 <div class="menubox">
     <div class="menubox-title">{'Object information'|i18n('design/wiki/content/edit')}</div>
@@ -58,3 +60,5 @@
         *}
     </div>
 </div>
+
+{/cache-block}

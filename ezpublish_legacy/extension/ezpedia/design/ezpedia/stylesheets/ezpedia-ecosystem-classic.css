@@ -1,0 +1,32 @@
+/* Classic design: the main page's "Ecosystem" block (owner 2026-12-13; markup parts/ecosystem_feeds.tpl and
+   parts/ecosystem_row.tpl of design/ezpedia, custom tag <ecosystemfeeds>): the merged list of the newest posts, each
+   with its source chip. Light values only (Classic has no dark mode). Loaded in Classic only, through
+   [StylesheetSettings] CSSFileList (design.ini). */
+:root {
+    --ezp-eco-border: #dcdcdc;
+    --ezp-eco-muted: #5e5e5e;
+    --ezp-eco-text: #1f1f1f;
+    --ezp-eco-initial-ink: #ffffff;
+    --ezp-eco-chip-bg: #f2f2f2;
+    --ezp-eco-exponential-news: #f05a28;
+    --ezp-eco-exponential-blog: #4263eb;
+    --ezp-eco-share-blogs: #0ca678;
+    --ezp-eco-sevenx-blog: #ae3ec9;
+    --ezp-eco-sevenx-news: #1c7ed6;
+    --ezp-eco-the-sync: #e8590c;
+}
+.ezp-eco { margin: .25em 0 1em; }
+.ezp-eco .ezp-recent-list { margin: 0; padding: 0; list-style: none; }
+.ezp-eco-row { margin: 0; padding: .35em 0; border-top: 1px solid var(--ezp-eco-border); line-height: 1.35; }
+.ezp-eco-row:first-child { border-top: 0; }
+.ezp-eco .ezp-recent-link { font-weight: bold; }
+.ezp-eco .ezp-recent-meta { margin: .15em 0 0; color: var(--ezp-eco-muted); font-size: .85em; }
+.ezp-eco-chip { display: inline-block; margin-right: .5em; padding: 0 .5em 0 .1em; border-radius: 999px; background: var(--ezp-eco-chip-bg); color: var(--ezp-eco-text); text-decoration: none; white-space: nowrap; }
+.ezp-eco-chip:hover { text-decoration: underline; }
+.ezp-eco-initial { display: inline-block; width: 1.4em; height: 1.4em; margin-right: .3em; border-radius: 999px; background: var(--ezp-eco-muted); color: var(--ezp-eco-initial-ink); font-weight: bold; line-height: 1.4em; text-align: center; }
+.ezp-eco-c-exponential-news .ezp-eco-initial { background: var(--ezp-eco-exponential-news); }
+.ezp-eco-c-exponential-blog .ezp-eco-initial { background: var(--ezp-eco-exponential-blog); }
+.ezp-eco-c-share-blogs .ezp-eco-initial { background: var(--ezp-eco-share-blogs); }
+.ezp-eco-c-sevenx-blog .ezp-eco-initial { background: var(--ezp-eco-sevenx-blog); }
+.ezp-eco-c-sevenx-news .ezp-eco-initial { background: var(--ezp-eco-sevenx-news); }
+.ezp-eco-c-the-sync .ezp-eco-initial { background: var(--ezp-eco-the-sync); }

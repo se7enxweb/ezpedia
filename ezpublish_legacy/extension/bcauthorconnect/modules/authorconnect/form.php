@@ -96,13 +96,13 @@ if( $nodeObject )
 }
 
 if ( !$user )
-     return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );
+     return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
 
      // $object = $user->attribute( 'contentobject' );
      $object = $nodeObject;
 
 if ( !$object )
-     return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );
+     return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
 
         // $authorName = $object->attribute( 'name' );
         // $contentObjectID = $object->attribute( 'id' );
@@ -167,6 +167,6 @@ else {
 
 $Result['left_menu'] = 'design:authorconnect/left_info.tpl';
 $Result['path'] = array( array( 'url' => false,
-                                'text' => ezi18n( 'extension/authorconnect', 'Contact ' ) . $authorName ) );
+                                'text' => ezpI18n::tr( 'extension/authorconnect', 'Contact ' ) . $authorName ) );
 
 ?>

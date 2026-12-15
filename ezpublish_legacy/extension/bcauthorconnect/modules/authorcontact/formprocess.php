@@ -55,7 +55,7 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $name == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/authorcontact', 'Name' ), 'description' => ezi18n( 'extension/authorcontact', 'Input required.' ) );
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/authorcontact', 'Name' ), 'description' => ezpI18n::tr( 'extension/authorcontact', 'Input required.' ) );
 		}
 		else 
 		{
@@ -70,14 +70,14 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $email == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/authorcontact', 'E-mail' ), 'description' => ezi18n( 'extension/authorcontact', 'Input required.' ) );
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/authorcontact', 'E-mail' ), 'description' => ezpI18n::tr( 'extension/authorcontact', 'Input required.' ) );
 		}
 		else 
 		{
 			if ( !eZMail::validate( $email ) )
 			{
 				$validation['processed'] = true;
-				$validation['attributes'][] = array( 'name' => ezi18n( 'extension/authorcontact', 'E-mail' ), 'description' => ezi18n( 'extension/authorcontact', 'Invalid address syntax.' ) );
+				$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/authorcontact', 'E-mail' ), 'description' => ezpI18n::tr( 'extension/authorcontact', 'Invalid address syntax.' ) );
 			}
 			
 			$parameters['email'] = $email;
@@ -91,7 +91,7 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $subject == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/authorcontact', 'Subject' ), 'description' => ezi18n( 'extension/authorcontact', 'Input required.' ) );			
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/authorcontact', 'Subject' ), 'description' => ezpI18n::tr( 'extension/authorcontact', 'Input required.' ) );			
 		}
 		else 
 		{
@@ -106,7 +106,7 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $message == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/authorcontact', 'Message' ), 'description' => ezi18n( 'extension/authorcontact', 'Input required.' ) );			
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/authorcontact', 'Message' ), 'description' => ezpI18n::tr( 'extension/authorcontact', 'Input required.' ) );			
 		}
 		else 
 		{
@@ -145,15 +145,21 @@ if ( $Module->isCurrentAction( 'Send' ) )
 	
 	$mail = new eZMail();
 	
-	$user = eZUser::fetch( $objectID );
+	$user = eZUser::fetch( (int)$objectID );
+	if ( !$user ) { $o = eZContentObject::fetch( (int)$objectID ); if ( $o ) { $user = eZUser::fetch( (int)$o->attribute( 'owner_id' ) ); } }
+	if ( !$user ) { eZDebug::writeError( "authorcontact: no receiver for object " . $objectID, __METHOD__ ); $tpl->setVariable( 'mail_result', false ); }
+	else {
 
 	$mail->setReceiver( $user->attribute( 'email' ) );
-	$mail->setSender( $email, $name );
+	$ini = eZINI::instance(); $siteSender = $ini->hasVariable( 'MailSettings', 'EmailSender' ) && $ini->variable( 'MailSettings', 'EmailSender' ) ? $ini->variable( 'MailSettings', 'EmailSender' ) : $ini->variable( 'MailSettings', 'AdminEmail' );
+	$mail->setSender( $siteSender, isset( $name ) && $name !== '' ? $name . ' via eZpedia' : 'eZpedia' );
+	$mail->setReplyTo( $email, isset( $name ) ? $name : '' );
 	$mail->setSubject( $subject );
 	$mail->setBody( $message );
 	$mailResult = eZMailTransport::send( $mail );
 
 	$tpl->setVariable( 'mail_result', $mailResult );
+	}
 }
 
 if ( $Module->isCurrentAction( 'Cancel' ) )
@@ -199,6 +205,6 @@ $Result = array();
 $Result['content'] = $tpl->fetch( 'design:authorcontact/formprocess.tpl' );
 $Result['left_menu'] = 'design:authorcontact/left_info.tpl';
 $Result['path'] = array( array( 'url' => false,
-                                'text' => ezi18n( 'extension/authorcontact', 'Thank you' ) ) );
+                                'text' => ezpI18n::tr( 'extension/authorcontact', 'Thank you' ) ) );
 
 ?>

@@ -37,7 +37,7 @@ class eZpediaSimpleOperators extends OWSimpleOperator
 	    $match = $splitTitle[1];
             $issue = substr( $match, 0, +$limit );
 
-	    if ( $issue != '' && count( $issue ) <= 5 && is_numeric( $issue ) ) {
+	    if ( $issue != '' && strlen( $issue ) <= 5 && is_numeric( $issue ) ) {
                // eZDebug::writeDebug( "wrap_operator: getIssueFromPubSVNCommitMessage, results: " . print_r( $issue, TRUE) );
                $ret = $issue;
 	    }
@@ -46,7 +46,7 @@ class eZpediaSimpleOperators extends OWSimpleOperator
 	    $match = $splitMessage[1];
     	    $issue = substr( $match, 0, +$limit );
 
-	    if ( $issue != '' && count( $issue ) <= 5 && is_numeric( $issue ) ) {
+	    if ( $issue != '' && strlen( $issue ) <= 5 && is_numeric( $issue ) ) {
                // eZDebug::writeDebug( "wrap_operator: getIssueFromPubSVNCommitMessage, results: " . print_r( $issue, TRUE) );
  	       $ret = $issue;
 	    }

@@ -58,7 +58,7 @@ function checkAll()
 <p>
     {"These are the current objects you are working on. The drafts are owned by you and can only be seen by you.
       You can either edit the drafts or remove them if you do not need them any more."|i18n("design/standard/content/view")|nl2br}
-    <p>As an eZ Publish best practice, it is best to keep your user free of unpublished drafts long term.</p>
+    <p>As an Exponential best practice, it is best to keep your user free of unpublished drafts long term.</p>
 </p>
 
 <table class="list" width="100%" cellspacing="0" cellpadding="0" border="0">
@@ -121,7 +121,7 @@ function checkAll()
 
 <div class="feedback">
 <h2>{"Congratulations. You have no drafts"|i18n("design/standard/content/view")}</h2>
-<p>As an eZ Publish best practice, it is best to keep your user free of unpublished drafts long term.</p>
+<p>As an Exponential best practice, it is best to keep your user free of unpublished drafts long term.</p>
 </div>
 
 {/section}

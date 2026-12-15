@@ -2,7 +2,7 @@
      $rssExclusions=array('main')}
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
                       "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{$site.http_equiv.Content-language|wash}" lang="{$site.http_equiv.Content-language|wash}">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="{$site.http_equiv.Content-language|wash}" lang="{$site.http_equiv.Content-language|wash}" dir="{$site.text_direction|wash}">
 <head>
 
 
@@ -28,14 +28,26 @@
     {/foreach}
 {undef $openSearchDescriptions}
 
-{def $rssList=fetch('rss','list')}
+{* The feed list is the same on every page: cached, renewed hourly and on publish (perf 2026-12-02) *}
+{cache-block keys=array( 'ezpedia-rss-links' ) expiry=3600}
+{* Atom next to every RSS feed (2026-12-13): rss/updated/<feed>/atom, and the kernel Atom export <name>-atom *}
+{def $rssList=fetch('rss','list')
+     $atomFeeds=array()}
+{foreach $rssList as $rss}{if eq( $rss.rss_version, 'ATOM' )}{set $atomFeeds=$atomFeeds|append( $rss.access_url )}{/if}{/foreach}
 {foreach $rssList as $rss}
-{if and( $rssUpdateInclusions|contains( $rss.access_url ), $rssExclusions|contains( $rss.access_url )|not )}
+{if eq( $rss.rss_version, 'ATOM' )}
+{elseif and( $rssUpdateInclusions|contains( $rss.access_url ), $rssExclusions|contains( $rss.access_url )|not )}
 <link rel="alternate" type="application/rss+xml" title="{$rss.title|wash}" href={concat("/rss/updated/",$rss.access_url)|ezurl} />
-{else}
-{if $rssExclusions|contains( $rss.access_url )|not}<link rel="alternate" type="application/rss+xml" title="{$rss.title|wash}" href={concat("/rss/feed/",$rss.access_url)|ezurl} />{/if}{/if}
+<link rel="alternate" type="application/atom+xml" title="{$rss.title|wash} (Atom)" href={concat("/rss/updated/",$rss.access_url,"/atom")|ezurl} />
+{elseif $rssExclusions|contains( $rss.access_url )|not}
+<link rel="alternate" type="application/rss+xml" title="{$rss.title|wash}" href={concat("/rss/feed/",$rss.access_url)|ezurl} />
+{if $atomFeeds|contains( concat( $rss.access_url, '-atom' ) )}<link rel="alternate" type="application/atom+xml" title="{$rss.title|wash} (Atom)" href={concat("/rss/feed/",$rss.access_url,"-atom")|ezurl} />{/if}
+{/if}
 {/foreach}
-{undef $rssList}
+{undef $rssList $atomFeeds}
+{/cache-block}
+{* every eZpedia feed in one OPML list (rss/opml, 2026-12-13) *}
+<link rel="outline" type="text/x-opml" title="eZpedia feeds (OPML)" href={'/opml'|ezurl} />
 
 {* BC: Google Sitemap verifiy meta tag for webmaster tools aka sitemap submission for ezpedia.org site *}
 <meta name="verify-v1" content="uOqfIe9V7lA3f6J2IBorxWguZry2qShFFUVs4fVxOiU=" />
@@ -149,9 +161,13 @@ ui_component: {$ui_component}
         </div>
     </div>
 
+{* the shown translation's language and direction (2026-12-13): an English fallback article inside a right-to-left
+   siteaccess reads left to right, an Arabic one inside an English page right to left *}
+{def $ezp_content_locale=false()}{if and( is_set( $module_result.content_info ), is_set( $module_result.content_info.current_language ) )}{set $ezp_content_locale=fetch( 'content', 'locale', hash( 'locale_code', $module_result.content_info.current_language ) )}{/if}
     <div id="maincontent">
-        <div id="maincontent-design">
+        <div id="maincontent-design"{if $ezp_content_locale} lang="{$ezp_content_locale.http_locale_code|wash}" dir="{$ezp_content_locale.text_direction|wash}"{/if}>
         {$module_result.content}
+{undef $ezp_content_locale}
         </div>
     </div>
 
@@ -163,6 +179,7 @@ ui_component: {$ui_component}
 
 
     <div id="footer">
+        {if eq( $ui_context, 'edit' )|not}{include uri="design:parts/page_tools.tpl"}{/if}
         {include uri="design:page_copyright.tpl"}
     </div>
 
@@ -170,16 +187,17 @@ ui_component: {$ui_component}
 
 <!--DEBUG_REPORT-->
 
-<script type="text/javascript">
-var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-V57ZKYER4K"></script>
+<script>
 {literal}
-try{
-var pageTracker = _gat._getTracker("UA-2563085-1");
-pageTracker._trackPageview();
-} catch(err) {}
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-V57ZKYER4K');
 {/literal}
-</script></body>
+</script>
+
+</body>
 </html>

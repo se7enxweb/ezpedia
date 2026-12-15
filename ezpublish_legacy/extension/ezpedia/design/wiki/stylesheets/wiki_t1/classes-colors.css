@@ -33,3 +33,37 @@ p.version_info_ezp3
     font-style: italic;
     padding: 0.6em;
 }
+/* Atom feed icon next to the RSS icon (2026-12-13): the "Atom" text stays for screen readers, the icon is an SVG
+   the size of the RSS image beside it (16 px in lists, 28 px on the namespace pages). */
+a.atom-link {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    margin-left: 4px;
+    vertical-align: top;
+    overflow: hidden;
+    text-indent: 100%;
+    white-space: nowrap;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%233d7a1f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.6'%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6' transform='rotate(60 12 12)'/%3E%3Cellipse cx='12' cy='12' rx='9' ry='3.6' transform='rotate(120 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+span.rss-link img { vertical-align: top; }
+span.rss-link a.atom-link:focus { outline: 2px solid #227614; outline-offset: 1px; }
+span.rss-link:has(img[src*="28x28"]) a.atom-link { width: 28px; height: 28px; }
+
+/* A layout table whose tall cell spans several rows (the main page: the intro column spans the "Recent discussions"
+   and "Recently updated articles" rows) spreads the cell's extra height over every row it spans, which opened an
+   empty block below the discussions list. Rows other than the last keep their content height (a row grows to its
+   content, so 1px is only a minimum); the extra height goes to the last row, below everything. */
+@media (min-width: 601px) {
+    table.renderedtable:has(td[rowspan]) tr:not(:last-child) { height: 1px; }
+}
+
+/* Narrow screens (2026-12-13): a layout table (the main page's intro cell beside the recent lists) stacks its cells
+   instead of running off the side of the page; the desktop look is unchanged. Feed message blocks with a fixed width
+   from the feed (pre width: 81ex) wrap inside the column. */
+@media (max-width: 600px) {
+    table.renderedtable, table.renderedtable tbody, table.renderedtable tr, table.renderedtable td { display: block; width: auto !important; height: auto; }
+    table.renderedtable td { padding: 0 0 1em 0; }
+    table.renderedtable td:not(:has(*)) { display: none; }
+    table.renderedtable pre { width: auto !important; max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+}

@@ -50,7 +50,13 @@ $ViewList['feed'] = array(
 $ViewList['updated'] = array(
     'script' => 'updated.php',
     'functions' => array( 'feedupdated' ),
-    'params' => array ( 'RSSFeed' ) );
+    'params' => array ( 'RSSFeed', 'Format' ) );   // rss/updated/<feed> is RSS 2.0, rss/updated/<feed>/atom Atom 1.0
+
+// rss/opml (clean URL /opml): every feed of eZpedia as one OPML 2.0 document (2026-12-13)
+$ViewList['opml'] = array(
+    'script' => 'opml.php',
+    'functions' => array( 'feed' ),
+    'params' => array() );
 
 $FunctionList = array( );
 $FunctionList['feed'] = array();

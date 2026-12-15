@@ -22,8 +22,10 @@ $userClass=fetch( 'content', 'class', hash( 'class_id', 4 ) )}
     <li><a href={"/content/draft"|ezurl}>{"Drafts"|i18n("design/wiki/pagelayout")}</a></li>
     <li><a href={"/notification/settings"|ezurl}>{"Notifications"|i18n("design/wiki/pagelayout")}</a></li>
     {* <li><a href={concat("/content/edit/",$current_user.contentobject_id)|ezurl}>{"Change profile"|i18n("design/wiki/pagelayout")}</a></li> *}
-    {if and( $default_language|ne('Disabled'), $default_language|ne('') )}
-    <li><a href={concat("/content/edit/",$current_user.contentobject_id, '/f/', $default_language)|ezurl}>{"Change profile"|i18n("design/wiki/pagelayout")}</a></li>
+    {* the profile opens in the user object's main language: there every field, also the untranslatable ones (name,
+       account, location), can be changed, and no "New languages" step comes first (2026-12-13) *}
+    {if $current_user.contentobject.initial_language_code}
+    <li><a href={concat("/content/edit/",$current_user.contentobject_id, '/f/', $current_user.contentobject.initial_language_code)|ezurl}>{"Change profile"|i18n("design/wiki/pagelayout")}</a></li>
     {else}
     <li><a href={concat("/content/edit/",$current_user.contentobject_id)|ezurl}>{"Change profile"|i18n("design/wiki/pagelayout")}</a></li>
     {/if}
@@ -32,8 +34,9 @@ $userClass=fetch( 'content', 'class', hash( 'class_id', 4 ) )}
     <li><a href={"/user/register"|ezurl}>{"Create account"|i18n("design/wiki/pagelayout")}</a></li>
     <li><a href={"/user/forgotpassword"|ezurl}>{"Forgot your password?"|i18n( "design/standard/user" )}</a></li>
     <li><a href={"/content/view/sitemap/2"|ezurl}>{"Sitemap"|i18n("design/wiki/pagelayout")}</a></li>
+    <li><a href={"/help/keyboard_shortcuts_in_ezpedia_gui_ui"|ezurl} accesskey="k" title="{"Keyboard shortcuts (press ?)"|i18n("design/wiki/pagelayout")}">{"Keys"|i18n("design/wiki/pagelayout")}</a></li>
 
-    {* For Privacy of users I have disabled this navigation element, <li><a href={"/users"|ezurl}>{"Users"|i18n("design/wiki/pagelayout")}</a></li> *}
+    <li><a href={"/users"|ezurl}>{"Users"|i18n("design/wiki/pagelayout")}</a></li>
 {/if}
 </ul>
 {/default}

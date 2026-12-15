@@ -1,0 +1,347 @@
+/* ezpedia2027: the "Updated" namespace (/updated), recently updated articles as cards (owner 2026-12-13).
+   Template: override/templates/full/updated.tpl. Script: ezpedia2027-updated.js (relative dates, namespace filter, density).
+   Mobile first: one column; the list's own width picks two columns from 34rem and three from 62rem (container query,
+   so the open or folded sidebar never squeezes the cards). Density "list" (data-density on .ezp-upd) turns the cards
+   into compact rows. Each card carries its namespace color (--ezp-nsi-c from .ezp-nsi-<key> in ezpedia2027.css) as a
+   thin top edge. Tokens only; every new token has its dark value. */
+:root {
+    --ezp-upd-gap: .85rem;
+    --ezp-upd-edge: 3px;
+    --ezp-upd-tap: 2.75rem;
+    --ezp-upd-card-bg: var(--ezp-surface-2);
+    --ezp-upd-card-hover: var(--ezp-surface);
+    --ezp-upd-lift: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px -6px rgba(0, 0, 0, .16);
+    --ezp-upd-bar-bg: color-mix(in oklab, var(--ezp-surface) 92%, transparent);
+    --ezp-upd-fresh: color-mix(in oklab, var(--ezp-accent) 22%, var(--ezp-surface));
+}
+html[data-theme="dark"] {
+    --ezp-upd-card-bg: var(--ezp-surface-3);
+    --ezp-upd-card-hover: color-mix(in oklab, var(--ezp-surface-3) 93%, var(--ezp-text));
+    --ezp-upd-lift: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px -6px rgba(0, 0, 0, .6);
+    --ezp-upd-bar-bg: color-mix(in oklab, var(--ezp-surface) 92%, transparent);
+    --ezp-upd-fresh: color-mix(in oklab, var(--ezp-accent) 18%, var(--ezp-surface-3));
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --ezp-upd-card-bg: var(--ezp-surface-3);
+        --ezp-upd-card-hover: color-mix(in oklab, var(--ezp-surface-3) 93%, var(--ezp-text));
+        --ezp-upd-lift: 0 1px 2px rgba(0, 0, 0, .5), 0 10px 28px -6px rgba(0, 0, 0, .6);
+        --ezp-upd-bar-bg: color-mix(in oklab, var(--ezp-surface) 92%, transparent);
+        --ezp-upd-fresh: color-mix(in oklab, var(--ezp-accent) 18%, var(--ezp-surface-3));
+    }
+}
+
+.ezp-upd { container-type: inline-size; }
+
+/* ---- header: title, count, intro ---------------------------------------------------------------------------- */
+.ezp-upd-head { margin: 0 0 .5rem; }
+.ezp-upd-title { display: flex; align-items: center; gap: .55rem; margin: 0; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); line-height: 1.15; }
+.ezp-upd-title .ezp-nsi { width: 1.15em; height: 1.15em; border-radius: .3em; font-size: 1em; }
+.ezp-upd-count { margin: .75rem 0 0; color: var(--ezp-muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.ezp-upd-intro { margin: .4rem 0 0; color: var(--ezp-muted); font-size: .9375rem; max-width: var(--ezp-measure); }
+
+/* ---- sticky bar: feeds, density, namespace filter ----------------------------------------------------------- */
+.ezp-upd-bar {
+    position: sticky; top: 0; z-index: 5;
+    display: grid; gap: .5rem;
+    margin: 0 calc(var(--ezp-space) * -.5) .25rem; padding: .55rem calc(var(--ezp-space) * .5);
+    border-bottom: 1px solid var(--ezp-border-soft);
+    background: var(--ezp-upd-bar-bg);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px); backdrop-filter: saturate(1.4) blur(8px);
+}
+.ezp-upd-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+.ezp-upd .ezp-upd-feeds { margin: 0; }
+.ezp-upd .ezp-upd-feeds a { min-height: var(--ezp-upd-tap); padding: 0 .25rem; }
+
+.ezp-upd-density { display: inline-flex; padding: 2px; border: 1px solid var(--ezp-border-soft); border-radius: 999px; background: var(--ezp-surface-2); }
+.ezp-upd-dbtn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-width: var(--ezp-upd-tap); min-height: 2.25rem; padding: 0 .75rem;
+    border: 0; border-radius: 999px; background: transparent; color: var(--ezp-muted);
+    font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer;
+}
+.ezp-upd-dbtn:hover { color: var(--ezp-text-strong); }
+.ezp-upd-dbtn:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 1px; }
+.ezp-upd-dbtn, .ezp-upd-dbtn:hover, .ezp-upd-dbtn:focus { text-decoration: none; }
+.ezp-upd:not([data-density]) .ezp-upd-dbtn[data-ezp-density="cards"],
+.ezp-upd[data-density="list"] .ezp-upd-dbtn[data-ezp-density="list"],
+.ezp-upd[data-density="simple"] .ezp-upd-dbtn[data-ezp-density="simple"] { background: var(--ezp-link); color: var(--ezp-on-link); }
+
+/* page size on the namespace pages (owner 2026-12-14): Per page 25 50 100 250 500 All, links with (limit)/<n>
+   ((limit)/0 is All); the chosen one carries aria-current. Same pill look as the view switch. */
+.ezp-upd-psize { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.ezp-upd-psize-label { color: var(--ezp-muted); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.ezp-upd-psize-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: var(--ezp-upd-tap); min-height: 2.25rem; padding: 0 .6rem;
+    border: 1px solid var(--ezp-border-soft); border-radius: 999px; background: var(--ezp-surface-2); color: var(--ezp-muted);
+    font-size: .8125rem; font-weight: 600;
+}
+.ezp-upd-psize-btn, .ezp-upd-psize-btn:hover, .ezp-upd-psize-btn:focus { text-decoration: none; }
+.ezp-upd-psize-btn:hover { color: var(--ezp-text-strong); }
+.ezp-upd-psize-btn:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 1px; }
+.ezp-upd-psize-btn[aria-current="true"] { background: var(--ezp-link); border-color: var(--ezp-link); color: var(--ezp-on-link); }
+@media (forced-colors: active) { .ezp-upd-psize-btn[aria-current="true"] { outline: 2px solid Highlight; } }
+
+/* the filter: chips of the namespaces on this page; scrolls sideways on a narrow screen, never the page */
+.ezp-upd-filter { display: flex; gap: .4rem; margin: 0 calc(var(--ezp-space) * -.5); padding: 2px calc(var(--ezp-space) * .5) 4px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.ezp-upd-fchip {
+    display: inline-flex; flex: none; align-items: center; gap: .35rem;
+    min-height: 2.25rem; padding: 0 .7rem 0 .3rem;
+    border: 1px solid color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 35%, var(--ezp-border-soft));
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 10%, var(--ezp-surface));
+    color: var(--ezp-text); font: inherit; font-size: .8125rem; font-weight: 600; white-space: nowrap; text-decoration: none; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.ezp-upd-fchip:hover, .ezp-upd-fchip:focus { color: var(--ezp-text-strong); text-decoration: none; }
+.ezp-upd-fchip.is-all { padding-left: .8rem; }
+.ezp-upd-fchip .ezp-nsi { width: 1.6em; height: 1.6em; border-radius: 999px; font-size: .875rem; }
+.ezp-upd-fchip:hover { background: color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 22%, var(--ezp-surface)); }
+.ezp-upd-fchip:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-upd-fchip[aria-pressed="true"], .ezp-upd-fchip[aria-current="page"] {
+    border-color: var(--ezp-nsi-c, var(--ezp-link));
+    background: color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-link)) 26%, var(--ezp-surface));
+    color: var(--ezp-text-strong);
+    box-shadow: inset 0 0 0 1px var(--ezp-nsi-c, var(--ezp-link));
+}
+.ezp-upd-fcount { color: var(--ezp-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* live updates: the "N new updates" pill under the sticky bar, and a short highlight on cards that just arrived */
+.ezp-upd-bar { position: sticky; }
+.ezp-upd-pill-wrap { position: absolute; left: 0; right: 0; top: 100%; display: flex; justify-content: center; margin: .5rem 0 0; pointer-events: none; }
+.ezp-upd-pill {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: var(--ezp-upd-tap); padding: 0 1.1rem;
+    border: 0; border-radius: 999px; background: var(--ezp-link); color: var(--ezp-on-link);
+    font: inherit; font-size: .875rem; font-weight: 700; box-shadow: var(--ezp-upd-lift); cursor: pointer; pointer-events: auto;
+}
+.ezp-upd-pill[hidden] { display: none; }
+.ezp-upd-pill:hover { background: var(--ezp-link-hover); }
+.ezp-upd-pill:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-upd-card[hidden] { display: none !important; }
+.ezp-upd-card.is-fresh { animation: ezp-upd-fresh 4s ease-out 1; }
+@keyframes ezp-upd-fresh { from { box-shadow: 0 0 0 3px var(--ezp-accent); background-color: var(--ezp-upd-fresh); } to { box-shadow: 0 0 0 0 transparent; } }
+
+/* the results: dimmed, not removed, while the next ones load (the space stays, nothing jumps) */
+.ezp-upd-results { transition: opacity .15s ease; }
+.ezp-upd-results[aria-busy="true"] { opacity: .5; pointer-events: none; }
+
+/* ---- the cards ---------------------------------------------------------------------------------------------- */
+.ezp-upd-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ezp-upd-gap); margin: 1rem 0; padding: 0; list-style: none; }
+@container (min-width: 34rem) { .ezp-upd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (min-width: 62rem) { .ezp-upd-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* very wide main columns (full-width body, owner 2026-12-13): more columns, not wider cards */
+@container (min-width: 84rem) { .ezp-upd-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container (min-width: 108rem) { .ezp-upd-list { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+.ezp-upd-card {
+    position: relative;
+    display: flex; flex-direction: column; gap: .4rem; min-width: 0;
+    margin: 0; padding: calc(.85rem + var(--ezp-upd-edge)) 1rem .85rem;
+    border: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius);
+    background:
+        linear-gradient(var(--ezp-nsi-c, var(--ezp-ns-default)), var(--ezp-nsi-c, var(--ezp-ns-default))) top / 100% var(--ezp-upd-edge) no-repeat,
+        var(--ezp-upd-card-bg);
+    transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.ezp-upd-card:hover {
+    border-color: color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 45%, var(--ezp-border-soft));
+    background-color: var(--ezp-upd-card-hover);
+    background:
+        linear-gradient(var(--ezp-nsi-c, var(--ezp-ns-default)), var(--ezp-nsi-c, var(--ezp-ns-default))) top / 100% var(--ezp-upd-edge) no-repeat,
+        var(--ezp-upd-card-hover);
+    box-shadow: var(--ezp-upd-lift);
+    transform: translateY(-2px);
+}
+.ezp-upd-card:active { transform: translateY(0); box-shadow: none; }
+.ezp-upd-card:focus-within { border-color: var(--ezp-focus); }
+
+.ezp-upd-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; min-width: 0; }
+.ezp-upd-top .ezp-chip { position: relative; z-index: 1; min-width: 0; min-height: 1.75rem; color: var(--ezp-text); }
+.ezp-upd-top .ezp-chip-label { overflow: hidden; text-overflow: ellipsis; }
+.ezp-upd-version { flex: none; padding: .05rem .45rem; border-radius: var(--ezp-radius-sm); background: var(--ezp-surface-3); color: var(--ezp-muted); font-size: .75rem; font-weight: 600; }
+
+.ezp-upd-name { margin: .1rem 0 0; padding: 0; border: 0; font-size: 1.0625rem; font-weight: 650; line-height: 1.32; letter-spacing: -.005em; }
+.ezp-upd-link {
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    color: var(--ezp-text-strong); text-decoration: none; overflow-wrap: anywhere;
+}
+/* the whole card is the article's link (a large tap target); chip, author and History stay links of their own */
+.ezp-upd-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--ezp-radius); }
+.ezp-upd-link:hover { color: var(--ezp-link); }
+.ezp-upd-card:hover .ezp-upd-link { color: var(--ezp-link); }
+.ezp-upd-link:focus-visible { outline: none; }
+.ezp-upd-link:focus-visible::after { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+
+.ezp-upd-note {
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    margin: 0; color: var(--ezp-text); font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; opacity: .86;
+}
+.ezp-upd-meta { margin-top: auto; padding-top: .35rem; border-top: 1px dashed var(--ezp-border-soft); }
+.ezp-upd-meta a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 1.75rem; }
+.ezp-upd-meta time { font-variant-numeric: tabular-nums; }
+.ezp-upd-none { margin: 1rem 0; padding: 1rem; border: 1px dashed var(--ezp-border); border-radius: var(--ezp-radius); color: var(--ezp-muted); text-align: center; }
+
+/* ---- density: compact list ---------------------------------------------------------------------------------- */
+.ezp-upd[data-density="list"] .ezp-upd-list { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--ezp-border-soft); }
+.ezp-upd[data-density="list"] .ezp-upd-card {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: .15rem .9rem;
+    padding: .55rem .5rem .55rem calc(.5rem + var(--ezp-upd-edge));
+    border: 0; border-bottom: 1px solid var(--ezp-border-soft); border-radius: 0;
+    background: linear-gradient(var(--ezp-nsi-c, var(--ezp-ns-default)), var(--ezp-nsi-c, var(--ezp-ns-default))) left / var(--ezp-upd-edge) 100% no-repeat, transparent;
+    box-shadow: none; transform: none;
+}
+.ezp-upd[data-density="list"] .ezp-upd-card:hover { background: linear-gradient(var(--ezp-nsi-c, var(--ezp-ns-default)), var(--ezp-nsi-c, var(--ezp-ns-default))) left / var(--ezp-upd-edge) 100% no-repeat, var(--ezp-surface-2); }
+.ezp-upd[data-density="list"] .ezp-upd-link::after { border-radius: 0; }
+.ezp-upd[data-density="list"] .ezp-upd-name { margin: 0; font-size: 1rem; }
+.ezp-upd[data-density="list"] .ezp-upd-link { -webkit-line-clamp: 1; line-clamp: 1; }
+.ezp-upd[data-density="list"] .ezp-upd-note { -webkit-line-clamp: 1; line-clamp: 1; font-size: .8125rem; }
+.ezp-upd[data-density="list"] .ezp-upd-meta { margin: 0; padding: 0; border: 0; }
+@container (min-width: 46rem) {
+    .ezp-upd[data-density="list"] .ezp-upd-card { grid-template-columns: minmax(9rem, 15rem) minmax(0, 1fr) minmax(0, max-content); align-items: center; }
+    .ezp-upd[data-density="list"] .ezp-upd-top { grid-column: 1; grid-row: 1 / span 2; }
+    .ezp-upd[data-density="list"] .ezp-upd-name { grid-column: 2; grid-row: 1; }
+    .ezp-upd[data-density="list"] .ezp-upd-note { grid-column: 2; grid-row: 2; }
+    .ezp-upd[data-density="list"] .ezp-upd-meta { grid-column: 3; grid-row: 1 / span 2; justify-content: flex-end; white-space: nowrap; }
+}
+
+/* ---- view: simple, the plain title links (dense; columns on a wide list) ---------------------------------- */
+.ezp-upd[data-density="simple"] .ezp-upd-list { display: block; columns: 5 17rem; column-gap: 2rem; padding-left: 1.25rem; list-style: disc; }
+.ezp-upd[data-density="simple"] .ezp-upd-card {
+    display: list-item; break-inside: avoid; margin: 0; padding: .2rem 0;
+    border: 0; border-radius: 0; background: none; box-shadow: none; transform: none;
+}
+.ezp-upd[data-density="simple"] .ezp-upd-card::marker { color: var(--ezp-nsi-c, var(--ezp-ns-default)); }
+.ezp-upd[data-density="simple"] .ezp-upd-card:hover { background: none; box-shadow: none; transform: none; }
+.ezp-upd[data-density="simple"] .ezp-upd-top, .ezp-upd[data-density="simple"] .ezp-upd-note, .ezp-upd[data-density="simple"] .ezp-upd-meta { display: none; }
+.ezp-upd[data-density="simple"] .ezp-upd-name { display: inline; margin: 0; font-size: 1rem; font-weight: 500; }
+.ezp-upd[data-density="simple"] .ezp-upd-link { display: inline; -webkit-line-clamp: none; line-clamp: none; color: var(--ezp-link); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--ezp-link) 35%, transparent); text-underline-offset: 2px; }
+.ezp-upd[data-density="simple"] .ezp-upd-link::after { content: none; }
+.ezp-upd[data-density="simple"] .ezp-upd-link:hover { text-decoration-color: currentColor; }
+.ezp-upd[data-density="simple"] .ezp-upd-link:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+@container (max-width: 37.49rem) { .ezp-upd[data-density="simple"] .ezp-upd-card { padding: .45rem 0; } }
+
+/* list rows: every part may shrink and wrap; the chip keeps one line with an ellipsis (owner 2026-12-13) */
+.ezp-upd-card > * { min-width: 0; }
+.ezp-upd-top .ezp-chip { flex: 0 1 auto; max-width: 100%; overflow: hidden; }
+.ezp-upd-top .ezp-chip-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ezp-upd-top .ezp-upd-version { flex: none; }
+.ezp-upd[data-density="list"] .ezp-upd-top { overflow: hidden; }
+.ezp-upd[data-density="list"] .ezp-upd-name, .ezp-upd[data-density="list"] .ezp-upd-note { overflow-wrap: anywhere; }
+.ezp-upd[data-density="list"] .ezp-upd-meta { flex-wrap: wrap; min-width: 0; }
+@container (min-width: 46rem) { .ezp-upd[data-density="list"] .ezp-upd-meta { white-space: normal; max-width: 22rem; } }
+
+/* ---- pager: clear buttons; below the list Previous and Next are large and side by side for one-hand reach ---- */
+.ezp-upd .pagenavigator { margin: 1rem 0; }
+.ezp-upd .pagenavigator p { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; }
+.ezp-upd .pagenavigator .previous { order: 1; }
+.ezp-upd .pagenavigator .pages { order: 2; display: flex; flex-wrap: wrap; gap: .3rem; }
+.ezp-upd .pagenavigator .next { order: 3; }
+.ezp-upd .pagenavigator .previous a, .ezp-upd .pagenavigator .next a,
+.ezp-upd .pagenavigator .pages a, .ezp-upd .pagenavigator .pages .current, .ezp-upd .pagenavigator .pages .other:not(:has(a)) {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: var(--ezp-upd-tap); min-height: var(--ezp-upd-tap); padding: 0 .75rem;
+    border-radius: var(--ezp-radius-sm); font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.ezp-upd .pagenavigator .pages .other:not(:has(a)) { min-width: 1.5rem; padding: 0; color: var(--ezp-muted); }
+.ezp-upd .pagenavigator .previous a, .ezp-upd .pagenavigator .next a, .ezp-upd .pagenavigator .pages a {
+    border: 1px solid var(--ezp-border-soft); background: var(--ezp-surface-2); color: var(--ezp-link);
+}
+.ezp-upd .pagenavigator .next a { border-color: var(--ezp-link); background: var(--ezp-link); color: var(--ezp-on-link); }
+.ezp-upd .pagenavigator a:hover { border-color: var(--ezp-link); background: var(--ezp-surface); color: var(--ezp-link-hover); }
+.ezp-upd .pagenavigator .next a:hover { background: var(--ezp-link-hover); color: var(--ezp-on-link); }
+.ezp-upd .pagenavigator a:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-upd .pagenavigator .pages .current { padding: 0 .6rem; }
+.ezp-upd .pagenavigator .break { display: none; }
+@container (max-width: 37.49rem) {
+    /* above the list only the page numbers; below, Previous and Next fill the row the thumb reaches */
+    .ezp-upd-results > .pagenavigator .previous, .ezp-upd-results > .pagenavigator .next { display: none; }
+    .ezp-upd-foot .pagenavigator p { gap: .5rem; }
+    .ezp-upd-foot .pagenavigator .previous, .ezp-upd-foot .pagenavigator .next { flex: 1 1 40%; }
+    .ezp-upd-foot .pagenavigator .previous a, .ezp-upd-foot .pagenavigator .next a { width: 100%; min-height: 3rem; font-size: 1rem; }
+    .ezp-upd-foot .pagenavigator .pages { order: 4; flex: 1 1 100%; justify-content: center; }
+    .ezp-upd-card { padding-left: .9rem; padding-right: .9rem; }
+}
+@media (max-height: 32rem) { .ezp-upd-bar { position: static; } }
+@media (prefers-reduced-motion: reduce) {
+    .ezp-upd-card, .ezp-upd-card:hover { transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+    .ezp-upd-card { border: 1px solid CanvasText; }
+    .ezp-upd-fchip[aria-pressed="true"], .ezp-upd .ezp-upd-dbtn[aria-pressed="true"] { outline: 2px solid Highlight; }
+}
+@media print {
+    .ezp-upd-bar, .ezp-upd .pagenavigator { display: none; }
+    .ezp-upd-list { display: block; }
+    .ezp-upd-card { break-inside: avoid; margin-bottom: .5rem; box-shadow: none; }
+}
+
+/* ---- /discussion (full/discussion.tpl): the forum link, topic cards, the Unanswered chip ------------------- */
+.ezp-upd-forumlink {
+    display: flex; align-items: center; gap: .85rem; margin: 1rem 0 .25rem; padding: .85rem 1rem;
+    border: 1px solid color-mix(in oklab, var(--ezp-ns-discussion) 40%, var(--ezp-border-soft));
+    border-left: 4px solid var(--ezp-ns-discussion); border-radius: var(--ezp-radius);
+    background: color-mix(in oklab, var(--ezp-ns-discussion) 9%, var(--ezp-surface));
+    color: var(--ezp-text); text-decoration: none;
+}
+.ezp-upd-forumlink:hover { background: color-mix(in oklab, var(--ezp-ns-discussion) 16%, var(--ezp-surface)); color: var(--ezp-text-strong); text-decoration: none; }
+.ezp-upd-forumlink:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-upd-forumlink-icon { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--ezp-ns-discussion); color: var(--ezp-ns-glyph); }
+.ezp-upd-forumlink-text { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.ezp-upd-forumlink-text strong { color: var(--ezp-text-strong); font-size: 1rem; }
+.ezp-upd-forumlink-text span { color: var(--ezp-muted); font-size: .875rem; }
+.ezp-upd-forumlink-arrow { margin-left: auto; flex: none; color: var(--ezp-link); font-size: 1.35rem; font-weight: 700; transition: transform .16s ease; }
+.ezp-upd-forumlink:hover .ezp-upd-forumlink-arrow { transform: translateX(3px); }
+.ezp-upd-replies { display: inline-flex; align-items: center; gap: .3rem; }
+.ezp-upd-topic.is-unanswered .ezp-upd-replies { background: color-mix(in oklab, var(--ezp-accent) 22%, var(--ezp-surface)); color: var(--ezp-text-strong); }
+.ezp-upd-fchip.is-state { --ezp-nsi-c: var(--ezp-accent); padding-left: .8rem; }
+@media (prefers-reduced-motion: reduce) { .ezp-upd-forumlink-arrow { transition: none; } }
+
+/* ---- main page "Recent activity": the "All activity" tab (parts/recent_activity.tpl, owner 2026-12-13) --------
+   It is the first tab and selected by default; ezpedia2027.css shows "articles" first before the script runs, so the
+   rules here (html.js, more specific) show "all" instead, or the remembered tab (html.ezp-recent-tab-<key>). */
+html.js .ezp-recent:not(.is-ready) .ezp-recent-panel[data-ezp-panel="articles"] { display: none; }
+html.js .ezp-recent:not(.is-ready) .ezp-recent-panel[data-ezp-panel="all"] { display: block; }
+html.js.ezp-recent-tab-articles .ezp-recent:not(.is-ready) .ezp-recent-panel[data-ezp-panel="articles"] { display: block; }
+html.js.ezp-recent-tab-articles .ezp-recent:not(.is-ready) .ezp-recent-panel[data-ezp-panel="all"],
+html.js.ezp-recent-tab-git .ezp-recent:not(.is-ready) .ezp-recent-panel[data-ezp-panel="all"],
+html.js.ezp-recent-tab-discussions .ezp-recent:not(.is-ready) .ezp-recent-panel[data-ezp-panel="all"] { display: none; }
+html.js.ezp-recent-tab-articles .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="articles"] { color: var(--ezp-link); border-bottom-color: var(--ezp-link); background: var(--ezp-surface); }
+html.js.ezp-recent-tab-articles .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="all"],
+html.js.ezp-recent-tab-git .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="all"],
+html.js.ezp-recent-tab-discussions .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="all"] { color: var(--ezp-muted); border-bottom-color: transparent; background: transparent; }
+html.js .ezp-recent .ezp-tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain; }
+html.js .ezp-recent .ezp-tab { flex: 0 0 auto; white-space: nowrap; }
+.ezp-kind {
+    display: inline-flex; flex: none; align-items: center; align-self: center; padding: .05rem .5rem;
+    border: 1px solid var(--ezp-border-soft); border-radius: 999px; background: var(--ezp-surface-2);
+    color: var(--ezp-text); font-size: .6875rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.5;
+}
+.ezp-kind-articles { border-color: color-mix(in oklab, var(--ezp-ns-updated) 45%, var(--ezp-border-soft)); }
+.ezp-kind-git { border-color: color-mix(in oklab, var(--ezp-ns-exp) 45%, var(--ezp-border-soft)); }
+.ezp-kind-discussions { border-color: color-mix(in oklab, var(--ezp-ns-discussion) 45%, var(--ezp-border-soft)); }
+.ezp-recent-meta > .ezp-kind + *::before { content: none; }
+
+/* ---- namespace pages: the order control first, the way to other pages apart (owner 2026-12-13) ------------- */
+.ezp-upd-sort { flex-wrap: wrap; overflow: visible; }
+.ezp-upd-sort .ezp-upd-fchip { padding-left: .7rem; }
+.ezp-upd-sort .ezp-upd-fchip svg { flex: none; }
+.ezp-upd-elsewhere { align-items: center; padding-top: .45rem; border-top: 1px dashed var(--ezp-border-soft); }
+.ezp-upd-elsewhere-label { flex: none; color: var(--ezp-muted); font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.ezp-upd-elsewhere .ezp-upd-fchip { min-height: 2rem; font-size: .75rem; opacity: .92; }
+.ezp-upd-elsewhere .ezp-upd-fchip:hover { opacity: 1; }
+
+/* ---- list density: no overflow (owner 2026-12-13) ----------------------------------------------------------------
+   The first column was a fixed 11rem; a long chip ("eZpedia Exp Discussion Forums") plus "N replies" did not fit and
+   spilled into the title. The column may now shrink, the top line wraps, a long chip ends in an ellipsis, and every
+   text part wraps inside its own cell. */
+.ezp-upd[data-density="list"] .ezp-upd-card > * { min-width: 0; }
+.ezp-upd[data-density="list"] .ezp-upd-top { flex-wrap: wrap; justify-content: flex-start; gap: .2rem .45rem; }
+.ezp-upd[data-density="list"] .ezp-upd-top > * { min-width: 0; max-width: 100%; }
+.ezp-upd[data-density="list"] .ezp-upd-top .ezp-chip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ezp-upd[data-density="list"] .ezp-upd-name,
+.ezp-upd[data-density="list"] .ezp-upd-note { overflow-wrap: anywhere; }
+@container (min-width: 46rem) {
+    .ezp-upd[data-density="list"] .ezp-upd-card { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(0, max-content); }
+    .ezp-upd[data-density="list"] .ezp-upd-meta { white-space: normal; flex-wrap: wrap; text-align: end; }
+}

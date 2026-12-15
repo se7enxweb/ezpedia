@@ -1,0 +1,87 @@
+/* ezpedia2027: the translation tabs under "Last updated" (parts/translation_tabs.tpl, owner 2026-12-13).
+   One tab per translation: flag, native name, a color per language family (the tab's outline and the hover tint, from
+   the namespace palette, so dark values come with it), the current language tinted and outlined (text stays at full contrast). Wraps on every width; more than
+   8 translations put the rest behind "+N more". Tokens only; every new token has its dark value. */
+:root {
+    --ezp-trtab-bg: var(--ezp-surface-2);
+}
+html[data-theme="dark"] { --ezp-trtab-bg: var(--ezp-surface-3); }
+@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) { --ezp-trtab-bg: var(--ezp-surface-3); } }
+
+.ezp-trf-germanic { --ezp-trf-c: var(--ezp-ns-platform); }
+.ezp-trf-romance { --ezp-trf-c: var(--ezp-ns-exp); }
+.ezp-trf-slavic { --ezp-trf-c: var(--ezp-ns-learning); }
+.ezp-trf-eastasian { --ezp-trf-c: var(--ezp-ns-help); }
+.ezp-trf-indic { --ezp-trf-c: var(--ezp-ns-solution); }
+.ezp-trf-westasian { --ezp-trf-c: var(--ezp-ns-updated); }
+.ezp-trf-seasian { --ezp-trf-c: var(--ezp-ns-minutes); }
+.ezp-trf-african { --ezp-trf-c: var(--ezp-ns-snippet); }
+.ezp-trf-other { --ezp-trf-c: var(--ezp-ns-default); }
+
+.ezp-trtabs { margin: .6rem 0 1.1rem; min-width: 0; }
+.ezp-trtabs-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.ezp-trtabs-list > li { margin: 0; min-width: 0; }
+.ezp-trtab {
+    display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; min-height: 2.25rem; padding: .15rem .75rem .35rem;
+    border: 1px solid color-mix(in oklab, var(--ezp-trf-c, var(--ezp-link)) 55%, var(--ezp-border-soft)); border-radius: 999px;
+    background: var(--ezp-trtab-bg);
+    color: var(--ezp-text); font-size: .875rem; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
+    unicode-bidi: isolate;
+}
+.ezp-trtab:hover {
+    border-color: var(--ezp-trf-c, var(--ezp-link));
+    background-color: color-mix(in oklab, var(--ezp-trf-c, var(--ezp-link)) 14%, var(--ezp-surface));
+    background: color-mix(in oklab, var(--ezp-trf-c, var(--ezp-link)) 14%, var(--ezp-surface));
+    color: var(--ezp-text-strong); text-decoration: none;
+}
+.ezp-trtab:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; text-decoration: none; }
+.ezp-trtab.is-current {
+    border-color: var(--ezp-trf-c, var(--ezp-link)); box-shadow: inset 0 0 0 1px var(--ezp-trf-c, var(--ezp-link));
+    background: color-mix(in oklab, var(--ezp-trf-c, var(--ezp-link)) 26%, var(--ezp-surface)); color: var(--ezp-text-strong); font-weight: 800;
+}
+.ezp-trtab-flag { flex: none; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px var(--ezp-border-soft); }
+.ezp-trtab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+/* "+N more": a details element; its list opens below the row */
+.ezp-trtabs-moreitem { position: relative; }
+.ezp-trtabs-more summary {
+    display: inline-flex; align-items: center; gap: .15rem; min-height: 2.25rem; padding: .15rem .8rem .35rem;
+    border: 1px dashed var(--ezp-border); border-radius: 999px; background: transparent;
+    color: var(--ezp-link); font-size: .875rem; font-weight: 700; cursor: pointer; list-style: none;
+}
+.ezp-trtabs-more summary::-webkit-details-marker { display: none; }
+.ezp-trtabs-more summary:hover { border-color: var(--ezp-link); }
+.ezp-trtabs-more summary:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-trtabs-more[open] summary { border-style: solid; background: var(--ezp-surface-2); }
+.ezp-trtabs-more > .ezp-trtabs-list {
+    position: absolute; z-index: 20; inset-inline-start: 0; top: calc(100% + .35rem);
+    width: max-content; max-width: min(36rem, calc(100vw - 2rem));
+    padding: .6rem; border: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius);
+    background: var(--ezp-surface); box-shadow: var(--ezp-shadow);
+}
+@media (max-width: 600px) {
+    .ezp-trtab, .ezp-trtabs-more summary { min-height: 2.5rem; }
+    /* the open list sits in the flow on a phone: no box that can leave the screen */
+    .ezp-trtabs-moreitem { position: static; flex-basis: 100%; }
+    .ezp-trtabs-more > .ezp-trtabs-list { position: static; width: auto; max-width: none; margin-top: .4rem; box-shadow: none; }
+}
+@media (forced-colors: active) { .ezp-trtab.is-current { outline: 2px solid Highlight; } }
+@media print { .ezp-trtabs { display: none; } }
+
+/* "+N more" opens IN the flow at every width (owner 2026-12-14): the floating box was anchored to the button's own
+   edge and, with the button near the end of the row, ran off the side of the window. Now the open item takes the
+   row's full width and its list wraps below the tabs, so it can never leave the screen. */
+.ezp-trtabs-moreitem { position: static; }
+.ezp-trtabs-moreitem:has( > .ezp-trtabs-more[open] ) { flex-basis: 100%; }
+.ezp-trtabs-more[open] { width: 100%; }
+.ezp-trtabs-more > .ezp-trtabs-list {
+    position: static; width: auto; max-width: none; margin-top: .45rem;
+    box-shadow: none; flex-wrap: wrap;
+}
+
+/* the language box of the sidebar (menubox/translations.tpl): this site's language, the full list in a disclosure */
+.ezp-lang-here { display: flex; align-items: center; gap: .45rem; margin: 0 0 .4rem; font-weight: 600; }
+.ezp-lang-more summary { display: inline-flex; align-items: center; min-height: 2.25rem; color: var(--ezp-link); font-weight: 600; cursor: pointer; }
+.ezp-lang-more summary:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; border-radius: var(--ezp-radius-sm); }
+.ezp-lang-more .languages li { display: flex; align-items: center; gap: .45rem; }
+.ezp-trtab .ezp-flag { width: 18px; height: 12px; }

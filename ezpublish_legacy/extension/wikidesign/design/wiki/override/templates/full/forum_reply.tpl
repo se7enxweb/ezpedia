@@ -24,7 +24,7 @@
         {/section}
 
         {section show=is_set( $owner_map.location )}
-            <p>{"Location"|i18n("design/base")}:{$owner_map.location.content|wash}</p>
+            <p>{"Location"|i18n("design/base")}:{if eq( $owner_map.location.data_type_string, "ezgmaplocation" )}{$owner_map.location.content.address|wash}{else}{$owner_map.location.content|wash}{/if}</p>
         {/section}
         <p>
         {let owner_id=$node.object.owner.id}

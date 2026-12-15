@@ -1,107 +1,181 @@
 <?php
 /**
+ * rss/updated/<feed>: ezpedia's "updated pages" feeds (updated, discussion, ...) as RSS 2.0;
+ * rss/updated/<feed>/atom: the same feed as Atom 1.0 (same builder, cache, validators and cache headers).
+ *
+ * The feed is built once per change: the cache file is keyed by ezpediaRSSExport::updatedFeedSignature() (one cheap
+ * query: newest modification, object count, hidden count under the sources), so a publish shows at once and any
+ * other request is a file read. [RSSSettings] CacheTime stays the longest a copy is kept when nothing changed.
+ * Last-Modified (the newest item) and ETag let readers and caches ask again with a conditional GET and get a 304.
+ *
+ * Settings, site.ini [RSSSettings]: CacheTime (seconds), UpdatedFeedMaxAge (browsers and shared caches, default
+ * 300), UpdatedFeedEdgeMaxAge (Cloudflare's edge, Cloudflare-CDN-Cache-Control, default 900), UpdatedFeedLimit,
+ * UpdatedFeedSummaryLength.
+ *
  * @copyright Copyright (C) eZ Systems AS. All rights reserved.
- * @license For full copyright and license information view LICENSE file distributed with this source code.
- * @version 2014.07.0
- * @package kernel
+ * @license GNU General Public License v2.0 (or any later version)
  */
 
 $Module = $Params['Module'];
 
-if ( !isset ( $Params['RSSFeed'] ) )
+if ( !isset( $Params['RSSFeed'] ) )
 {
-    eZDebug::writeError( 'No RSS feed specified' );
+    eZDebug::writeNotice( 'No RSS feed specified' );
     return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
 }
 
 $feedName = $Params['RSSFeed'];
-$RSSExport = eZRSSExport::fetchUpdatedByName( $feedName );
+$format = 'rss2';
+if ( isset( $Params['Format'] ) && $Params['Format'] !== '' && $Params['Format'] !== false )
+{
+    if ( $Params['Format'] !== 'atom' )
+        return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
+    $format = 'atom';
+}
+$RSSExport = ezpediaRSSExport::fetchUpdatedByName( $feedName );
 
-// Get and check if RSS Feed exists
 if ( !$RSSExport )
 {
-    eZDebug::writeError( 'Could not find RSSExport : ' . $Params['RSSFeed'] );
+    // crawlers keep asking for removed feeds: a 404 and a notice, not an error.log line per request
+    eZDebug::writeNotice( 'Could not find RSSExport : ' . $feedName );
     return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
 }
 
 $config = eZINI::instance( 'site.ini' );
-$cacheTime = intval( $config->variable( 'RSSSettings', 'CacheTime' ) );
-
-$lastModified = gmdate( 'D, d M Y H:i:s', time() ) . ' GMT';
+$setting = function ( $name, $default ) use ( $config )
+{
+    if ( $config->hasVariable( 'RSSSettings', $name ) && trim( (string)$config->variable( 'RSSSettings', $name ) ) !== '' )
+        return (int)$config->variable( 'RSSSettings', $name );
+    return $default;
+};
+$cacheTime = $setting( 'CacheTime', 1800 );
+$maxAge = $setting( 'UpdatedFeedMaxAge', 300 );
+$edgeMaxAge = $setting( 'UpdatedFeedEdgeMaxAge', 900 );
 
 eZURI::setTransformURIMode( 'full' );
 
-if ( $cacheTime <= 0 )
+// The document depends on the data (the signature) and on this code: a change of either builds it again
+$codeTime = max( (int)filemtime( __FILE__ ), (int)filemtime( __DIR__ . '/../../classes/ezpediarssexport.php' ) );
+$signature = $RSSExport->updatedFeedSignature();
+$cacheKey = md5( $signature['key'] . '|' . $codeTime );
+$rssContent = null;
+$lastModified = 0;
+$previous = null;
+
+$cacheFile = null;
+$cacheFilePath = null;
+if ( $cacheTime > 0 )
 {
-    $xmlDoc = $RSSExport->attribute( 'rss-xml-content' );
-    $rssContent = $xmlDoc->saveXML();
-}
-else
-{
-    $cacheDir = eZSys::cacheDirectory();
     $currentSiteAccessName = $GLOBALS['eZCurrentAccess']['name'];
-    $cacheFilePath = $cacheDir . '/rss/' . md5( $currentSiteAccessName . $feedName ) . '.xml';
-
-    if ( !is_dir( dirname( $cacheFilePath ) ) )
-    {
-        eZDir::mkdir( dirname( $cacheFilePath ), false, true );
-    }
-
+    $cacheFilePath = eZSys::cacheDirectory() . '/rss/ezpedia-updated-' . md5( $currentSiteAccessName . '/' . $feedName ) . ( $format === 'atom' ? '-atom' : '' ) . '.xml';
     $cacheFile = eZClusterFileHandler::instance( $cacheFilePath );
-
-    if ( !$cacheFile->exists() or ( time() - $cacheFile->mtime() > $cacheTime ) )
+    if ( $cacheFile->exists() )
     {
-        $xmlDoc = $RSSExport->attribute( 'rss-xml-content' );
-        $xmlDoc = $xmlDoc->saveXML();
-        // Get current charset
-        $charset = eZTextCodec::internalCharset();
-        $rssContent = trim( $xmlDoc );
-        $cacheFile->storeContents( $rssContent, 'rsscache', 'xml' );
-    }
-    else
-    {
-        $lastModified = gmdate( 'D, d M Y H:i:s', $cacheFile->mtime() ) . ' GMT';
-
-        if( isset( $_SERVER['HTTP_IF_MODIFIED_SINCE'] ) )
+        // first line: "<cache key> <Last-Modified time>", then the document
+        $stored = (string)$cacheFile->fetchContents();
+        $newline = strpos( $stored, "\n" );
+        $head = $newline !== false ? explode( ' ', substr( $stored, 0, $newline ) ) : array();
+        if ( count( $head ) === 2 )
         {
-            $ifModifiedSince = $_SERVER['HTTP_IF_MODIFIED_SINCE'];
-
-            // Internet Explorer specific
-            $pos = strpos($ifModifiedSince,';');
-            if ( $pos !== false )
-                $ifModifiedSince = substr( $ifModifiedSince, 0, $pos );
-
-            if( strcmp( $lastModified, $ifModifiedSince ) == 0 )
+            $previous = array( 'key' => $head[0], 'last_modified' => (int)$head[1], 'xml' => substr( $stored, $newline + 1 ) );
+            if ( $previous['key'] === $cacheKey && ( time() - $cacheFile->mtime() ) <= $cacheTime )
             {
-                header( 'HTTP/1.1 304 Not Modified' );
-                header( 'Last-Modified: ' . $lastModified );
-                header( 'X-Powered-By: ' . eZPublishSDK::EDITION );
-                eZExecution::cleanExit();
-           }
+                $lastModified = max( $previous['last_modified'], $codeTime );
+                $rssContent = $previous['xml'];
+            }
         }
-        $rssContent = $cacheFile->fetchContents();
     }
 }
 
-// Set header settings
-$httpCharset = eZTextCodec::httpCharset();
-header( 'Last-Modified: ' . $lastModified );
+if ( $rssContent === null || trim( $rssContent ) === '' )
+{
+    $feed = $RSSExport->buildUpdatedFeed( $format );
+    $rssContent = $feed['xml'];
+    // Last-Modified: the newest item, or the code when it is newer. An unchanged document keeps the time it had;
+    // a changed one never goes back in time (an item removed), so If-Modified-Since never hides a change.
+    $lastModified = max( (int)$feed['last_modified'], $codeTime );
+    if ( $previous )
+    {
+        if ( md5( $previous['xml'] ) === md5( $rssContent ) )
+            $lastModified = max( $previous['last_modified'], $codeTime );
+        else if ( $lastModified <= $previous['last_modified'] )
+            $lastModified = time();
+    }
+    if ( $cacheFile && trim( $rssContent ) !== '' )
+    {
+        if ( !is_dir( dirname( $cacheFilePath ) ) )
+            eZDir::mkdir( dirname( $cacheFilePath ), false, true );
+        $cacheFile->storeContents( $cacheKey . ' ' . $lastModified . "\n" . $rssContent, 'rsscache', 'xml' );
+    }
+}
 
-if ( $RSSExport->attribute( 'rss_version' ) === 'ATOM' )
-    header( 'Content-Type: application/xml; charset=' . $httpCharset );
+if ( !is_string( $rssContent ) || trim( $rssContent ) === '' )
+{
+    eZDebug::writeError( 'Nothing to serve for RSS feed ' . $feedName );
+    return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
+}
+
+if ( $lastModified <= 0 )
+    $lastModified = time();
+$lastModifiedHeader = gmdate( 'D, d M Y H:i:s', $lastModified ) . ' GMT';
+$etag = '"' . md5( $rssContent ) . '"';
+
+// A feed is the same for every visitor: browsers and shared caches keep it UpdatedFeedMaxAge seconds, Cloudflare's
+// edge UpdatedFeedEdgeMaxAge (it then asks again with If-None-Match and gets a 304 while nothing changed).
+header_remove( 'Pragma' );
+if ( $maxAge > 0 )
+{
+    header( 'Cache-Control: public, max-age=' . $maxAge . ', stale-while-revalidate=' . $maxAge . ', stale-if-error=86400' );
+    header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + $maxAge ) . ' GMT' );
+    if ( $edgeMaxAge > 0 )
+        header( 'Cloudflare-CDN-Cache-Control: max-age=' . $edgeMaxAge . ', stale-while-revalidate=3600, stale-if-error=86400' );
+}
 else
-    header( 'Content-Type: application/rss+xml; charset=' . $httpCharset );
-
-header( 'Content-Length: ' . strlen( $rssContent ) );
+{
+    header( 'Cache-Control: no-cache, must-revalidate' );
+}
+header( 'Last-Modified: ' . $lastModifiedHeader );
+header( 'ETag: ' . $etag );
 header( 'X-Powered-By: ' . eZPublishSDK::EDITION );
+
+// conditional GET: If-None-Match decides when sent (RFC 9110 13.2.2), If-Modified-Since otherwise
+$notModified = false;
+if ( isset( $_SERVER['HTTP_IF_NONE_MATCH'] ) )
+{
+    foreach ( explode( ',', $_SERVER['HTTP_IF_NONE_MATCH'] ) as $candidate )
+    {
+        $candidate = trim( $candidate );
+        if ( strncmp( $candidate, 'W/', 2 ) === 0 )
+            $candidate = substr( $candidate, 2 );
+        if ( $candidate === '*' || $candidate === $etag )
+        {
+            $notModified = true;
+            break;
+        }
+    }
+}
+else if ( isset( $_SERVER['HTTP_IF_MODIFIED_SINCE'] ) )
+{
+    $since = strtotime( preg_replace( '/;.*$/', '', $_SERVER['HTTP_IF_MODIFIED_SINCE'] ) );
+    $notModified = ( $since !== false && $since >= $lastModified );
+}
 
 for ( $i = 0, $obLevel = ob_get_level(); $i < $obLevel; ++$i )
 {
     ob_end_clean();
 }
 
-echo $rssContent;
+if ( $notModified )
+{
+    header( 'HTTP/1.1 304 Not Modified' );
+    eZExecution::cleanExit();
+}
+
+$httpCharset = eZTextCodec::httpCharset();
+header( 'Content-Type: ' . ( $format === 'atom' ? 'application/atom+xml' : 'application/rss+xml' ) . '; charset=' . $httpCharset );
+header( 'Content-Length: ' . strlen( $rssContent ) );
+
+if ( !isset( $_SERVER['REQUEST_METHOD'] ) || $_SERVER['REQUEST_METHOD'] !== 'HEAD' )
+    echo $rssContent;
 
 eZExecution::cleanExit();
-
-?>

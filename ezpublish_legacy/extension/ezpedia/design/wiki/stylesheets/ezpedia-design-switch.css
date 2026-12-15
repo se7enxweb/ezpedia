@@ -1,0 +1,13 @@
+/* The "Design:" box of the preview siteaccess (ezpediaDesignSwitch): a sidebar menubox, styled by each design's own
+   menubox rules; only the current choice is marked here, with the design's tokens where it has them (ezpedia2027). */
+.ezpedia-design-switch-current {
+    font-weight: 700;
+    color: var(--ezp-text-strong, #000000);
+}
+.ezpedia-design-switch-current::after {
+    content: " \2713";
+    color: var(--ezp-accent, #f7941e);
+}
+@media print {
+    .ezpedia-design-switch { display: none; }
+}

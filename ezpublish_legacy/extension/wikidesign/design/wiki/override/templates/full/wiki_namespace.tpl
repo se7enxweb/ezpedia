@@ -15,11 +15,11 @@
          $localrssExclusions=array( 'minutes', 'help', 'people', 'f' )}
 
     {if $localrssUpdateInclusions|contains( $node_url )}
-    <span class="rss-link" style="padding-right:08px"><a href="/rss/updated/{$node_url}"><img src={'images/icons/feed/feed-icon-28x28.png'|ezdesign} alt="ezpedia.org {$node_url} content rss feed" /></a></span> 
+    <span class="rss-link" style="padding-right:08px"><a href="/rss/updated/{$node_url}"><img src={'images/icons/feed/feed-icon-28x28.png'|ezdesign} alt="eZpedia {$node_url} content RSS feed" /></a> <a class="atom-link" href="/rss/updated/{$node_url}/atom" title="eZpedia {$node_url} content Atom feed">Atom</a></span> 
     {elseif $localrssExclusions|contains( $node_url )}
     
     {else}
-    <span class="rss-link"><a href="/rss/feed/{$node_url}"><img src={'images/icons/feed/feed-icon-28x28.png'|ezdesign} alt="ezpedia.org {$node_url} new article rss feed" /></a></span>
+    <span class="rss-link"><a href="/rss/feed/{$node_url}"><img src={'images/icons/feed/feed-icon-28x28.png'|ezdesign} alt="eZpedia {$node_url} new article RSS feed" /></a> <a class="atom-link" href="/rss/feed/{$node_url}-atom" title="eZpedia {$node_url} new article Atom feed">Atom</a></span>
     {/if}
 
     <h1>{$node_name}</h1>

@@ -1,3 +1,5 @@
+{* Same for every visitor: one copy per siteaccess, renewed hourly and on publish (perf 2026-12-02) *}
+{cache-block keys=array( 'ezpedia-namespaces' ) expiry=3600}
 {*$object|attribute(show,1) *}
 
 <div class="menubox">
@@ -33,3 +35,5 @@
         {* </p> *}
     </div>
 </div>
+
+{/cache-block}

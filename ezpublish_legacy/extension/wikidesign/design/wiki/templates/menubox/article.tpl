@@ -11,11 +11,14 @@ $userClass=fetch( 'content', 'class', hash( 'class_id', 4 ) )}
 {set $default_language=$userClass.data_map.language.content.options.$default_language_id}
 {set $default_language=$default_language.name}
 {/if}
-{foreach $nd.children as $child}
-{if array('forum_reply','forum_topic','forum')|contains( $child.object.class_identifier )}
-{set $forum=$child}{break}
-{/if}
-{* set $forum=$child}{break *}
+{* The first discussion child, fetched directly: loading every child of a namespace to find it cost
+   two queries per child (perf 2026-12-02) *}
+{foreach fetch( 'content', 'list', hash( 'parent_node_id', $nd.node_id,
+                                         'class_filter_type', 'include',
+                                         'class_filter_array', array( 'forum_reply', 'forum_topic', 'forum' ),
+                                         'sort_by', $nd.sort_array,
+                                         'limit', 1 ) ) as $child}
+{set $forum=$child}
 {/foreach}
 <div class="menubox">
     <div class="menubox-title">{'This article'|i18n('design/wiki/pagelayout')}</div>
@@ -26,7 +29,7 @@ $userClass=fetch( 'content', 'class', hash( 'class_id', 4 ) )}
 {else}
             <li><a href={concat("/content/edit/", $nd.contentobject_id)|ezurl}>{'Edit'|i18n('design/wiki/pagelayout')}</a></li>
 {/if}
-{if and( $forum, $nd.children|count|gt( 0 ) )}
+{if $forum}
 {if or( $forum.object.class_identifier|eq('wiki_article!'), and( $forum.object.class_identifier|eq('wiki_namespace!') ) )}
 
 {* if or( $forum.object.class_identifier|eq('wiki_article!'), and( $forum.object.class_identifier|eq('wiki_namespace'), $forum.url|eq('ez') ) ) *}

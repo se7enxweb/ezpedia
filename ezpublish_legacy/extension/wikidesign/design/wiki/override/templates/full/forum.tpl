@@ -32,8 +32,8 @@
             <input class="button forum-keep-me-updated" type="submit" name="ActionAddToNotification" value="{'Keep me updated'|i18n( 'design/base' )}" />
             <input type="hidden" name="NodeID" value="{$node.node_id}" />
             <input type="hidden" name="ClassIdentifier" value="forum_topic" />
-            <input type="hidden" name="ContentLanguageCode" value="eng-GB" />
-            <input type="hidden" name="ContentObjectLanguageCode" value="eng-GB" />
+            <input type="hidden" name="ContentLanguageCode" value="eng-US" />
+            <input type="hidden" name="ContentObjectLanguageCode" value="eng-US" />
         </form>
     {section-else}
         <p>

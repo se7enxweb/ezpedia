@@ -66,7 +66,7 @@ class AuthorConnectFunctionCollection
             // print_r( $user );
 
             // if ( !$user )
-                // return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );
+                // return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
 
             // print_r($user);
 
@@ -97,14 +97,14 @@ class AuthorConnectFunctionCollection
                        $nodeID = $parameters['node_id'];
 
                    if ( !$user )
-                       return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );
+                       return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
                 */
 
                 $object = $user->attribute( 'contentobject' );
 
                 /*
                 if ( !$object )
-                    return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );
+                    return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );
                 */
 
                 // ?

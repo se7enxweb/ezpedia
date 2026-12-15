@@ -69,12 +69,12 @@ if ( is_numeric( $Params['NodeID'] ) )
 $user = eZUser::fetch( $userID );
 
 if ( !$user )
-	return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );	
+	return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );	
 
 $object = $user->attribute( 'contentobject' );
 
 if ( !$object )
-	return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );		
+	return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );		
 
 $authorName = $object->attribute( 'name' );
 $contentObjectID = $object->attribute( 'id' );
@@ -128,6 +128,6 @@ $Result = array();
 $Result['content'] = $tpl->fetch( 'design:authorcontact/form.tpl' );
 $Result['left_menu'] = 'design:authorcontact/left_info.tpl';
 $Result['path'] = array( array( 'url' => false,
-                                'text' => ezi18n( 'extension/authorcontact', 'Contact ' ) . $authorName ) );
+                                'text' => ezpI18n::tr( 'extension/authorcontact', 'Contact ' ) . $authorName ) );
 
 ?>

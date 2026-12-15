@@ -1,0 +1,78 @@
+/* Classic design: the colored namespace icons of the namespaces menu (owner 2026-12-13; markup parts/namespace_icon.tpl,
+   menubox/namespaces.tpl of design/ezpedia). A simpler version of the 2027 tiles (ezpedia2027.css, "namespace icons"):
+   the same colors (light values only; Classic has no dark mode), gradient and gloss, a small hover lift.
+   Loaded in Classic only, through [StylesheetSettings] CSSFileList (design.ini). */
+:root {
+    --ezp-ns-updated: #0ca678;
+    --ezp-ns-exp: #f05a28;
+    --ezp-ns-platform: #4263eb;
+    --ezp-ns-discussion: #1c7ed6;
+    --ezp-ns-learning: #7048e8;
+    --ezp-ns-solution: #f59f00;
+    --ezp-ns-snippet: #37b24d;
+    --ezp-ns-snippets3: #2b8a3e;
+    --ezp-ns-project: #ae3ec9;
+    --ezp-ns-ez: #a0522d;
+    --ezp-ns-people: #d6336c;
+    --ezp-ns-minutes: #1098ad;
+    --ezp-ns-about: #495057;
+    --ezp-ns-new: #74b816;
+    --ezp-ns-help: #e03131;
+    --ezp-ns-default: #868e96;
+    --ezp-ns-glyph: #ffffff;
+    --ezp-ns-shade: #000000;
+    --ezp-ns-shine: #ffffff;
+    --ezp-ns-gloss: rgba(255, 255, 255, .42);
+    --ezp-ns-drop: rgba(0, 0, 0, .2);
+    --ezp-nsc-title: #000000;
+}
+.ezp-nsi-updated { --ezp-nsi-c: var(--ezp-ns-updated); }
+.ezp-nsi-exp { --ezp-nsi-c: var(--ezp-ns-exp); }
+.ezp-nsi-platform { --ezp-nsi-c: var(--ezp-ns-platform); }
+.ezp-nsi-discussion { --ezp-nsi-c: var(--ezp-ns-discussion); }
+.ezp-nsi-learning { --ezp-nsi-c: var(--ezp-ns-learning); }
+.ezp-nsi-solution { --ezp-nsi-c: var(--ezp-ns-solution); }
+.ezp-nsi-snippet { --ezp-nsi-c: var(--ezp-ns-snippet); }
+.ezp-nsi-snippets_for_ez_publish_3 { --ezp-nsi-c: var(--ezp-ns-snippets3); }
+.ezp-nsi-project { --ezp-nsi-c: var(--ezp-ns-project); }
+.ezp-nsi-ez { --ezp-nsi-c: var(--ezp-ns-ez); }
+.ezp-nsi-people { --ezp-nsi-c: var(--ezp-ns-people); }
+.ezp-nsi-minutes { --ezp-nsi-c: var(--ezp-ns-minutes); }
+.ezp-nsi-about { --ezp-nsi-c: var(--ezp-ns-about); }
+.ezp-nsi-new { --ezp-nsi-c: var(--ezp-ns-new); }
+.ezp-nsi-help { --ezp-nsi-c: var(--ezp-ns-help); }
+.ezp-nsi-default { --ezp-nsi-c: var(--ezp-ns-default); }
+
+/* the wiki copy's two inline styles, as classes */
+.menubox-namespaces a.ezp-nsc-title { color: var(--ezp-nsc-title); text-decoration: none; }
+.menubox-content ul.ezp-nsc-list { list-style: none; padding-left: .25em; }
+.ezp-nsc-list li { margin-bottom: .35em; }
+.ezp-nsc-list a { display: inline-flex; align-items: center; gap: .5em; font-size: 1.4em; }
+
+.ezp-nsi {
+    position: relative;
+    display: inline-flex; flex: none; align-items: center; justify-content: center;
+    width: 1.4em; height: 1.4em;
+    overflow: hidden;
+    border-radius: .35em;
+    color: var(--ezp-ns-glyph);
+    background: var(--ezp-nsi-c, var(--ezp-ns-default));
+    background: linear-gradient(150deg,
+        color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 62%, var(--ezp-ns-shine)) 0%,
+        var(--ezp-nsi-c, var(--ezp-ns-default)) 55%,
+        color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 78%, var(--ezp-ns-shade)) 100%);
+    box-shadow: 0 1px 2px var(--ezp-ns-drop);
+    transition: transform .15s ease;
+}
+.ezp-nsi::before {
+    content: ""; position: absolute; inset: 0 0 50% 0;
+    background: linear-gradient(to bottom, var(--ezp-ns-gloss), transparent);
+    pointer-events: none;
+}
+.ezp-nsi-glyph { position: relative; width: .9em; height: .9em; }
+.ezp-nsi-glyph .ezp-nsi-fill { fill: currentColor; fill-opacity: .3; }
+.ezp-nsc-list a:hover .ezp-nsi, .ezp-nsc-list a:focus .ezp-nsi { transform: translateY(-1px) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+    .ezp-nsi { transition: none; }
+    .ezp-nsc-list a:hover .ezp-nsi, .ezp-nsc-list a:focus .ezp-nsi { transform: none; }
+}

@@ -104,6 +104,8 @@
 </table>
 </div>
 
+    {if $class.identifier|ne( 'user' )}<p class="license-notice">{'By saving, you agree your contribution is licensed under the GFDL v1.3 or later and its copyright is assigned to the Exponential Foundation.'|i18n( 'design/wiki/content/edit' )} <a href={'/about/license'|ezurl}>{'License'|i18n( 'design/wiki/content/edit' )}</a></p>{/if}
+
     <div class="buttonblock">
 {def $lastAccessesURI=ezhttp( 'LastAccessesURI', 'session' )
      $hasRedirectAccess=fetch( 'user', 'has_access_to', hash( 'module', 'redirect',

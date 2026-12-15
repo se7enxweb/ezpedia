@@ -6,11 +6,11 @@ DescriptionList[]=ezpedia
 DescriptionList[]=ezpedia_google
 
 [OpenSearch_ezpedia]
-URL=https://raw.githubusercontent.com/brookinsconsulting/opensearch/master/ezc/ezpedia.xml
+URL=/extension/ezpedia/design/ezpedia/images/opensearch/ezpedia.xml
 Title=eZpedia
 
 [OpenSearch_ezpedia_google]
-URL=https://raw.githubusercontent.com/brookinsconsulting/opensearch/master/ezc/ezpedia_via_google.xml
+URL=/extension/ezpedia/design/ezpedia/images/opensearch/ezpedia_via_google.xml
 Title=eZpedia (via Google)
 
 */ ?>

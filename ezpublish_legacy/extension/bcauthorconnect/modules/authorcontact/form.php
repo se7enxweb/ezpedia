@@ -96,13 +96,14 @@ if( $nodeObject )
 }
 
 if ( !$user )
-	return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );	
+	return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );	
 
         // $object = $user->attribute( 'contentobject' );
         $object = $nodeObject;
+        if ( !$object && $user ) { $object = $user->attribute( 'contentobject' ); if ( $object && !isset( $authorName ) ) { $authorName = $object->attribute( 'name' ); $contentObjectID = $object->attribute( 'id' ); } }
 
 if ( !$object )
-	return $Module->handleError( EZ_ERROR_KERNEL_NOT_FOUND, 'kernel' );		
+	return $Module->handleError( eZError::KERNEL_NOT_FOUND, 'kernel' );		
 
 
         // $authorName = $object->attribute( 'name' );
@@ -151,6 +152,7 @@ else {
 }
 
 $tpl->setVariable( 'author_name', $authorName );
+if ( empty( $contentObjectID ) && !empty( $userID ) ) { $contentObjectID = $userID; }
 $tpl->setVariable( 'object_id', $contentObjectID );
 $tpl->setVariable( 'node_id', $nodeID );
 
@@ -160,6 +162,6 @@ $Result = array();
 $Result['content'] = $tpl->fetch( 'design:authorcontact/form.tpl' );
 $Result['left_menu'] = 'design:authorcontact/left_info.tpl';
 $Result['path'] = array( array( 'url' => false,
-                                'text' => ezi18n( 'extension/authorcontact', 'Contact ' ) . $authorName ) );
+                                'text' => ezpI18n::tr( 'extension/authorcontact', 'Contact ' ) . $authorName ) );
 
 ?>

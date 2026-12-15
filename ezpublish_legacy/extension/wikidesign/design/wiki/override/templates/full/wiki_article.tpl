@@ -77,6 +77,8 @@
         {attribute_view_gui attribute=$node.data_map.content}
     </div>
 
+    {if is_set( $node.data_map.tags )}{include uri="design:parts/article_tags.tpl" attribute=$node.data_map.tags}{/if}
+
     </div>{* class="class-wiki" *}
 </div>{* class="content-view-full" *}
 

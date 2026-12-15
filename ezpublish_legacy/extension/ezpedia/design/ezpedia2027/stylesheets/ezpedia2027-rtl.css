@@ -1,0 +1,30 @@
+/* ezpedia2027: right-to-left pages (ar, ur, fa siteaccesses; <html dir="rtl">, 2026-12-13).
+   The grid layout (header, sidebar, content) mirrors by itself; these rules turn the rules written with left and
+   right into their logical counterparts, so lists, quotes, notes, the search box, the code copy button and the
+   off-canvas menu sit on the reading side. Nothing here applies to a left-to-right page. */
+[dir="rtl"] ul, [dir="rtl"] ol { padding-left: 0; padding-inline-start: 1.4rem; }
+[dir="rtl"] blockquote { margin-left: 0; margin-inline-start: 0; border-left: 0; border-inline-start: 4px solid var(--ezp-border); }
+[dir="rtl"] .ezp-skip { left: auto; right: .75rem; }
+[dir="rtl"] .ezp-search-icon { left: auto; right: .85rem; }
+[dir="rtl"] .ezp-header input[type="search"], [dir="rtl"] .ezp-header input[type="text"] { padding-left: .8rem; padding-right: 2.4rem; }
+[dir="rtl"] p.last-modified, [dir="rtl"] table th, [dir="rtl"] table td { text-align: start; }
+[dir="rtl"] .toc ul, [dir="rtl"] .ezp-toc ol, [dir="rtl"] .ezp-toc ol ol { padding-left: 0; padding-inline-start: 1.2rem; }
+[dir="rtl"] .ezp-code > pre { padding-right: 1rem; padding-left: 4.75rem; }
+[dir="rtl"] .object-left { float: right; margin: 0 0 1rem 1.25rem; }
+[dir="rtl"] .object-right { float: left; margin: 0 1.25rem 1rem 0; }
+[dir="rtl"] .ezp-recent-meta > * + *::before { margin-right: 0; margin-left: .45rem; }
+[dir="rtl"] .message-error, [dir="rtl"] .message-warning, [dir="rtl"] div.error, [dir="rtl"] div.warning,
+[dir="rtl"] div.message-feedback, [dir="rtl"] div.feedback { border-left-width: 1px; border-right-width: 5px; }
+[dir="rtl"] .message-error, [dir="rtl"] div.error { border-right-color: var(--ezp-del); border-left-color: var(--ezp-border); }
+[dir="rtl"] .message-warning, [dir="rtl"] div.warning { border-right-color: var(--ezp-accent); border-left-color: var(--ezp-border); }
+[dir="rtl"] div.blockchanges ins { border-left: 0; border-right: .5rem solid var(--ezp-ins); padding-left: 0; padding-right: .5rem; }
+[dir="rtl"] div.blockchanges del { border-left: 0; border-right: .5rem solid var(--ezp-del); padding-left: 0; padding-right: .5rem; }
+[dir="rtl"] .ezp-pagetools-feeds { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .menubox-languages a[dir="ltr"] { unicode-bidi: isolate; }
+/* Code and settings stay left to right inside a right-to-left page. */
+[dir="rtl"] pre, [dir="rtl"] code, [dir="rtl"] kbd, [dir="rtl"] samp { direction: ltr; unicode-bidi: isolate; text-align: left; }
+@media (max-width: 960px) {
+    /* the off-canvas menu comes in from the right */
+    [dir="rtl"] #leftmenu { inset: 0 0 0 auto; transform: translateX(105%); }
+    [dir="rtl"].ezp-menu-open #leftmenu, [dir="rtl"] .ezp-menu-open #leftmenu { transform: none; }
+}

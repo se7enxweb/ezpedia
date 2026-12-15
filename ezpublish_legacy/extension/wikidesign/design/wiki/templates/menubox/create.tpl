@@ -1,3 +1,5 @@
+{* Depends on the visitor's access only: one copy per user (anonymous share one), renewed every 10 minutes and on publish (perf 2026-12-02) *}
+{cache-block keys=array( 'ezpedia-create', $parentClass, $createClassID, fetch( 'user', 'current_user' ).contentobject_id ) expiry=600}
 {* Needed variables:
    - $parentClass
    - $createClassID
@@ -42,3 +44,4 @@
 {/if}
 
 {undef $namespaces $canCreate}
+{/cache-block}

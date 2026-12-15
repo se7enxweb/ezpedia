@@ -1,0 +1,939 @@
+/* ezpedia2027: the 2027 design layer of eZpedia, the community wiki of Exponential.
+   One stylesheet, system fonts, the colors of the eZpedia design (grey page, white article, #0066CC links,
+   the orange logo square, maroon code rule), every color a token with a light and a dark value.
+   Dark: automatic from prefers-color-scheme, or html[data-theme] from the header toggle (remembered). */
+
+/* ---- tokens ---------------------------------------------------------------------------------------------- */
+:root {
+    --ezp-page: #ebebeb;
+    --ezp-surface: #ffffff;
+    --ezp-surface-2: #fafafa;
+    --ezp-surface-3: #f6f6f6;
+    --ezp-border: #bcbcbc;
+    --ezp-border-soft: #dcdcdc;
+    --ezp-text: #1f1f1f;
+    --ezp-text-strong: #000000;
+    --ezp-muted: #5e5e5e;
+    --ezp-link: #0066cc;
+    --ezp-link-hover: #004c99;
+    --ezp-on-link: #ffffff;
+    --ezp-accent: #f7941e;
+    --ezp-accent-ink: #1f1f1f;
+    --ezp-code-rule: #800000;
+    --ezp-code-bg: #f6f7f9;
+    --ezp-code-text: #1f1f1f;
+    --ezp-toc-bg: #eaf1fe;
+    --ezp-toc-border: #afccfd;
+    --ezp-banner-bg: #fff4e5;
+    --ezp-banner-border: #f7941e;
+    --ezp-focus: #0066cc;
+    --ezp-ins: #006e00;
+    --ezp-del: #a1281f;
+    --ezp-mark: #ffff00;
+    --ezp-mark-text: #000000;
+    --ezp-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .06);
+    --ezp-scrim: rgba(0, 0, 0, .45);
+    --ezp-logo-back: #8a8a8a;
+    --ezp-logo-front: #f7941e;
+    --ezp-atom: #3d7a1f;
+    --ezp-opml: #0f766e;
+
+    --ezp-radius: 8px;
+    --ezp-radius-sm: 6px;
+    --ezp-space: 1rem;
+    --ezp-feed-gap: .4rem;
+    --ezp-feed-icon: 16px;
+    --ezp-sidebar: 15.5rem;
+    --ezp-measure: 72ch;
+    --ezp-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    --ezp-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "Courier New", monospace;
+    color-scheme: light;
+}
+
+html[data-theme="dark"] {
+    --ezp-page: #16181c;
+    --ezp-surface: #1f2227;
+    --ezp-surface-2: #1b1e22;
+    --ezp-surface-3: #23272d;
+    --ezp-border: #3d434b;
+    --ezp-border-soft: #30353c;
+    --ezp-text: #e4e6e9;
+    --ezp-text-strong: #ffffff;
+    --ezp-muted: #a9aeb5;
+    --ezp-link: #6cb4ff;
+    --ezp-link-hover: #9ccbff;
+    --ezp-on-link: #16181c;
+    --ezp-accent: #f7a54a;
+    --ezp-accent-ink: #16181c;
+    --ezp-code-rule: #e0817a;
+    --ezp-code-bg: #171a1e;
+    --ezp-code-text: #e4e6e9;
+    --ezp-toc-bg: #1a2433;
+    --ezp-toc-border: #34507a;
+    --ezp-banner-bg: #2b2217;
+    --ezp-banner-border: #f7a54a;
+    --ezp-focus: #6cb4ff;
+    --ezp-ins: #7bd88f;
+    --ezp-del: #ff9a91;
+    --ezp-mark: #5c5200;
+    --ezp-mark-text: #ffffff;
+    --ezp-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
+    --ezp-scrim: rgba(0, 0, 0, .6);
+    --ezp-logo-back: #9aa0a8;
+    --ezp-logo-front: #f7a54a;
+    --ezp-atom: #8fd16a;
+    --ezp-opml: #4fd1c5;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --ezp-page: #16181c;
+        --ezp-surface: #1f2227;
+        --ezp-surface-2: #1b1e22;
+        --ezp-surface-3: #23272d;
+        --ezp-border: #3d434b;
+        --ezp-border-soft: #30353c;
+        --ezp-text: #e4e6e9;
+        --ezp-text-strong: #ffffff;
+        --ezp-muted: #a9aeb5;
+        --ezp-link: #6cb4ff;
+        --ezp-link-hover: #9ccbff;
+    --ezp-on-link: #16181c;
+        --ezp-accent: #f7a54a;
+        --ezp-accent-ink: #16181c;
+        --ezp-code-rule: #e0817a;
+        --ezp-code-bg: #171a1e;
+        --ezp-code-text: #e4e6e9;
+        --ezp-toc-bg: #1a2433;
+        --ezp-toc-border: #34507a;
+        --ezp-banner-bg: #2b2217;
+        --ezp-banner-border: #f7a54a;
+        --ezp-focus: #6cb4ff;
+        --ezp-ins: #7bd88f;
+        --ezp-del: #ff9a91;
+        --ezp-mark: #5c5200;
+        --ezp-mark-text: #ffffff;
+        --ezp-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 16px rgba(0, 0, 0, .35);
+        --ezp-scrim: rgba(0, 0, 0, .6);
+        --ezp-logo-back: #9aa0a8;
+        --ezp-logo-front: #f7a54a;
+    --ezp-atom: #8fd16a;
+    --ezp-opml: #4fd1c5;
+        color-scheme: dark;
+    }
+}
+
+/* ---- base -------------------------------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1rem; overflow-x: clip; }
+body {
+    margin: 0;
+    background: var(--ezp-page);
+    color: var(--ezp-text);
+    font: 400 1.0625rem/1.65 var(--ezp-font);
+    -webkit-font-smoothing: antialiased;
+}
+img, svg, video { max-width: 100%; height: auto; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a { color: var(--ezp-link); text-decoration: none; text-underline-offset: .18em; }
+a:hover { color: var(--ezp-link-hover); text-decoration: underline; }
+:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; border-radius: 3px; }
+::selection { background: var(--ezp-toc-border); color: var(--ezp-text-strong); }
+h1, h2, h3, h4, h5, h6 { color: var(--ezp-text-strong); font-family: var(--ezp-font); line-height: 1.25; letter-spacing: -.01em; }
+h1 { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.1rem); font-weight: 700; margin: 0 0 .5rem; border-bottom: 0; }
+h2 { font-size: 1.45rem; font-weight: 700; margin: 2.2rem 0 .75rem; padding-bottom: .3rem; border-bottom: 1px solid var(--ezp-border-soft); }
+h3 { font-size: 1.18rem; font-weight: 650; margin: 1.8rem 0 .5rem; }
+h4 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
+p, ul, ol, dl, table, pre, blockquote { margin: 0 0 1rem; }
+ul, ol { padding-left: 1.4rem; }
+li + li { margin-top: .2rem; }
+hr { border: 0; border-top: 1px solid var(--ezp-border-soft); margin: 2rem 0; }
+blockquote { margin-left: 0; padding: .5rem 1rem; border-left: 4px solid var(--ezp-border); color: var(--ezp-muted); }
+mark { background: var(--ezp-mark); color: var(--ezp-mark-text); }
+.hide, #wiki_title h1 { display: none; }
+.break { clear: both; }
+
+.ezp-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ezp-sr-focusable:focus { position: static !important; width: auto; height: auto; margin: 0; clip: auto; }
+.ezp-skip { position: absolute; left: .75rem; top: -4rem; z-index: 100; padding: .6rem 1rem; border-radius: var(--ezp-radius-sm); background: var(--ezp-link); color: var(--ezp-on-link); font-weight: 600; }
+.ezp-skip:focus { top: .75rem; color: var(--ezp-on-link); text-decoration: none; }
+
+/* ---- page frame -------------------------------------------------------------------------------------------- */
+/* full width (owner 2026-12-13): the page uses the whole window next to the sidebar; no 92rem cap */
+#allcontent { max-width: none; margin: 0; padding: 0 clamp(.5rem, 2vw, 1.5rem) 2rem; }
+
+#topmenu { display: flex; justify-content: flex-end; min-width: 0; border-bottom: 0; background: transparent; color: var(--ezp-muted); font-size: .875rem; }
+.ezp-account ul { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin: 0; padding: .55rem 0; list-style: none; }
+.ezp-account li { margin: 0; }
+.ezp-account a { color: var(--ezp-muted); }
+.ezp-account a:hover { color: var(--ezp-text-strong); }
+
+.ezp-header {
+    /* full bleed: the logo sits tight in the window's top-left corner, the account links and theme switch at the right */
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin: 0 calc(50% - 50vw) .6rem;
+    padding: .3rem .55rem .3rem .4rem;
+}
+.ezp-header > .ezp-menu-button { grid-column: 1; }
+.ezp-brand { grid-column: 1; }
+#topmenu { grid-column: 2; }
+.ezp-theme-toggle { grid-column: 3; }
+.ezp-logo { padding: .15rem .25rem; border-radius: var(--ezp-radius-sm); }
+.ezp-searchbar { margin: 0 0 1.1rem; }
+
+.ezp-logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--ezp-text-strong); text-decoration: none; }
+.ezp-logo:hover { color: var(--ezp-text-strong); text-decoration: none; }
+.ezp-logo-mark { flex: none; stroke: none; }
+.ezp-logo-back { fill: none; stroke: var(--ezp-logo-back); stroke-width: 3; }
+.ezp-logo-front { fill: var(--ezp-logo-front); }
+.ezp-logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+.ezp-logo-name { font-size: 1.55rem; font-weight: 750; letter-spacing: -.025em; }
+.ezp-logo-tagline { font-size: .75rem; color: var(--ezp-muted); letter-spacing: .01em; margin-top: .15rem; }
+
+.ezp-search { position: relative; display: flex; align-items: center; width: 100%; }
+.ezp-search-icon { position: absolute; left: .85rem; color: var(--ezp-muted); pointer-events: none; }
+.ezp-search input[type="search"] {
+    width: 100%;
+    min-height: 3rem;
+    padding: .6rem 2.8rem .6rem 2.7rem;
+    border: 1px solid var(--ezp-border);
+    border-radius: 999px;
+    background: var(--ezp-surface);
+    color: var(--ezp-text);
+    font: inherit;
+    font-size: 1rem;
+    box-shadow: var(--ezp-shadow);
+    -webkit-appearance: none;
+    appearance: none;
+}
+.ezp-search input[type="search"]::placeholder { color: var(--ezp-muted); opacity: 1; }
+.ezp-search input[type="search"]:focus { outline: 3px solid var(--ezp-focus); outline-offset: 1px; border-color: var(--ezp-focus); }
+.ezp-kbd {
+    position: absolute; right: .8rem;
+    min-width: 1.5rem; padding: 0 .4rem;
+    border: 1px solid var(--ezp-border); border-bottom-width: 2px; border-radius: 5px;
+    background: var(--ezp-surface-3); color: var(--ezp-muted);
+    font: 600 .8rem/1.4 var(--ezp-mono); text-align: center;
+}
+.ezp-search input:focus ~ .ezp-kbd { display: none; }
+
+.ezp-theme-toggle, .ezp-menu-button, .ezp-menu-close, .ezp-banner-close, .ezp-copy {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.75rem; min-height: 2.75rem;
+    border: 1px solid var(--ezp-border); border-radius: 999px;
+    background: var(--ezp-surface); color: var(--ezp-text);
+    cursor: pointer; font: inherit;
+}
+.ezp-theme-toggle:hover, .ezp-menu-button:hover, .ezp-menu-close:hover, .ezp-banner-close:hover { border-color: var(--ezp-link); color: var(--ezp-link); }
+.ezp-header .ezp-menu-button, #leftmenu .ezp-menu-close, .ezp-menu-head { display: none; }
+.ezp-icon-sun { display: none; }
+html[data-theme="dark"] .ezp-icon-sun { display: block; }
+html[data-theme="dark"] .ezp-icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) .ezp-icon-sun { display: block; }
+    html:not([data-theme="light"]) .ezp-icon-moon { display: none; }
+}
+
+/* search suggestions (an accessible combobox) */
+.ezp-suggest {
+    position: absolute; top: calc(100% + .35rem); left: 0; right: 0; z-index: 30;
+    max-height: min(26rem, 60vh); overflow: auto;
+    margin: 0; padding: .3rem; list-style: none;
+    border: 1px solid var(--ezp-border); border-radius: var(--ezp-radius);
+    background: var(--ezp-surface); box-shadow: var(--ezp-shadow);
+}
+.ezp-suggest[hidden] { display: none; }
+.ezp-suggest li { margin: 0; }
+.ezp-suggest a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .5rem .75rem; border-radius: var(--ezp-radius-sm); color: var(--ezp-text); text-decoration: none; }
+.ezp-suggest a:hover, .ezp-suggest [aria-selected="true"] a { background: var(--ezp-toc-bg); color: var(--ezp-text-strong); text-decoration: none; }
+.ezp-suggest mark { background: transparent; color: var(--ezp-link); font-weight: 700; }
+.ezp-suggest-ns { flex: none; color: var(--ezp-muted); font-size: .8rem; }
+.ezp-suggest-empty { padding: .5rem .75rem; color: var(--ezp-muted); }
+
+/* the banner */
+.ezp-banner {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 0 0 1rem; padding: .7rem .75rem .7rem 1.1rem;
+    border: 1px solid var(--ezp-banner-border); border-left-width: 5px; border-radius: var(--ezp-radius);
+    background: var(--ezp-banner-bg); color: var(--ezp-text);
+}
+.ezp-banner p { margin: 0; flex: 1; }
+.ezp-banner a { font-weight: 600; white-space: nowrap; }
+.ezp-banner-close { min-width: 2.5rem; min-height: 2.5rem; background: transparent; border-color: transparent; }
+.ezp-banner-off .ezp-banner { display: none; }
+
+/* columns: the left wiki column and the article, as before */
+#columns {
+    display: grid;
+    grid-template-columns: var(--ezp-sidebar) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+.ezp-editing #columns { display: block; }
+#leftmenu { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; scrollbar-width: thin; }
+#leftmenu-design { display: flex; flex-direction: column; gap: 1rem; }
+
+.ezp-main, #maincontent {
+    min-width: 0;
+    padding: clamp(1.1rem, 2.5vw, 2.25rem) clamp(1rem, 3vw, 2.75rem);
+    border: 1px solid var(--ezp-border-soft);
+    border-radius: var(--ezp-radius);
+    background: var(--ezp-surface);
+    box-shadow: var(--ezp-shadow);
+}
+.ezp-main:focus { outline: none; }
+
+/* reading width: text keeps a comfortable measure, wide things (tables, code) may use the full column */
+.attribute-long > p, .attribute-long > ul, .attribute-long > ol, .attribute-long > dl, .attribute-long > blockquote,
+.attribute-long > h2, .attribute-long > h3, .attribute-long > h4, .ezp-article-head, .content-navigator,
+.class-wiki > .toc, .ezp-intro { max-width: var(--ezp-measure); }
+
+/* ---- the wiki menus (left column) -------------------------------------------------------------------------- */
+.menubox {
+    overflow: hidden;
+    border: 1px solid var(--ezp-border-soft);
+    border-radius: var(--ezp-radius);
+    background: var(--ezp-surface-2);
+    font-family: var(--ezp-font);
+}
+.menubox-title {
+    padding: .55rem .9rem;
+    border-bottom: 1px solid var(--ezp-border-soft);
+    color: var(--ezp-text-strong);
+    font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.menubox-title a { color: inherit; }
+.menubox-content { padding: .6rem .9rem .75rem; font-size: .925rem; }
+.menubox-content ul { margin: 0; padding: 0; list-style: none; }
+.menubox-content li { margin: 0; padding: .15rem 0; }
+.menubox-content li a[style] { font-size: inherit !important; }
+.menubox-namespaces .menubox-content a { display: block; padding: .2rem .5rem; margin: 0 -.5rem; border-radius: var(--ezp-radius-sm); font-size: 1rem; font-weight: 500; }
+.menubox-namespaces .menubox-content a:hover { background: var(--ezp-surface-3); text-decoration: none; }
+.menubox-content p { margin: 0 0 .5rem; }
+.menubox-content label { font-weight: 600; color: var(--ezp-text-strong); }
+.menubox-content ul.languages img { vertical-align: middle; }
+.menubox-content input.searchinput, .menubox-content input[type="text"], .menubox-content select { width: 100%; }
+
+/* ---- namespace icons (owner 2026-12-13) ---------------------------------------------------------------------
+   Each namespace in the namespaces menu (sidebar and the mobile slide-in menu) gets a small glossy tile in its own
+   color with a line icon on it (parts/namespace_icon.tpl, class ezp-nsi ezp-nsi-<url name>; ezp-nsi-default for a
+   namespace without its own icon). One color token per namespace, a light and a dark value each; the tile's
+   gradient, gloss and glow are mixed from that one color. Hover lifts the tile and sweeps a shine across it;
+   prefers-reduced-motion drops the motion (rule near the end of this file). Decorative: aria-hidden in the markup. */
+:root {
+    --ezp-ns-updated: #0ca678;
+    --ezp-ns-exp: #f05a28;
+    --ezp-ns-platform: #4263eb;
+    --ezp-ns-discussion: #1c7ed6;
+    --ezp-ns-learning: #7048e8;
+    --ezp-ns-solution: #f59f00;
+    --ezp-ns-snippet: #37b24d;
+    --ezp-ns-snippets3: #2b8a3e;
+    --ezp-ns-project: #ae3ec9;
+    --ezp-ns-ez: #a0522d;
+    --ezp-ns-people: #d6336c;
+    --ezp-ns-minutes: #1098ad;
+    --ezp-ns-about: #495057;
+    --ezp-ns-new: #74b816;
+    --ezp-ns-help: #e03131;
+    --ezp-ns-default: #868e96;
+    --ezp-ns-glyph: #ffffff;
+    --ezp-ns-shine: #ffffff;
+    --ezp-ns-shade: #000000;
+    --ezp-ns-gloss: rgba(255, 255, 255, .42);
+    --ezp-ns-sweep: rgba(255, 255, 255, .6);
+    --ezp-ns-rim-top: rgba(255, 255, 255, .5);
+    --ezp-ns-rim-bottom: rgba(0, 0, 0, .18);
+    --ezp-ns-drop: rgba(0, 0, 0, .18);
+    --ezp-ns-glyph-shadow: rgba(0, 0, 0, .28);
+    --ezp-ns-glow: 45%;
+}
+html[data-theme="dark"] {
+    --ezp-ns-updated: #20c997;
+    --ezp-ns-exp: #ff7043;
+    --ezp-ns-platform: #5c7cfa;
+    --ezp-ns-discussion: #339af0;
+    --ezp-ns-learning: #845ef7;
+    --ezp-ns-solution: #fab005;
+    --ezp-ns-snippet: #51cf66;
+    --ezp-ns-snippets3: #40c057;
+    --ezp-ns-project: #cc5de8;
+    --ezp-ns-ez: #c8743f;
+    --ezp-ns-people: #f06595;
+    --ezp-ns-minutes: #22b8cf;
+    --ezp-ns-about: #868e96;
+    --ezp-ns-new: #94d82d;
+    --ezp-ns-help: #ff6b6b;
+    --ezp-ns-default: #adb5bd;
+    --ezp-ns-glyph: #ffffff;
+    --ezp-ns-shine: #ffffff;
+    --ezp-ns-shade: #000000;
+    --ezp-ns-gloss: rgba(255, 255, 255, .34);
+    --ezp-ns-sweep: rgba(255, 255, 255, .5);
+    --ezp-ns-rim-top: rgba(255, 255, 255, .4);
+    --ezp-ns-rim-bottom: rgba(0, 0, 0, .3);
+    --ezp-ns-drop: rgba(0, 0, 0, .45);
+    --ezp-ns-glyph-shadow: rgba(0, 0, 0, .35);
+    --ezp-ns-glow: 60%;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --ezp-ns-updated: #20c997;
+        --ezp-ns-exp: #ff7043;
+        --ezp-ns-platform: #5c7cfa;
+        --ezp-ns-discussion: #339af0;
+        --ezp-ns-learning: #845ef7;
+        --ezp-ns-solution: #fab005;
+        --ezp-ns-snippet: #51cf66;
+        --ezp-ns-snippets3: #40c057;
+        --ezp-ns-project: #cc5de8;
+        --ezp-ns-ez: #c8743f;
+        --ezp-ns-people: #f06595;
+        --ezp-ns-minutes: #22b8cf;
+        --ezp-ns-about: #868e96;
+        --ezp-ns-new: #94d82d;
+        --ezp-ns-help: #ff6b6b;
+        --ezp-ns-default: #adb5bd;
+        --ezp-ns-glyph: #ffffff;
+        --ezp-ns-shine: #ffffff;
+        --ezp-ns-shade: #000000;
+        --ezp-ns-gloss: rgba(255, 255, 255, .34);
+        --ezp-ns-sweep: rgba(255, 255, 255, .5);
+        --ezp-ns-rim-top: rgba(255, 255, 255, .4);
+        --ezp-ns-rim-bottom: rgba(0, 0, 0, .3);
+        --ezp-ns-drop: rgba(0, 0, 0, .45);
+        --ezp-ns-glyph-shadow: rgba(0, 0, 0, .35);
+        --ezp-ns-glow: 60%;
+    }
+}
+.ezp-nsi-updated { --ezp-nsi-c: var(--ezp-ns-updated); }
+.ezp-nsi-exp { --ezp-nsi-c: var(--ezp-ns-exp); }
+.ezp-nsi-platform { --ezp-nsi-c: var(--ezp-ns-platform); }
+.ezp-nsi-discussion { --ezp-nsi-c: var(--ezp-ns-discussion); }
+.ezp-nsi-learning { --ezp-nsi-c: var(--ezp-ns-learning); }
+.ezp-nsi-solution { --ezp-nsi-c: var(--ezp-ns-solution); }
+.ezp-nsi-snippet { --ezp-nsi-c: var(--ezp-ns-snippet); }
+.ezp-nsi-snippets_for_ez_publish_3 { --ezp-nsi-c: var(--ezp-ns-snippets3); }
+.ezp-nsi-project { --ezp-nsi-c: var(--ezp-ns-project); }
+.ezp-nsi-ez { --ezp-nsi-c: var(--ezp-ns-ez); }
+.ezp-nsi-people { --ezp-nsi-c: var(--ezp-ns-people); }
+.ezp-nsi-minutes { --ezp-nsi-c: var(--ezp-ns-minutes); }
+.ezp-nsi-about { --ezp-nsi-c: var(--ezp-ns-about); }
+.ezp-nsi-new { --ezp-nsi-c: var(--ezp-ns-new); }
+.ezp-nsi-help { --ezp-nsi-c: var(--ezp-ns-help); }
+.ezp-nsi-default { --ezp-nsi-c: var(--ezp-ns-default); }
+
+.menubox-namespaces .menubox-content a { display: flex; align-items: center; gap: .65em; }
+.menubox-namespaces .menubox-content a:hover .ezp-nsi-label { text-decoration: underline; text-decoration-thickness: 1px; }
+.ezp-nsi {
+    position: relative;
+    display: inline-flex; flex: none; align-items: center; justify-content: center;
+    width: 1.625em; height: 1.625em;
+    overflow: hidden;
+    border-radius: .45em;
+    color: var(--ezp-ns-glyph);
+    background: var(--ezp-nsi-c, var(--ezp-ns-default));
+    background: linear-gradient(150deg,
+        color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 62%, var(--ezp-ns-shine)) 0%,
+        var(--ezp-nsi-c, var(--ezp-ns-default)) 55%,
+        color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 78%, var(--ezp-ns-shade)) 100%);
+    box-shadow:
+        inset 0 1px 0 var(--ezp-ns-rim-top),
+        inset 0 -1px 0 var(--ezp-ns-rim-bottom),
+        0 1px 2px var(--ezp-ns-drop),
+        0 3px 8px -2px color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) var(--ezp-ns-glow), transparent);
+    transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s ease, filter .18s ease;
+}
+/* the gloss: a soft highlight over the upper half */
+.ezp-nsi::before {
+    content: ""; position: absolute; inset: 0 0 48% 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, var(--ezp-ns-gloss), transparent);
+    pointer-events: none;
+}
+/* the shine: a diagonal light band that sweeps across on hover and focus */
+.ezp-nsi::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(115deg, transparent 35%, var(--ezp-ns-sweep) 50%, transparent 65%) no-repeat;
+    background-size: 250% 100%; background-position: 160% 0;
+    pointer-events: none;
+    transition: background-position .6s ease;
+}
+.ezp-nsi-glyph {
+    position: relative; z-index: 1;
+    width: 1.05em; height: 1.05em;
+    filter: drop-shadow(0 1px 0 var(--ezp-ns-glyph-shadow));
+}
+.ezp-nsi-glyph .ezp-nsi-fill { fill: currentColor; fill-opacity: .3; }
+.menubox-namespaces a:hover .ezp-nsi, .menubox-namespaces a:focus-visible .ezp-nsi {
+    transform: translateY(-1px) scale(1.1) rotate(-4deg);
+    filter: brightness(1.08) saturate(1.15);
+    box-shadow:
+        inset 0 1px 0 var(--ezp-ns-rim-top),
+        inset 0 -1px 0 var(--ezp-ns-rim-bottom),
+        0 2px 4px var(--ezp-ns-drop),
+        0 4px 14px -2px color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 75%, transparent);
+}
+.menubox-namespaces a:hover .ezp-nsi::after, .menubox-namespaces a:focus-visible .ezp-nsi::after { background-position: -60% 0; }
+@media (prefers-reduced-motion: reduce) {
+    .menubox-namespaces a:hover .ezp-nsi, .menubox-namespaces a:focus-visible .ezp-nsi { transform: none; }
+}
+@media (forced-colors: active) {
+    .ezp-nsi { background: none; box-shadow: none; color: CanvasText; }
+    .ezp-nsi::before, .ezp-nsi::after { display: none; }
+}
+
+/* ---- forms and buttons (wiki edit, login, search pages) ---------------------------------------------------- */
+input[type="text"], input[type="password"], input[type="email"], input[type="search"], input[type="url"], input[type="number"],
+select, textarea {
+    max-width: 100%;
+    min-height: 2.5rem;
+    padding: .45rem .7rem;
+    border: 1px solid var(--ezp-border);
+    border-radius: var(--ezp-radius-sm);
+    background: var(--ezp-surface);
+    color: var(--ezp-text);
+    font: inherit; font-size: 1rem;
+}
+textarea { min-height: 8rem; line-height: 1.5; }
+input:focus, select:focus, textarea:focus { outline: 3px solid var(--ezp-focus); outline-offset: 1px; border-color: var(--ezp-focus); }
+input.button, input.defaultbutton, input.default-button, input[type="submit"], input[type="button"], button.button, .button, .defaultbutton {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 2.5rem; margin: .25rem .25rem .25rem 0; padding: .45rem 1.1rem;
+    border: 1px solid var(--ezp-border); border-radius: 999px;
+    background: var(--ezp-surface-3); color: var(--ezp-text);
+    font: 600 .95rem/1.2 var(--ezp-font);
+    cursor: pointer;
+}
+input.button:hover, input[type="submit"]:hover, input[type="button"]:hover, .button:hover { border-color: var(--ezp-link); color: var(--ezp-link); }
+input.defaultbutton, input.default-button, .defaultbutton { background: var(--ezp-link); border-color: var(--ezp-link); color: var(--ezp-on-link); }
+input.defaultbutton:hover, input.default-button:hover, .defaultbutton:hover { background: var(--ezp-link-hover); color: var(--ezp-on-link); }
+input.button-disabled, input[disabled] { opacity: .55; cursor: not-allowed; }
+fieldset { margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius); }
+legend { padding: 0 .4rem; font-weight: 650; }
+label { font-weight: 600; }
+div.block { margin-bottom: 1rem; }
+div.block label { display: block; margin-bottom: .25rem; }
+div.buttonblock { margin: 1rem 0; }
+
+/* ---- the article ------------------------------------------------------------------------------------------- */
+.ezp-article-head h1 { margin-bottom: .35rem; }
+.ezp-article-head h1 a, .ezp-title-link, .class-namespace-link { color: var(--ezp-text-strong); }
+.class-namespace-link { color: var(--ezp-muted); font-weight: 600; }
+.ezp-article-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.1rem;
+    margin: 0 0 1.25rem; padding-bottom: .9rem;
+    border-bottom: 1px solid var(--ezp-border-soft);
+    color: var(--ezp-muted); font-size: .9rem;
+}
+.ezp-edit-link {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .25rem .8rem; border: 1px solid var(--ezp-link); border-radius: 999px;
+    font-weight: 600;
+}
+.ezp-edit-link:hover { background: var(--ezp-link); color: var(--ezp-on-link); text-decoration: none; }
+p.last-modified { color: var(--ezp-muted); font-size: .9rem; text-align: left; }
+
+.content-navigator {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem;
+    margin: 0 0 1.5rem; font-size: .925rem;
+}
+.content-navigator-forum-link { font-weight: 600; }
+.content-navigator-previous-disabled, .content-navigator-next-disabled { color: var(--ezp-muted); }
+.content-navigator > div { display: inline; }
+.content-navigator-arrow, .content-navigator-separator, .content-navigator-separator-disabled { display: inline; }
+
+/* tables of contents: the article's own and the automatic one */
+div.toc, nav.toc, .ezp-toc {
+    margin: 0 0 1.75rem; padding: .9rem 1.25rem;
+    border: 1px solid var(--ezp-toc-border); border-radius: var(--ezp-radius);
+    background: var(--ezp-toc-bg); color: var(--ezp-text);
+    font-size: .95rem;
+}
+.toc p, .ezp-toc-title { margin: 0 0 .4rem; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ezp-text-strong); }
+.toc ul, .ezp-toc ol { margin: 0; padding-left: 1.2rem; }
+.ezp-toc ol ol { padding-left: 1.1rem; }
+.ezp-toc li { margin: .15rem 0; }
+.ezp-toc-sub { font-size: .92em; }
+@media (min-width: 1280px) {
+    .ezp-has-toc { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 2rem; align-items: start; }
+    .ezp-has-toc > .ezp-toc { grid-column: 2; grid-row: 1; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; margin: 0; }
+    .ezp-has-toc > .ezp-toc-body { grid-column: 1; grid-row: 1; min-width: 0; }
+}
+
+/* code: the maroon rule of the old design, a copy button on every block */
+pre, code, kbd, samp, tt { font-family: var(--ezp-mono); }
+code, tt { padding: .1em .35em; border-radius: 4px; background: var(--ezp-code-bg); color: var(--ezp-code-text); font-size: .9em; }
+pre {
+    position: relative;
+    overflow: auto;
+    max-width: 100%;
+    margin: 0 0 1.25rem;
+    padding: .9rem 1rem;
+    border: 1px solid var(--ezp-border-soft); border-left: 3px solid var(--ezp-code-rule); border-radius: var(--ezp-radius-sm);
+    background: var(--ezp-code-bg); color: var(--ezp-code-text);
+    font-size: .875rem; line-height: 1.55;
+    tab-size: 4;
+}
+pre code { padding: 0; background: none; font-size: inherit; }
+pre.code { width: auto; font-size: .875rem; white-space: pre-wrap; border-style: solid; }
+.ezp-code { position: relative; }
+.ezp-code > pre { padding-right: 4.75rem; }
+.ezp-copy {
+    position: absolute; top: .45rem; right: .45rem; z-index: 1;
+    min-width: 0; min-height: 2rem; padding: .2rem .7rem; gap: .3rem;
+    border-radius: var(--ezp-radius-sm);
+    font-size: .8rem; font-weight: 600;
+    opacity: .9;
+}
+.ezp-copy:hover, .ezp-copy:focus-visible { opacity: 1; border-color: var(--ezp-link); color: var(--ezp-link); }
+.ezp-copy[data-state="done"] { color: var(--ezp-ins); border-color: var(--ezp-ins); }
+
+/* tables */
+.attribute-long table, table.list, table.renderedtable { border-collapse: collapse; }
+.attribute-long table:not(.renderedtable), table.list { display: block; max-width: 100%; overflow-x: auto; }
+.attribute-long table:not(.renderedtable) th, .attribute-long table:not(.renderedtable) td, table.list th, table.list td {
+    padding: .5rem .7rem; border: 1px solid var(--ezp-border-soft); vertical-align: top; text-align: left;
+}
+.attribute-long table:not(.renderedtable) th, table.list th { background: var(--ezp-surface-3); color: var(--ezp-text-strong); font-weight: 650; }
+table.list tr.bgdark, .attribute-long table:not(.renderedtable) tr:nth-child(even) td { background: var(--ezp-surface-2); }
+table.list tr.bglight { background: var(--ezp-surface); }
+#maincontent table.renderedtable { height: auto; width: 100% !important; }
+table.renderedtable td { padding: 0 1.25rem 1rem 0; vertical-align: top; }
+table.renderedtable h3 { margin-top: .25rem; font-size: 1.15rem; }
+/* A layout table whose tall cell spans several rows (the main page: the intro column spans the "Recent discussions"
+   and "Recently updated articles" rows) spreads the cell's extra height over every row it spans, which opened a large
+   empty block below the discussions list. Rows other than the last keep their content height (a row grows to its
+   content, so 1px is only a minimum); the extra height goes to the last row, below everything. Not in the one-column
+   layout below 601px, where the rows are blocks. */
+@media (min-width: 601px) {
+    table.renderedtable:has(td[rowspan]) tr:not(:last-child) { height: 1px; }
+}
+
+/* images and embedded objects */
+.object-left { float: left; margin: 0 1.25rem 1rem 0; }
+.object-right { float: right; margin: 0 0 1rem 1.25rem; }
+.object-center { margin: 1rem auto; text-align: center; }
+.attribute-long img { border-radius: var(--ezp-radius-sm); }
+
+/* ---- the main page ----------------------------------------------------------------------------------------- */
+.ezp-main-page .ezp-article-head h1 { font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.5rem); }
+.ezp-intro { margin: 0 0 1.5rem; font-size: 1.15rem; color: var(--ezp-text); }
+
+/* the activity lists of the main page (recent updates, discussions, Git) */
+.ezp-feed { position: relative; margin: .25rem 0 1.25rem; }
+.ezp-feed-list { margin: 0; padding: 0; list-style: none; }
+.ezp-feed-list > li { margin: 0; padding: .6rem 0; border-bottom: 1px solid var(--ezp-border-soft); }
+.ezp-feed-list > li:last-child { border-bottom: 0; }
+.ezp-feed-title { display: block; font-weight: 600; font-size: 1rem; line-height: 1.35; }
+.ezp-feed-ns { display: block; font-size: .8rem; font-weight: 600; letter-spacing: .03em; color: var(--ezp-muted); }
+.ezp-feed-ns a { color: var(--ezp-muted); }
+.ezp-feed-meta, .ezp-feed-updated { display: block; margin-top: .15rem; color: var(--ezp-muted); font-size: .825rem; }
+.ezp-feed-meta a { color: var(--ezp-muted); text-decoration: underline; text-decoration-color: var(--ezp-border); }
+.ezp-feed-message { display: block; margin-top: .2rem; color: var(--ezp-muted); font-size: .825rem; }
+.ezp-feed-message pre { margin: .25rem 0 0; padding: .4rem .6rem; border: 0; border-left: 2px solid var(--ezp-border); background: transparent; color: var(--ezp-muted); font-size: .8rem; white-space: pre-wrap; width: auto !important; }
+.ezp-feed-commits .ezp-feed-message pre { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ezp-feed-issue { display: inline-block; margin-top: .2rem; font-size: .825rem; font-weight: 600; }
+/* inline sizes from older stored content never shrink text below the readable size */
+.attribute-long [style*="xx-small"] { font-size: .825rem !important; }
+.attribute-long [style*="font-size: small"] { font-size: .9rem !important; }
+.attribute-long .content-view-children[style] { padding-left: 0 !important; }
+
+/* feed links, one component everywhere: icon + label in a row, RSS then Atom, the same icon size and gap.
+   In this design's lists: <p class="ezp-feedlinks"><a class="rss-link">img RSS</a><a class="atom-link">Atom</a></p>;
+   in the wiki pages: <span class="rss-link"><a><img></a> <a class="atom-link">Atom</a></span> */
+.ezp-feedlinks, span.rss-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ezp-feed-gap) calc(var(--ezp-feed-gap) * 3); margin: 0 0 .6rem; padding: 0; font-size: .8125rem; line-height: 1; }
+span.rss-link { display: inline-flex; margin: 0 0 .5rem; vertical-align: middle; }
+.ezp-feedlinks a, span.rss-link a { display: inline-flex; align-items: center; gap: var(--ezp-feed-gap); min-height: 1.5rem; padding: .15rem .1rem; border-radius: 4px; color: var(--ezp-muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.ezp-feedlinks a:hover, span.rss-link a:hover { color: var(--ezp-link); text-decoration: none; }
+.ezp-feedlinks a:focus-visible, span.rss-link a:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-feedlinks img, span.rss-link img { display: block; flex: none; width: var(--ezp-feed-icon); height: var(--ezp-feed-icon); }
+span.rss-link a:has(> img):not(.atom-link)::after { content: "RSS"; }
+.atom-link::before {
+    content: ""; flex: none; width: var(--ezp-feed-icon); height: var(--ezp-feed-icon); border-radius: 3px;
+    background: var(--ezp-atom) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'/%3E") center / 0 no-repeat;
+    -webkit-mask: none; mask: none;
+}
+.atom-link { position: relative; }
+.atom-link::after {
+    content: ""; position: absolute; left: calc(.1rem + 2px); top: 50%; width: calc(var(--ezp-feed-icon) - 4px); height: calc(var(--ezp-feed-icon) - 4px); transform: translateY(-50%);
+    background: var(--ezp-on-link);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23000' stroke='none'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(60 12 12)'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(120 12 12)'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='2.2' fill='%23000' stroke='none'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(60 12 12)'/%3E%3Cellipse cx='12' cy='12' rx='10' ry='4' transform='rotate(120 12 12)'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* the "Recent activity" card of the main page (owner 2026-12-13): one block, three tabs, "Recently updated articles"
+   first, "Recent development activity" and "Recent discussions" (parts/recent_activity.tpl, recent_tabs.tpl, recent_panel.tpl, recent_row.tpl;
+   ezpedia2027-tabs.js). Without script both panels show, stacked under their headings; with html.js the tab list
+   shows and only the selected panel, already before the script runs (html.ezp-recent-tab-discussions for a remembered
+   choice), so nothing moves. The main page's content still has the two old cells (a heading and a line each): the one
+   holding the card keeps only the card, the other one (marked by <updatedarticles>) folds away. */
+.ezp-main-page td:has(> .ezp-recent) > h3, .ezp-main-page td:has(> .ezp-recent) > p { display: none; }
+.ezp-main-page td:has(> .ezp-recent-moved) { display: none; }
+/* The main page's layout table (an intro cell spanning the rows of the old boxes) becomes one column wherever the card
+   is in it: the intro text, then the card right under it at the full width of the article. Side by side, the short
+   intro cell left a tall blank column beside the long card and the rowspan spread blank height over the rows. */
+.ezp-main-page table.renderedtable:has(.ezp-recent),
+.ezp-main-page table.renderedtable:has(.ezp-recent) tbody,
+.ezp-main-page table.renderedtable:has(.ezp-recent) tr:nth-child(n),
+.ezp-main-page table.renderedtable:has(.ezp-recent) td { display: block; width: auto !important; height: auto; }
+.ezp-main-page table.renderedtable:has(.ezp-recent) td { padding: 0; }
+/* The intro cell and the text above the table use the article's full width (owner 2026-12-13): the reading measure
+   comes from columns instead, two of them where at least two fit (column-width), one on narrow screens and at 200% zoom.
+   A section heading stays with its text; lists and feed blocks are not split over two columns. */
+.ezp-main-page .attribute-long > p, .ezp-main-page .attribute-long > h3, .ezp-main-page .ezp-article-head { max-width: none; }
+.ezp-main-page table.renderedtable:has(.ezp-recent) td[rowspan] {
+    margin: 0 0 calc(var(--ezp-space) * 1.5);
+    column-width: 24rem; column-gap: calc(var(--ezp-space) * 2.5);
+}
+.ezp-main-page td[rowspan] > h3 { break-after: avoid; margin-top: 0; padding-top: calc(var(--ezp-space) * .25); }
+.ezp-main-page td[rowspan] > p, .ezp-main-page td[rowspan] > ul, .ezp-main-page td[rowspan] > ol, .ezp-main-page td[rowspan] > div { break-inside: avoid; }
+.ezp-main-page td[rowspan] > p:first-child { margin-top: 0; }
+.ezp-main-page table.renderedtable:has(.ezp-recent) td:not(:has(*)),
+.ezp-main-page table.renderedtable:has(.ezp-recent) td:has(> .ezp-recent-moved) { display: none; }
+.ezp-recent { container-type: inline-size; }
+@container (min-width: 44rem) {
+    .ezp-recent-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--ezp-space) * 2); }
+}
+/* the development activity moved into the card too: its old heading and line in the intro column fold away */
+.ezp-main-page h3:has(+ p + .ezp-recent-moved-git), .ezp-main-page p:has(+ .ezp-recent-moved-git) { display: none; }
+.ezp-recent-updated { flex-basis: 100%; margin: 0; color: var(--ezp-muted); font-size: .8125rem; }
+.ezp-recent { margin: .25rem 0 var(--ezp-space); border: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius); background: var(--ezp-surface); }
+.ezp-tabs { display: none; }
+.js .ezp-tabs {
+    display: flex; gap: .25rem; padding: .4rem .5rem 0;
+    border-bottom: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius) var(--ezp-radius) 0 0; background: var(--ezp-surface-2);
+}
+.ezp-tab {
+    flex: 1 1 0; min-width: 0; margin: 0 0 -1px; padding: .5rem .6rem;
+    border: 0; border-bottom: 2px solid transparent; border-radius: var(--ezp-radius-sm) var(--ezp-radius-sm) 0 0;
+    background: transparent; color: var(--ezp-muted); font: inherit; font-size: .9rem; font-weight: 600; line-height: 1.25; text-align: center; overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.ezp-tab:hover { color: var(--ezp-text-strong); background: var(--ezp-surface-3); }
+.ezp-tab:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: -3px; }
+.ezp-tab[aria-selected="true"],
+.js.ezp-recent-tab-git .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="git"],
+.js.ezp-recent-tab-discussions .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="discussions"] { color: var(--ezp-link); border-bottom-color: var(--ezp-link); background: var(--ezp-surface); }
+.js.ezp-recent-tab-git .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="articles"],
+.js.ezp-recent-tab-discussions .ezp-recent:not(.is-ready) .ezp-tab[data-ezp-tab="articles"] { color: var(--ezp-muted); border-bottom-color: transparent; background: transparent; }
+.ezp-recent-panel { padding: .75rem var(--ezp-space) .4rem; }
+.ezp-recent-panel + .ezp-recent-panel { border-top: 1px solid var(--ezp-border-soft); }
+.ezp-recent-panel[hidden],
+.js .ezp-recent:not(.is-ready) .ezp-recent-panel:not([data-ezp-panel="articles"]),
+.js.ezp-recent-tab-git .ezp-recent:not(.is-ready) [data-ezp-panel="articles"],
+.js.ezp-recent-tab-discussions .ezp-recent:not(.is-ready) [data-ezp-panel="articles"] { display: none; }
+.js.ezp-recent-tab-git .ezp-recent:not(.is-ready) [data-ezp-panel="git"],
+.js.ezp-recent-tab-discussions .ezp-recent:not(.is-ready) [data-ezp-panel="discussions"] { display: block; }
+.js .ezp-recent-panel + .ezp-recent-panel { border-top: 0; }
+.ezp-recent-panel:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: -3px; border-radius: var(--ezp-radius); }
+.ezp-recent-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem var(--ezp-space); margin: 0 0 .35rem; }
+.ezp-recent-title { flex-basis: 100%; margin: 0; font-size: 1.15rem; }
+.js .ezp-recent-title { display: none; }
+.ezp-recent-intro { margin: 0; color: var(--ezp-muted); font-size: .9rem; }
+.ezp-recent-head .ezp-feedlinks { margin: 0; }
+.ezp-recent-list { margin: 0; padding: 0; list-style: none; }
+.ezp-recent-row {
+    display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: .2rem;
+    margin: 0 calc(var(--ezp-space) * -.5); padding: .6rem calc(var(--ezp-space) * .5);
+    border-top: 1px solid var(--ezp-border-soft);
+}
+.ezp-recent-row:hover { background: var(--ezp-surface-2); }
+.ezp-recent-link { display: block; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.ezp-recent-link:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; border-radius: 2px; }
+.ezp-chip {
+    display: inline-flex; flex: none; align-items: center; gap: .35rem; padding: .1rem .55rem .1rem .15rem;
+    border-radius: 999px; background: color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 14%, var(--ezp-surface));
+    color: var(--ezp-text); font-size: .75rem; font-weight: 600; line-height: 1.4; text-decoration: none; white-space: nowrap;
+}
+a.ezp-chip:hover { background: color-mix(in oklab, var(--ezp-nsi-c, var(--ezp-ns-default)) 26%, var(--ezp-surface)); color: var(--ezp-text-strong); text-decoration: none; }
+a.ezp-chip:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-chip .ezp-nsi { width: 1.4em; height: 1.4em; border-radius: 999px; }
+.ezp-recent-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .45rem; margin: 0; color: var(--ezp-muted); font-size: .8125rem; line-height: 1.5; }
+.ezp-recent-meta > * + *::before { content: "\00b7"; display: inline-block; margin-right: .45rem; color: var(--ezp-muted); text-decoration: none; }
+.ezp-recent-meta > .ezp-chip + *::before { content: none; }
+.ezp-recent-meta .ezp-chip { align-self: center; color: var(--ezp-text); text-decoration: none; }
+.ezp-recent-meta a.ezp-chip:hover { color: var(--ezp-text-strong); }
+.ezp-recent-meta a { color: var(--ezp-muted); text-decoration: underline; text-decoration-color: var(--ezp-border); }
+.ezp-recent-meta a:hover { color: var(--ezp-link); }
+.ezp-recent-version { font-variant-numeric: tabular-nums; }
+.ezp-recent-note { margin: 0; min-width: 0; overflow: hidden; color: var(--ezp-muted); font-size: .8125rem; white-space: nowrap; text-overflow: ellipsis; }
+.ezp-recent-empty { margin: .5rem 0; color: var(--ezp-muted); }
+@media (max-width: 600px) {
+    .js .ezp-tabs { padding: .35rem .35rem 0; }
+    .ezp-tab { padding: .45rem .3rem; font-size: .8125rem; }
+    .ezp-recent-panel { padding: .6rem .75rem .3rem; }
+}
+
+/* the OPML link (2026-12-13, owner): eZpedia's list of all its feeds, the third feed link after RSS and Atom, the same
+   tile size and placement as Atom, in its own color (--ezp-opml, light and dark): an outline (bullets under a bullet)
+   drawn on the tile. A shared icon part from the OPML work may replace the markup later; the class stays opml-link. */
+.opml-link { position: relative; }
+.opml-link::before { content: ""; flex: none; width: var(--ezp-feed-icon); height: var(--ezp-feed-icon); border-radius: 3px; background: var(--ezp-opml); }
+.opml-link::after {
+    content: ""; position: absolute; left: calc(.1rem + 2px); top: 50%; width: calc(var(--ezp-feed-icon) - 4px); height: calc(var(--ezp-feed-icon) - 4px); transform: translateY(-50%);
+    background: var(--ezp-on-link);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='5' cy='6' r='1.6' fill='%23000' stroke='none'/%3E%3Cpath d='M9.5 6H20'/%3E%3Ccircle cx='9' cy='12' r='1.6' fill='%23000' stroke='none'/%3E%3Cpath d='M13.5 12H20'/%3E%3Ccircle cx='9' cy='18' r='1.6' fill='%23000' stroke='none'/%3E%3Cpath d='M13.5 18H20'/%3E%3Cpath d='M5 8v10h2'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='5' cy='6' r='1.6' fill='%23000' stroke='none'/%3E%3Cpath d='M9.5 6H20'/%3E%3Ccircle cx='9' cy='12' r='1.6' fill='%23000' stroke='none'/%3E%3Cpath d='M13.5 12H20'/%3E%3Ccircle cx='9' cy='18' r='1.6' fill='%23000' stroke='none'/%3E%3Cpath d='M13.5 18H20'/%3E%3Cpath d='M5 8v10h2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---- other wiki views -------------------------------------------------------------------------------------- */
+div.context-information { margin: 1rem 0 2rem; color: var(--ezp-muted); }
+table#related-objects { width: 100%; }
+.feedback, .message-feedback, .message-warning, .message-error, div.warning, div.error {
+    margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid var(--ezp-border); border-left-width: 5px; border-radius: var(--ezp-radius-sm); background: var(--ezp-surface-2);
+}
+.message-error, div.error { border-left-color: var(--ezp-del); }
+.message-warning, div.warning { border-left-color: var(--ezp-accent); }
+div.feedback h2 { margin-top: 0; border: 0; }
+
+/* diff */
+div#diffview ul { display: block; margin: 0 0 .5rem; padding: .25rem .5rem; border-bottom: 1px solid var(--ezp-border); }
+div#diffview li { display: inline; margin: 0 .5rem 0 0; padding: 0; font-size: .9rem; list-style: none; }
+div.attribute-view-diff { padding: .5rem; border: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius-sm); }
+div.attribute-view-diff label { color: var(--ezp-muted); }
+div.attribute-view-diff-old { padding-bottom: .25rem; border-bottom: 1px dashed var(--ezp-border); }
+div.attribute-view-diff-new { padding-top: .25rem; }
+ins { color: var(--ezp-ins); text-decoration: none; border-bottom: 1px solid var(--ezp-ins); }
+del { color: var(--ezp-del); text-decoration: line-through; }
+div.blockchanges ins, div.blockchanges del { display: block; padding-left: .5rem; color: var(--ezp-text); text-decoration: none; border-bottom: 0; }
+div.blockchanges ins { border-left: .5rem solid var(--ezp-ins); }
+div.blockchanges del { border-left: .5rem solid var(--ezp-del); }
+div.previous ins, div.latest del { display: none; }
+div.previous del, div.latest ins { background: var(--ezp-mark); color: var(--ezp-mark-text); border-bottom: 0; text-decoration: none; }
+
+/* pagination */
+.pagenavigator { margin: 1.5rem 0; }
+.pagenavigator .pages span, .pagenavigator .pages a { display: inline-block; min-width: 2.25rem; padding: .25rem .5rem; text-align: center; border-radius: var(--ezp-radius-sm); }
+.pagenavigator .current { background: var(--ezp-link); color: var(--ezp-on-link); font-weight: 700; }
+
+/* ---- footer ------------------------------------------------------------------------------------------------ */
+.ezp-footer { margin-top: 2rem; padding: 1.5rem 0 0; border-top: 1px solid var(--ezp-border); color: var(--ezp-muted); font-size: .9rem; }
+.ezp-family ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.ezp-family li { margin: 0; }
+.ezp-family a { font-weight: 600; }
+.ezp-colophon p { margin: 0 0 .35rem; }
+
+/* ---- the sidebar handle (wide screens, 2026-12-13): a fixed button in the search bar, right before the search
+   form. It never moves when the sidebar opens or closes; only its chevron turns. Toggling is quick (.12s). ------ */
+.ezp-sidebar-handle { display: none; }
+@media (min-width: 961px) {
+    .ezp-searchbar { display: flex; align-items: center; gap: .6rem; }
+    .ezp-searchbar .ezp-search { flex: 1 1 auto; min-width: 0; }
+    #columns { transition: grid-template-columns .12s ease-out, gap .12s ease-out; }
+    #leftmenu { transition: opacity .1s ease-out, visibility 0s linear 0s; }
+    .ezp-sidebar-handle {
+        display: inline-flex; align-items: center; justify-content: center; flex: none;
+        width: 2.5rem; height: 2.5rem; padding: 0;
+        border: 1px solid var(--ezp-border); border-radius: var(--ezp-radius-sm);
+        background: var(--ezp-surface); color: var(--ezp-muted);
+        cursor: pointer;
+        transition: color .1s ease, border-color .1s ease;
+    }
+    .ezp-sidebar-handle:hover { color: var(--ezp-link); border-color: var(--ezp-link); }
+    .ezp-sidebar-handle:focus-visible { outline: 2px solid var(--ezp-focus); outline-offset: 2px; }
+    .ezp-sidebar-handle svg { transition: transform .12s ease-out; }
+    .ezp-sidebar-collapsed #columns { grid-template-columns: 0 minmax(0, 1fr); gap: 0; }
+    .ezp-sidebar-collapsed #leftmenu { visibility: hidden; opacity: 0; overflow: hidden; transition: opacity .1s ease-out, visibility 0s linear .1s; }
+    .ezp-sidebar-collapsed .ezp-sidebar-handle svg { transform: rotate(180deg); }
+    .ezp-editing .ezp-sidebar-handle { display: none; }
+}
+@media (min-width: 961px) and (prefers-reduced-motion: reduce) {
+    #columns, #leftmenu, .ezp-sidebar-handle svg { transition: none; }
+}
+
+/* ---- small screens: content first, the wiki menus slide in ------------------------------------------------ */
+@media (max-width: 960px) {
+    :root { --ezp-sidebar: 18rem; }
+    #topmenu { overflow-x: auto; }
+    .ezp-header { grid-template-columns: auto minmax(0, 1fr) auto; gap: .35rem .6rem; }
+    .ezp-header .ezp-menu-button { display: inline-flex; grid-column: 1; grid-row: 1; }
+    .ezp-brand { grid-column: 2; grid-row: 1; min-width: 0; }
+    .ezp-theme-toggle { grid-column: 3; grid-row: 1; }
+    #topmenu { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; }
+    #columns { display: block; }
+    #leftmenu {
+        position: fixed; inset: 0 auto 0 0; z-index: 50;
+        width: min(var(--ezp-sidebar), 86vw); max-height: none; height: 100%;
+        padding: 1rem; overflow: auto;
+        background: var(--ezp-page);
+        box-shadow: var(--ezp-shadow);
+        transform: translateX(-105%);
+        transition: transform .22s ease, visibility 0s linear .22s;
+        visibility: hidden;
+    }
+    .no-js #leftmenu { position: static; transform: none; visibility: visible; width: auto; box-shadow: none; padding: 0; margin-top: 1rem; }
+    .ezp-menu-open #leftmenu { transform: none; visibility: visible; transition: transform .22s ease; }
+    /* the slide-out panel's head: the wordmark (its colors follow the theme tokens) and the close button */
+    .ezp-menu-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin: -.25rem 0 .25rem; padding: 0 0 .75rem; border-bottom: 1px solid var(--ezp-border-soft); }
+    .ezp-menu-head .ezp-logo { min-width: 0; }
+    .ezp-menu-head .ezp-logo-name { font-size: 1.25rem; }
+    .ezp-menu-head .ezp-logo-tagline { font-size: .7rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ezp-menu-head .ezp-logo-mark { width: 30px; height: 30px; }
+    .ezp-menu-head .ezp-logo-text { min-width: 0; }
+    #leftmenu .ezp-menu-close { display: inline-flex; flex: none; }
+    .ezp-scrim { position: fixed; inset: 0; z-index: 40; background: var(--ezp-scrim); }
+    .ezp-scrim[hidden] { display: none; }
+    .ezp-menu-open { overflow: hidden; }
+    .no-js #columns { display: flex; flex-direction: column-reverse; }
+}
+@media (max-width: 600px) {
+    body { font-size: 1.0625rem; }
+    .ezp-logo-name { font-size: 1.3rem; }
+    .ezp-logo-tagline { font-size: .7rem; }
+    .ezp-logo-mark { width: 30px; height: 30px; }
+    .ezp-kbd { display: none; }
+    .ezp-main, #maincontent { border-radius: var(--ezp-radius-sm); }
+    .ezp-banner { align-items: flex-start; }
+    .ezp-banner a { white-space: normal; }
+    /* the main page's layout table becomes one column */
+    table.renderedtable, table.renderedtable tbody, table.renderedtable tr, table.renderedtable td { display: block; width: auto !important; }
+    table.renderedtable td { padding-right: 0; }
+    .object-left, .object-right { float: none; margin: 1rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+    #topmenu, .ezp-header, .ezp-searchbar, .ezp-banner, #leftmenu, .ezp-scrim, .ezp-copy, .ezp-family, .ezp-toc { display: none !important; }
+    body { background: #fff; color: #000; }
+    #columns { display: block; }
+    .ezp-main, #maincontent { border: 0; box-shadow: none; padding: 0; }
+    a { color: #000; text-decoration: underline; }
+}
+
+/* Sidebar search with suggestions (2026-12-13, rev. 2). The sidebar scrolls and its boxes clip overflow, so a
+   floating dropdown would be hidden. Here the list opens IN the box, under the field, at the box's full width:
+   it pushes the boxes below down instead of hiding behind them. Titles wrap to two lines, the namespace sits
+   under each title, so it reads clearly in the narrow column, the 960px menu and the phone menu. */
+.menubox.ezp-side-search { overflow: visible; }
+.ezp-search-side { position: relative; display: flex; flex-wrap: wrap; gap: .45rem; }
+.ezp-search-side .searchinput { flex: 1 1 100%; min-width: 0; }
+.ezp-suggest.ezp-suggest-side {
+    position: static; flex: 1 1 100%; order: 2;
+    max-height: min(22rem, 55vh); margin: 0; padding: .25rem;
+    box-shadow: none; border-radius: var(--ezp-radius-sm); font-size: .9rem;
+}
+.ezp-search-side .button { order: 3; }
+.ezp-suggest-side a { flex-direction: column; align-items: stretch; gap: .1rem; padding: .4rem .5rem; }
+.ezp-suggest-side a > span:first-child {
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; overflow-wrap: anywhere; line-height: 1.3; color: var(--ezp-text-strong);
+}
+.ezp-suggest-side .ezp-suggest-ns { font-size: .75rem; }
+.ezp-suggest-side li + li { border-top: 1px solid var(--ezp-border-soft); }
+
+/* signed-in pages from the shared cache (2026-12-14, ezpedia2027-me.js): the slots of the visitor's own parts take no
+   box of their own; the account links of a page kept for everybody stay hidden until the visitor's arrive (at most 3 s) */
+.ezp-me-slot { display: contents; }
+html.ezp-me-pending [data-ezp-me="account"] { visibility: hidden; }
+
+/* 2026-12-14: profile "Contact this person" button: room around the text */
+.ezp-profile-contact { margin: .75rem 0 0; }
+.ezp-profile-contact .ezp-btn { display: inline-block; padding: .55em 1.1em .6em; line-height: 1.35; }

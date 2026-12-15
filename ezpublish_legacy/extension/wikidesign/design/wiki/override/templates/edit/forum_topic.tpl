@@ -48,6 +48,8 @@
 
         <br/>
 
+        <p class="license-notice">{'By saving, you agree your contribution is licensed under the GFDL v1.3 or later and its copyright is assigned to the Exponential Foundation.'|i18n( 'design/wiki/content/edit' )} <a href={'/about/license'|ezurl}>{'License'|i18n( 'design/wiki/content/edit' )}</a></p>
+
         <div class="buttonblock">
             <input class="defaultbutton" type="submit" name="PublishButton" value="{'Send for publishing'|i18n('design/base')}" />
             <input class="button" type="submit" name="DiscardButton" value="{'Discard'|i18n('design/base')}" />

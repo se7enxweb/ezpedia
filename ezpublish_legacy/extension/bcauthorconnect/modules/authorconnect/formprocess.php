@@ -55,7 +55,7 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $name == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/bcauthorconnect', 'Name' ), 'description' => ezi18n( 'extension/bcauthorconnect', 'Input required.' ) );
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/bcauthorconnect', 'Name' ), 'description' => ezpI18n::tr( 'extension/bcauthorconnect', 'Input required.' ) );
 		}
 		else 
 		{
@@ -70,14 +70,14 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $email == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/bcauthorconnect', 'E-mail' ), 'description' => ezi18n( 'extension/bcauthorconnect', 'Input required.' ) );
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/bcauthorconnect', 'E-mail' ), 'description' => ezpI18n::tr( 'extension/bcauthorconnect', 'Input required.' ) );
 		}
 		else 
 		{
 			if ( !eZMail::validate( $email ) )
 			{
 				$validation['processed'] = true;
-				$validation['attributes'][] = array( 'name' => ezi18n( 'extension/bcauthorconnect', 'E-mail' ), 'description' => ezi18n( 'extension/bcauthorconnect', 'Invalid address syntax.' ) );
+				$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/bcauthorconnect', 'E-mail' ), 'description' => ezpI18n::tr( 'extension/bcauthorconnect', 'Invalid address syntax.' ) );
 			}
 			
 			$parameters['email'] = $email;
@@ -91,7 +91,7 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $subject == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/bcauthorconnect', 'Subject' ), 'description' => ezi18n( 'extension/bcauthorconnect', 'Input required.' ) );			
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/bcauthorconnect', 'Subject' ), 'description' => ezpI18n::tr( 'extension/bcauthorconnect', 'Input required.' ) );			
 		}
 		else 
 		{
@@ -106,7 +106,7 @@ if ( $Module->isCurrentAction( 'Send' ) )
 		if ( $message == '' )
 		{
 			$validation['processed'] = true;
-			$validation['attributes'][] = array( 'name' => ezi18n( 'extension/bcauthorconnect', 'Message' ), 'description' => ezi18n( 'extension/bcauthorconnect', 'Input required.' ) );			
+			$validation['attributes'][] = array( 'name' => ezpI18n::tr( 'extension/bcauthorconnect', 'Message' ), 'description' => ezpI18n::tr( 'extension/bcauthorconnect', 'Input required.' ) );			
 		}
 		else 
 		{
@@ -199,6 +199,6 @@ $Result = array();
 $Result['content'] = $tpl->fetch( 'design:authorconnect/formprocess.tpl' );
 $Result['left_menu'] = 'design:authorconnect/left_info.tpl';
 $Result['path'] = array( array( 'url' => false,
-                                'text' => ezi18n( 'extension/bcauthorconnect', 'Thank you' ) ) );
+                                'text' => ezpI18n::tr( 'extension/bcauthorconnect', 'Thank you' ) ) );
 
 ?>

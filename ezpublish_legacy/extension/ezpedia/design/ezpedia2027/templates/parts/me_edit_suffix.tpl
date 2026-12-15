@@ -1,0 +1,3 @@
+{* ezpedia2027: the "/f/<language>" an edit link of the current user ends in (their language preference), as
+   page_top.tpl and menubox/article.tpl compute it; empty without one. Used by ezpediame::state. *}
+{def $me_user=fetch( 'user', 'current_user' ) $me_lang=''}{if $me_user.is_logged_in}{def $me_class=fetch( 'content', 'class', hash( 'class_id', 4 ) ) $me_id=$me_user.contentobject.data_map.language.value.0}{set $me_lang=$me_class.data_map.language.content.options.$me_id.name}{undef $me_class $me_id}{/if}{if and( $me_lang|ne( 'Disabled' ), $me_lang|ne( '' ) )}/f/{$me_lang}{/if}{undef $me_user $me_lang}

@@ -37,6 +37,6 @@ PHP=/usr/bin/php
 05,10,15,20,25,30,35,40,45,50,55 * * * * cd $EZPUBLISHROOT && /etc/init.d/solr start
 
 # Make an overriting backup of the master external database
-35 5 * * * cd $EZPUBLISHROOT && cd extension/ezpedia/sql/ && mysqldump -u ezpedia -h mysql.master ezpedia_live --password=kgflop\!52369\. > ezpedia.dump.auto.sql && tar -zcf ezpedia.dump.auto.sql.tar.gz ezpedia.dump.auto.sql
+35 5 * * * cd $EZPUBLISHROOT && cd extension/ezpedia/sql/ && mysqldump -u ezpedia -h mysql.master ezpedia_live --password=YOUR_PASSWORD > ezpedia.dump.auto.sql && tar -zcf ezpedia.dump.auto.sql.tar.gz ezpedia.dump.auto.sql
 
 # fin crontab

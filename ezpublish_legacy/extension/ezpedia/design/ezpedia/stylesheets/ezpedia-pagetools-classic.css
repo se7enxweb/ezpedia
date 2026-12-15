@@ -1,0 +1,17 @@
+/* Classic design: the footer's page tools (owner 2026-12-13; markup parts/page_tools.tpl of design/ezpedia): Print,
+   OPML and Outline of this page, and All feeds (OPML), as one small centered link line above the classic footer text,
+   in the classic colors (#0066CC links, #5E5E5E footer text). The OPML tile in the same teal as the 2027 design's
+   light value. Loaded in Classic only, through [StylesheetSettings] CSSFileList (design.ini). */
+#footer ul.ezp-classic-pagetools { margin: 0 0 .8em; padding: 0 0 .8em; list-style: none; border-bottom: 1px solid #DCDCDC; font-size: .8em; }
+#footer ul.ezp-classic-pagetools li { display: inline; margin: 0 .6em; padding: 0; background: none; }
+#footer ul.ezp-classic-pagetools a { color: #0066CC; text-decoration: none; white-space: nowrap; }
+#footer ul.ezp-classic-pagetools a:hover, #footer ul.ezp-classic-pagetools a:focus { color: #004C99; text-decoration: underline; }
+#footer ul.ezp-classic-pagetools a:focus { outline: 2px solid #0066CC; outline-offset: 2px; }
+#footer .ezp-classic-pagetool-icon { width: 14px; height: 14px; margin-right: .3em; vertical-align: -2px; fill: #5E5E5E; }
+#footer a:hover .ezp-classic-pagetool-icon { fill: #004C99; }
+#footer .ezp-opml-icon .ezp-opml-icon-tile { fill: #0F766E; }
+#footer .ezp-opml-icon .ezp-opml-icon-glyph { stroke: #FFFFFF; }
+#footer .ezp-opml-icon .ezp-opml-icon-glyph g { fill: #FFFFFF; }
+@media print {
+    #footer ul.ezp-classic-pagetools { display: none; }
+}

@@ -3,9 +3,10 @@
      path=$module_result.path
      reverse_path=array()}
 {section show=is_set($module_result.title_path)}{set path=$module_result.title_path}{/section}
-{section loop=$:path}{set reverse_path=$:reverse_path|array_prepend($:item)}{/section}
+{* the content root (node 2, "Root") is left out of the title path (2026-12-13) *}
+{section loop=$:path}{if and( is_set( $:item.node_id ), gt( $:path|count, 1 ) )}{if ne( $:item.node_id, 2 )}{set reverse_path=$:reverse_path|array_prepend($:item)}{/if}{else}{set reverse_path=$:reverse_path|array_prepend($:item)}{/if}{/section}
 {set-block scope=root variable=site_title}{section loop=$Path:reverse_path}{$:item.text|wash}{delimiter} / {/delimiter}{/section} - {$site.title|wash}{/set-block}
-{if $module_result.node_id|eq( 4408 )}{set-block scope=root variable=site_title}{$site.title|wash} - eZ Publish CMS documentation encyclopedia{/set-block}{/if}
+{if $module_result.node_id|eq( 4408 )}{set-block scope=root variable=site_title}{$site.title|wash} - the community wiki of Exponential{/set-block}{/if}
 {/let}
 
     <title>{$site_title}</title>
@@ -25,8 +26,13 @@
 <meta name="{$meta:key|wash}" content="{$meta:item|wash}" />
 {/section}
 
+    <meta property="og:site_name" content="{$site.title|wash}" />
+    <meta property="og:title" content="{$site_title}" />
+    <meta property="og:type" content="website" />
+    {if is_set( $site.meta.description )}<meta property="og:description" content="{$site.meta.description|wash}" />{/if}
+
     <meta name="MSSmartTagsPreventParsing" content="TRUE" />
-    <meta name="generator" content="eZ Publish" />
+    <meta name="generator" content="Exponential" />
 
 {section show=$enable_link}
     {include uri="design:link.tpl" enable_help=$enable_help enable_link=$enable_link}

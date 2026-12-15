@@ -27,16 +27,17 @@ $FunctionList['export_by_node'] = array( 'name' => 'node_map',
                                                                  'type' => 'integer',
                                                                  'required' => true ) ) );
 
+// fetch( 'rss', 'list' ): the active exports (the page heads' feed links); the kernel's collection has no fetchList
 $FunctionList['list'] = array( 'name' => 'list',
                                'operation_types' => 'read',
-                               'call_method' => array( 'class' => 'eZRSSFunctionCollection',
+                               'call_method' => array( 'class' => 'ezpediaRSSFunctionCollection',
                                                        'method' => 'fetchList' ),
                                'parameter_type' => 'standard',
                                'parameters' => array() );
 
 $FunctionList['subtree_list'] = array( 'name' => 'subtree_list',
                                        'operation_types' => 'read',
-                                       'call_method' => array( 'class' => 'eZRSSFunctionCollection',
+                                       'call_method' => array( 'class' => 'ezpediaRSSFunctionCollection',
                                                                'method' => 'fetchSubtreeList' ),
                                        'parameter_type' => 'standard',
                                        'parameters' => array( array( 'name' => 'node_id',

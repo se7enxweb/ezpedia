@@ -1,0 +1,11 @@
+/* eZpedia: font hints per language (2026-12-13), both designs. Han characters differ between Japanese, Simplified
+   and Traditional Chinese, so each gets the system font made for it first; the browser falls back as usual when a
+   font is missing. Only elements with that lang attribute are affected (pages of /ja, /cn, /tw, /yue, /he, ...). */
+:lang(ja) { font-family: system-ui, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", Meiryo, "Noto Sans CJK JP", "Noto Sans JP", "Droid Sans Japanese", sans-serif; }
+:lang(zh-CN), :lang(zh-Hans) { font-family: system-ui, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "Droid Sans Fallback", sans-serif; }
+:lang(zh-TW), :lang(zh-Hant) { font-family: system-ui, "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK TC", "Noto Sans TC", "Source Han Sans TC", "Droid Sans Fallback", sans-serif; }
+:lang(zh-HK) { font-family: system-ui, "PingFang HK", "Microsoft JhengHei UI", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans HK", "Noto Sans CJK TC", "Droid Sans Fallback", sans-serif; }
+:lang(ko) { font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
+:lang(he) { font-family: system-ui, "Segoe UI", Arial, "Noto Sans Hebrew", "DejaVu Sans", sans-serif; }
+/* Latin code and settings keep the monospace font in every language */
+:lang(ja) code, :lang(ja) pre, :lang(zh) code, :lang(zh) pre, :lang(ko) code, :lang(ko) pre, :lang(he) code, :lang(he) pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace; }

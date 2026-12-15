@@ -1,0 +1,36 @@
+/* ezpedia tags (2026-12-13): the tag cloud (/tags), a tag's article list (/tags/tag/<slug>), the tags line of an
+   article and the "Trending tags" box. Colors come from the ezpedia2027 tokens where that design is active and fall
+   back to the inherited colors in the classic design. */
+.ezp-tags-intro { margin: 0 0 1em; color: var(--ezp-muted, inherit); }
+.ezp-tag-cloud { margin: 0 0 1.5em; padding: 0; list-style: none; line-height: 2.1; text-align: justify; }
+.ezp-tag-cloud li { display: inline; margin: 0 .55em 0 0; white-space: nowrap; }
+.ezp-tag-cloud a { text-decoration: none; }
+.ezp-tag-cloud a:hover, .ezp-tag-cloud a:focus { text-decoration: underline; }
+.ezp-tag-cloud .ezp-tag-count { font-size: .75rem; color: var(--ezp-muted, inherit); opacity: .8; }
+.ezp-tag-size-1 { font-size: .85em; }
+.ezp-tag-size-2 { font-size: 1em; }
+.ezp-tag-size-3 { font-size: 1.2em; }
+.ezp-tag-size-4 { font-size: 1.45em; }
+.ezp-tag-size-5 { font-size: 1.75em; font-weight: 600; }
+.ezp-tag-size-6 { font-size: 2.1em; font-weight: 700; }
+
+.ezp-tag-articles { margin: 0 0 1.5em; padding: 0; list-style: none; }
+.ezp-tag-articles li { padding: .55em 0; border-bottom: 1px solid var(--ezp-border-soft, #ddd); }
+.ezp-tag-articles .ezp-tag-article-title { font-weight: 600; }
+.ezp-tag-articles .ezp-tag-article-meta { display: block; font-size: .85em; color: var(--ezp-muted, inherit); }
+
+.ezp-article-tags { margin: 1.5em 0 .5em; padding: .6em 0 0; border-top: 1px solid var(--ezp-border-soft, #ddd); font-size: .9em; }
+.ezp-article-tags-label { font-weight: 600; margin-right: .4em; }
+/* Tags as chips (2026-12-13): no comma separators; each tag is its own pill, wrapping in rows. */
+.ezp-tag-list { display: inline-flex; flex-wrap: wrap; gap: .35em .4em; margin: 0; padding: 0; list-style: none; vertical-align: middle; }
+.ezp-tag-list li { display: inline-flex; margin: 0; padding: 0; }
+.ezp-tag-list li::before { content: none; }
+.ezp-tag-chip { display: inline-block; white-space: nowrap; padding: .15em .65em; font-size: .85em; line-height: 1.5; text-decoration: none;
+    color: var(--ezp-link, #1a5a96); background: var(--ezp-surface-2, #f2f5f8); border: 1px solid var(--ezp-border-soft, #d5dde5); border-radius: 999px; }
+.ezp-tag-chip:hover, .ezp-tag-chip:focus-visible { text-decoration: none; color: var(--ezp-on-link, #fff); background: var(--ezp-link, #1a5a96); border-color: var(--ezp-link, #1a5a96); }
+.ezp-tag-chip:focus-visible { outline: 2px solid var(--ezp-focus, #1a5a96); outline-offset: 2px; }
+.ezp-article-tags .ezp-tag-list { vertical-align: baseline; }
+.menubox .ezp-tag-list { display: flex; }
+
+.ezp-tags-pager { margin: 1em 0; }
+.ezp-tags-pager a, .ezp-tags-pager span { margin-right: 1em; }

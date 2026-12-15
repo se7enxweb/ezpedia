@@ -1,0 +1,160 @@
+/* ezpedia2027-notify: the notification bell, its panel and the popups (2026-12-13).
+   The popup is the former one-time banner (.ezp-banner), floating: fixed at the bottom so it never moves the page.
+   Every color is a token with a light and a dark value (the tokens of ezpedia2027.css, plus the few below). */
+
+:root {
+    --ezp-notify-badge-bg: #c2410c;
+    --ezp-notify-badge-text: #ffffff;
+    --ezp-notify-unread: #0066cc;
+    --ezp-notify-kind-bg: #fde7c8;
+    --ezp-notify-kind-text: #7a3e00;
+    --ezp-notify-width: 24rem;
+}
+html[data-theme="dark"] {
+    --ezp-notify-badge-bg: #fb923c;
+    --ezp-notify-badge-text: #16181c;
+    --ezp-notify-unread: #6cb4ff;
+    --ezp-notify-kind-bg: #4a3417;
+    --ezp-notify-kind-text: #ffd7a1;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --ezp-notify-badge-bg: #fb923c;
+        --ezp-notify-badge-text: #16181c;
+        --ezp-notify-unread: #6cb4ff;
+        --ezp-notify-kind-bg: #4a3417;
+        --ezp-notify-kind-text: #ffd7a1;
+    }
+}
+
+/* ---- the header's tools: bell and theme toggle side by side ---- */
+.ezp-header-tools { grid-column: 3; grid-row: 1; display: flex; align-items: center; gap: .4rem; }
+.ezp-header-tools .ezp-theme-toggle { grid-column: auto; grid-row: auto; }
+.ezp-notify { position: relative; }
+.ezp-notify-button {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 2.75rem; min-height: 2.75rem;
+    border: 1px solid var(--ezp-border); border-radius: 999px;
+    background: var(--ezp-surface); color: var(--ezp-text);
+    cursor: pointer; font: inherit;
+}
+.ezp-notify-button:hover, .ezp-notify-button[aria-expanded="true"] { border-color: var(--ezp-link); color: var(--ezp-link); }
+.ezp-notify-button svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.no-js .ezp-notify { display: none; }
+.ezp-notify-badge {
+    position: absolute; top: -.2rem; right: -.25rem;
+    min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem;
+    border: 2px solid var(--ezp-page); border-radius: 999px;
+    background: var(--ezp-notify-badge-bg); color: var(--ezp-notify-badge-text);
+    font: 700 .68rem/1 var(--ezp-font);
+    display: inline-flex; align-items: center; justify-content: center;
+}
+.ezp-notify-badge[hidden] { display: none; }
+
+/* ---- the panel ---- */
+.ezp-notify-panel {
+    position: absolute; top: calc(100% + .5rem); right: 0; z-index: 60;
+    width: min(var(--ezp-notify-width), calc(100vw - 1.5rem));
+    max-height: min(32rem, 75vh); overflow: auto;
+    border: 1px solid var(--ezp-border); border-radius: var(--ezp-radius);
+    background: var(--ezp-surface); color: var(--ezp-text); box-shadow: var(--ezp-shadow);
+    overscroll-behavior: contain;
+}
+.ezp-notify-panel[hidden] { display: none; }
+.ezp-notify-head {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; gap: .5rem;
+    padding: .55rem .55rem .55rem 1rem;
+    border-bottom: 1px solid var(--ezp-border-soft);
+    background: var(--ezp-surface);
+}
+.ezp-notify-head h2 { flex: 1; margin: 0; padding: 0; border: 0; font-size: 1rem; color: var(--ezp-text-strong); }
+.ezp-notify-head h2:focus { outline: none; }
+.ezp-notify-head h2:focus-visible { outline: 2px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-notify-markall {
+    padding: .35rem .6rem; border: 0; border-radius: var(--ezp-radius-sm);
+    background: transparent; color: var(--ezp-link); font: 600 .85rem/1.2 var(--ezp-font); cursor: pointer;
+}
+.ezp-notify-markall:hover { background: var(--ezp-toc-bg); }
+.ezp-notify-markall:disabled { color: var(--ezp-muted); cursor: default; background: transparent; }
+.ezp-notify-panel .ezp-banner-close { min-width: 2.25rem; min-height: 2.25rem; }
+.ezp-notify-list { margin: 0; padding: .3rem; list-style: none; }
+.ezp-notify-item { margin: 0; }
+.ezp-notify-item + .ezp-notify-item { border-top: 1px solid var(--ezp-border-soft); }
+.ezp-notify-item a {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem .75rem;
+    padding: .6rem .75rem .6rem 1.4rem; border-radius: var(--ezp-radius-sm);
+    color: var(--ezp-text); text-decoration: none;
+}
+.ezp-notify-item a:hover, .ezp-notify-item a:focus-visible { background: var(--ezp-toc-bg); color: var(--ezp-text-strong); text-decoration: none; }
+.ezp-notify-item a:focus-visible { outline: 2px solid var(--ezp-focus); outline-offset: -2px; }
+.ezp-notify-item .ezp-notify-kind { grid-column: 1; justify-self: start; }
+.ezp-notify-date { grid-column: 2; grid-row: 1; color: var(--ezp-muted); font-size: .78rem; white-space: nowrap; }
+.ezp-notify-title { grid-column: 1 / -1; font-weight: 600; line-height: 1.35; }
+.ezp-notify-text { grid-column: 1 / -1; color: var(--ezp-muted); font-size: .875rem; line-height: 1.4; }
+.ezp-notify-item.is-unread a::before {
+    content: ""; position: absolute; left: .55rem; top: 1rem;
+    width: .5rem; height: .5rem; border-radius: 50%; background: var(--ezp-notify-unread);
+}
+.ezp-notify-item:not(.is-unread) .ezp-notify-title { font-weight: 500; }
+.ezp-notify-empty { margin: 0; padding: 1.25rem 1rem; color: var(--ezp-muted); text-align: center; }
+.ezp-notify-empty[hidden] { display: none; }
+.ezp-notify-scrim { display: none; }
+
+/* the kind, a small label in the banner's colors */
+.ezp-notify-kind {
+    display: inline-block; padding: .05rem .45rem; border-radius: 999px;
+    background: var(--ezp-notify-kind-bg); color: var(--ezp-notify-kind-text);
+    font: 700 .68rem/1.5 var(--ezp-font); letter-spacing: .04em; text-transform: uppercase;
+}
+
+/* ---- the popup: the banner, floating at the bottom right ---- */
+.ezp-notify-popups {
+    position: fixed; right: 1rem; bottom: 1rem; z-index: 55;
+    width: min(26rem, calc(100vw - 2rem));
+    pointer-events: none;
+}
+.ezp-banner.ezp-notify-popup {
+    pointer-events: auto;
+    align-items: flex-start; margin: 0;
+    box-shadow: var(--ezp-shadow);
+    animation: ezp-notify-in .28s ease-out both;
+}
+.ezp-notify-popup.is-leaving { animation: ezp-notify-out .2s ease-in both; }
+.ezp-notify-popup-body { flex: 1; min-width: 0; }
+.ezp-notify-popup-body .ezp-notify-kind { margin-bottom: .3rem; }
+.ezp-notify-popup p { margin: 0; line-height: 1.45; }
+.ezp-notify-popup-title { display: block; color: var(--ezp-text-strong); }
+.ezp-notify-popup a { white-space: normal; }
+.ezp-notify-popup .ezp-banner-close { flex: none; margin: -.25rem -.2rem 0 0; }
+@keyframes ezp-notify-in { from { opacity: 0; transform: translateY(.75rem); } to { opacity: 1; transform: none; } }
+@keyframes ezp-notify-out { to { opacity: 0; transform: translateY(.5rem); } }
+@media (prefers-reduced-motion: reduce) {
+    .ezp-banner.ezp-notify-popup, .ezp-notify-popup.is-leaving { animation: none; }
+}
+
+/* ---- phones: the panel is a bottom sheet, the popup spans the width ---- */
+@media (max-width: 600px) {
+    .ezp-header-tools { gap: .3rem; }
+    .ezp-notify-panel {
+        position: fixed; top: auto; left: 0; right: 0; bottom: 0;
+        width: auto; max-height: 75vh;
+        border-radius: var(--ezp-radius) var(--ezp-radius) 0 0; border-bottom: 0;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .ezp-notify-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: var(--ezp-scrim); }
+    .ezp-notify-scrim[hidden] { display: none; }
+    .ezp-notify-open { overflow: hidden; }
+    .ezp-notify-popups { left: .5rem; right: .5rem; bottom: .5rem; width: auto; }
+    .ezp-notify-item a { padding-top: .75rem; padding-bottom: .75rem; }
+}
+
+@media (forced-colors: active) {
+    .ezp-notify-badge, .ezp-notify-kind { border: 1px solid CanvasText; }
+    .ezp-notify-item.is-unread a::before { background: CanvasText; }
+}
+@media print {
+    .ezp-notify, .ezp-notify-popups, .ezp-notify-scrim { display: none !important; }
+}

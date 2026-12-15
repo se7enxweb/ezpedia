@@ -1,0 +1,14 @@
+/* eZpedia Classic: right-to-left pages (ar, ur, fa siteaccesses; <html dir="rtl">, 2026-12-13).
+   The Classic layout floats the menu column left and indents the content with margin-left; on a right-to-left page
+   the menu goes to the right and the content is indented from the right. Nothing here applies to a left-to-right page. */
+[dir="rtl"] #leftmenu { float: right; }
+[dir="rtl"] #maincontent { margin-left: 0; margin-right: 17%; }
+[dir="rtl"] #maincontent { border-left: 0; border-right: 1px solid #BCBCBC; }
+[dir="rtl"] #topmenu li { margin-left: 0; margin-right: 5em; }
+[dir="rtl"] .menubox-content ul, [dir="rtl"] .menubox-content ul.languages { padding-left: 0; padding-right: 2em; }
+[dir="rtl"] .menubox-content ul.languages { padding-right: 1em; }
+/* Code and settings stay left to right inside a right-to-left page. */
+[dir="rtl"] pre, [dir="rtl"] code, [dir="rtl"] kbd, [dir="rtl"] samp { direction: ltr; unicode-bidi: isolate; text-align: left; }
+@media (max-width: 600px) {
+    [dir="rtl"] #topmenu li { margin-right: 1em; }
+}

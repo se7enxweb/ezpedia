@@ -1,61 +1,127 @@
-# eZ Publish 5
+# eZpedia
 
-## What is eZ Publish?
-**eZ Publish 5** is a professional PHP CMS (content management system).
+eZpedia is the community wiki of Exponential: documentation, tutorials, snippets
+and solutions for the Exponential CMS, written by its community since 2007. It
+runs on Exponential itself.
 
-It strives to be database, platform and browser independent. Because it is
-browser based it can be used from anywhere, on any device, as long as you have
-access to the Internet. One of it's unique features is how you can model
-content without having to change your database. It allows you to effectively
-define model structures using fields, trees and relations, and has a very
-flexible permission system which allows you to define who has access to
-perform actions under which limiting factors.
+- Live site: https://ezpedia.exponential.earth/
+- Mirror installation guide: https://ezpedia.exponential.earth/en/help/installation
+- Quick installation: https://ezpedia.exponential.earth/en/project/ezpedia_quick_installation
+- Downloads (daily database dump, var package and manifest): https://ezpedia.exponential.earth/download/
 
-eZ Publish exists in two versions; this, the community version is available under
-the GPLv2 license, while several extended versions for enterprise & business is available
-under a more permissive business license, see [ez.no](http://ez.no/) for more info.
+This repository holds the eZpedia-specific code: the site extensions with their
+designs, and safe example settings for a mirror. The upstream project tree it
+started from is described in [README.default.md](README.default.md).
 
-## Install, Upgrade and Getting started
-For installation & upgrade instructions, see [INSTALL.md](https://github.com/ezsystems/ezpublish-community/blob/master/INSTALL.md).
+## What is in this repository
 
-To get started with coding, see [GETTING_STARTED.md](https://github.com/ezsystems/ezpublish-community/blob/master/GETTING_STARTED.md).
+Everything a mirror needs lives under `ezpublish_legacy/`:
+
+| Path | Contents |
+| --- | --- |
+| `ezpublish_legacy/extension/ezpedia` | The eZpedia extension: the 2027 design (`design/ezpedia2027`), the Classic design (`design/ezpedia`), wiki templates, classes, modules, translations, the mirror export scripts (`bin/shell/exportMirrorDB.sh`, `bin/shell/exportMirrorVar.sh`, `bin/php/exportmirror.php`), the eZpedia Book builder (`bin/php/book.php`, `bin/shell/book_build.sh`, `lib/book/composer.json`) |
+| `ezpublish_legacy/extension/wikidesign` | The base wiki design (`design/wiki`) |
+| `ezpublish_legacy/extension/bcauthorconnect` | Author contact forms |
+| `ezpublish_legacy/extension/bcfetchxml` | Template operator that fetches remote XML (recent activity feeds) |
+| `ezpublish_legacy/extension/wrapoperator` | Template operator `wrap` |
+| `ezpublish_legacy/settings/override/site.ini.append.php.example` | Global settings for a mirror |
+| `ezpublish_legacy/settings/siteaccess/en/site.ini.append.php.example` | The English siteaccess (2027 design, Classic switch) |
+| `ezpublish_legacy/settings/siteaccess/admin/site.ini.append.php.example` | The administration siteaccess |
+
+The example settings contain no secrets, host names or keys: replace every
+example value with your own. Real settings, `var/`, caches, logs and user data
+are never committed here.
+
+Extensions that are published as Composer packages are not copied here; a
+mirror installs them with Composer:
+
+- Included with Exponential 6.0.15: `ezoe`, `ezjscore`, `OWSimpleOperator`, `ezgmaplocation`
+- Added for eZpedia: `se7enxweb/changelog`, `se7enxweb/str_replace`,
+  `se7enxweb/syndication`, `se7enxweb/exp_share`, `se7enxweb/exp_sso`
+
+Other directories of this repository (older copies of third-party extensions
+and the upstream project files) are kept for history and are not needed for a
+mirror.
 
 ## Requirements
-**eZ Publish 5** has the same requirements as [Symfony2](http://symfony.com/doc/master/reference/requirements.html),
-plus the [regular eZ Publish 4 ones](http://doc.ez.no/eZ-Publish/Technical-manual/4.x/Installation/Normal-installation/Requirements-for-doing-a-normal-installation).
 
-Minimum PHP version is 5.3.17, but 5.5.x is recommended.
+- Exponential 6.0.15 (https://github.com/se7enxweb/exponential)
+- PHP 8.x, 8.0 up to and including 8.6, with mysqli, gd or imagick, intl,
+  mbstring, xml and zip, and Composer
+- MariaDB 10.6 or newer, or MySQL 8.0 or newer
+- A web server: Exponential Velocity, Apache or nginx
+- curl, gzip, tar, sha256sum and jq
 
-## Backwards compatibility
-eZ Publish 5 is **100% data compatible** with version 4, as in the same
-database can be used by following the [normal](http://doc.ez.no/eZ-Publish/Upgrading) upgrade path.
+## Setting up a mirror
 
-## Architecture
+The full explanation of every step is the installation guide linked above.
+The commands, run from an empty working directory:
 
-### Public API
-**eZ Publish 5** relies on a flexible, layered, service oriented API.
-The Public API consists of the Model (the M in MVC) and all
-apis related to operations available for this Model. More info can be found
-in /vendor/ezsystems/ezpublish-kernel/Readme.md after installation.
+```bash
+# 1. Exponential 6.0.15
+git clone https://github.com/se7enxweb/exponential.git ezpedia
+cd ezpedia
+composer install --no-dev
 
-### MVC
-eZ Publish 5 is built on top of **[Symfony2](http://symfony.com)** full stack framework, taking advantage of
-every component provided, including all its **Hierarchical Model View Controller** (aka *HMVC*) power.
+# 2. The eZpedia extensions and example settings
+composer require --no-dev se7enxweb/changelog se7enxweb/str_replace se7enxweb/syndication se7enxweb/exp_share se7enxweb/exp_sso
+git clone --depth 1 https://github.com/se7enxweb/ezpedia.git ../ezpedia-source
+for e in ezpedia wikidesign bcauthorconnect bcfetchxml wrapoperator; do
+  cp -a ../ezpedia-source/ezpublish_legacy/extension/$e extension/
+done
+for f in override/site.ini.append.php siteaccess/en/site.ini.append.php siteaccess/admin/site.ini.append.php; do
+  mkdir -p settings/$(dirname $f)
+  cp ../ezpedia-source/ezpublish_legacy/settings/$f.example settings/$f
+done
+# edit settings/override/site.ini.append.php: database password, host name, e-mail addresses
 
-### Chained routing
-A chain router is introduced, allowing to take advantage of declared routes in the `routing.yml` config file as well as
-URL aliases to match content (aka *dynamic routing*), or routing fallback to the old eZ Publish 4 modules.
+# 3. The newest matched pair: database dump + var package + manifest
+BASE=https://ezpedia.exponential.earth/download
+TS=$(curl -fsS "$BASE/" | grep -o 'ezpedia-mirror-manifest-[0-9]\{8\}-[0-9]\{4\}\.json' | sort -u | tail -n 1 | sed 's/^ezpedia-mirror-manifest-//; s/\.json$//')
+curl -fO "$BASE/ezpedia-mirror-manifest-$TS.json"
+curl -fO "$BASE/ezpedia_live-mirror-of-db-$TS.sql.gz"
+curl -fO "$BASE/ezpedia-var-$TS.tar.gz"
 
-### Template engine
-The default template engine used by the system is **[Twig](http://twig.sensiolabs.org/)**.
-**Twig** is a modern, powerful and easy to extend template engine.
+# 4. Verify both files against the manifest (both lines must say OK)
+jq -r '.pair[] | "\(.sha256)  \(.file)"' "ezpedia-mirror-manifest-$TS.json" | sha256sum -c -
 
-> As Symfony2 allows usage of multiple template engines, it is also possible to do so in eZ Publish 5, but all the
-> content oriented functionality are only available with Twig.
+# 5. Import the database (an empty database ezpedia with a user ezpedia) and unpack the storage files
+zcat "ezpedia_live-mirror-of-db-$TS.sql.gz" | mysql -u ezpedia -p ezpedia
+tar -xzf "ezpedia-var-$TS.tar.gz"
 
+# 6. Permissions, admin password, autoloads, search index, caches
+chown -R www-data:www-data var
+php bin/php/expuserresetpassword.php admin --generate --apply
+php bin/php/ezpgenerateautoloads.php --extension
+php bin/php/updatesearchindex.php --clean
+php bin/php/ezcache.php --clear-all
+```
 
-## COPYRIGHT
-Copyright (C) 1999-2014 eZ Systems AS. All rights reserved.
+Then open `https://<your host>/en/`.
 
-## LICENSE
-http://www.gnu.org/licenses/gpl-2.0.txt GNU General Public License v2
+## The daily mirror package
+
+Every day at 23:40 Pacific time eZpedia publishes a matched pair built from one
+consistent database snapshot, and keeps the newest 30 pairs:
+
+- `ezpedia_live-mirror-of-db-YYYYMMDD-HHMM.sql.gz`: the database dump, scrubbed
+  of personal data and secrets (anonymous user names, no e-mail addresses,
+  password hashes, sessions, keys or private messages)
+- `ezpedia-var-YYYYMMDD-HHMM.tar.gz`: exactly the storage files the dump refers
+  to, under `var/plain_site/storage`
+- `ezpedia-mirror-manifest-YYYYMMDD-HHMM.json`: the consistency point, row
+  counts and the SHA-256 checksum of both files; written last
+
+Never mix files with different timestamps. The search index and the site
+settings are not part of the package. The export scripts that build the pair
+are in `ezpublish_legacy/extension/ezpedia/bin/`.
+
+## License
+
+- Code: GNU General Public License, version 2 or (at your option) any later
+  version (GPLv2+). See [LICENSE](LICENSE).
+- Content (the wiki articles in the database dump and the storage files): GNU
+  Free Documentation License, version 1.3 or any later version (GFDL v1.3 or
+  later). Copyright is assigned to the Exponential Foundation. A mirror must
+  keep these license and copyright notices. See
+  https://ezpedia.exponential.earth/en/about/license

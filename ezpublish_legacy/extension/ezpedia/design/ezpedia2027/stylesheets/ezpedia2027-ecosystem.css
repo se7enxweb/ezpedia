@@ -1,0 +1,65 @@
+/* ezpedia2027: the main page's "Ecosystem" block (owner 2026-12-13; markup parts/ecosystem_feeds.tpl and
+   parts/ecosystem_row.tpl, custom tag <ecosystemfeeds>). One card with the tab component of the "Recent activity" card
+   (.ezp-tabs/.ezp-tab, .ezp-recent-panel, .ezp-recent-list/-row/-link/-meta, .ezp-chip in ezpedia2027.css); this file
+   adds only the card, a tab strip that scrolls sideways instead of squeezing seven tabs, and the source chips.
+   Only the design's tokens; the source colors are new tokens with dark values below. Loaded through
+   [StylesheetSettings] Ezpedia2027CSSFileList (design.ini). */
+:root {
+    --ezp-eco-exponential-news: #f05a28;
+    --ezp-eco-exponential-blog: #4263eb;
+    --ezp-eco-share-blogs: #0ca678;
+    --ezp-eco-sevenx-blog: #ae3ec9;
+    --ezp-eco-sevenx-news: #1c7ed6;
+    --ezp-eco-the-sync: #e8590c;
+    --ezp-eco-initial-ink: #ffffff;
+}
+html[data-theme="dark"] {
+    --ezp-eco-exponential-news: #ff8a5c;
+    --ezp-eco-exponential-blog: #7b93ff;
+    --ezp-eco-share-blogs: #38d9a9;
+    --ezp-eco-sevenx-blog: #da77f2;
+    --ezp-eco-sevenx-news: #4dabf7;
+    --ezp-eco-the-sync: #ffa94d;
+    --ezp-eco-initial-ink: #16181c;
+}
+@media (prefers-color-scheme: dark) {
+    html:not([data-theme="light"]) {
+        --ezp-eco-exponential-news: #ff8a5c;
+        --ezp-eco-exponential-blog: #7b93ff;
+        --ezp-eco-share-blogs: #38d9a9;
+        --ezp-eco-sevenx-blog: #da77f2;
+        --ezp-eco-sevenx-news: #4dabf7;
+        --ezp-eco-the-sync: #ffa94d;
+        --ezp-eco-initial-ink: #16181c;
+    }
+}
+.ezp-eco { container-type: inline-size; margin: .25rem 0 var(--ezp-space); border: 1px solid var(--ezp-border-soft); border-radius: var(--ezp-radius); background: var(--ezp-surface); }
+@container (min-width: 44rem) {
+    .ezp-eco .ezp-recent-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--ezp-space) * 2); }
+}
+/* seven tabs: one line that scrolls sideways (touch, wheel, keyboard via the tabs) rather than wrapping */
+.js .ezp-eco .ezp-tabs { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; overscroll-behavior-x: contain; }
+.ezp-eco .ezp-tab { flex: 0 0 auto; white-space: nowrap; overflow-wrap: normal; }
+.ezp-eco .ezp-recent-head { margin-bottom: .2rem; }
+.ezp-eco .ezp-recent-intro a { font-weight: 600; }
+.ezp-eco .ezp-recent-row { padding-top: .45rem; padding-bottom: .45rem; gap: .1rem; }
+.ezp-eco .ezp-recent-meta time { font-variant-numeric: tabular-nums; }
+/* the source chip: the namespace chip's shape, tinted with the source's color, its initial in a dot */
+.ezp-eco-chip { --ezp-nsi-c: var(--ezp-muted); }
+.ezp-eco-c-exponential-news { --ezp-nsi-c: var(--ezp-eco-exponential-news); }
+.ezp-eco-c-exponential-blog { --ezp-nsi-c: var(--ezp-eco-exponential-blog); }
+.ezp-eco-c-share-blogs { --ezp-nsi-c: var(--ezp-eco-share-blogs); }
+.ezp-eco-c-sevenx-blog { --ezp-nsi-c: var(--ezp-eco-sevenx-blog); }
+.ezp-eco-c-sevenx-news { --ezp-nsi-c: var(--ezp-eco-sevenx-news); }
+.ezp-eco-c-the-sync { --ezp-nsi-c: var(--ezp-eco-the-sync); }
+.ezp-eco-initial {
+    display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.4em; height: 1.4em;
+    border-radius: 999px; background: var(--ezp-nsi-c); color: var(--ezp-eco-initial-ink); font-size: .9em; font-weight: 700; line-height: 1;
+}
+/* On the main page the intro cell is set in two text columns (ezpedia2027.css, td[rowspan] column-width): the
+   "Ecosystem" heading, its line and the card span both, so the card gets the article's full width under its heading. */
+.ezp-main-page td[rowspan] > h3:has(+ p + .ezp-eco),
+.ezp-main-page td[rowspan] > p:has(+ .ezp-eco),
+.ezp-main-page td[rowspan] > .ezp-eco { column-span: all; }
+.ezp-main-page td[rowspan] > h3:has(+ p + .ezp-eco) { margin-top: calc(var(--ezp-space) * 1.25); }
+.ezp-main-page td[rowspan] > p:has(+ .ezp-eco) { margin-bottom: .5rem; }

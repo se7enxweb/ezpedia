@@ -15,7 +15,7 @@ if ( !isset ( $Params['RSSFeed'] ) )
 }
 
 $feedName = $Params['RSSFeed'];
-$RSSExport = eZRSSExport::fetchByName( $feedName );
+$RSSExport = ezpediaRSSExport::fetchByName( $feedName );
 
 // Get and check if RSS Feed exists
 if ( !$RSSExport )
@@ -24,10 +24,19 @@ if ( !$RSSExport )
     return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
 }
 
+if ( !$RSSExport->hasSourceNode() )
+{
+    // every node the export read from was removed: no feed to give
+    eZDebug::writeNotice( 'No source node of RSSExport ' . $feedName . ' exists any more' );
+    return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
+}
+
 $config = eZINI::instance( 'site.ini' );
 $cacheTime = intval( $config->variable( 'RSSSettings', 'CacheTime' ) );
 
 $lastModified = gmdate( 'D, d M Y H:i:s', time() ) . ' GMT';
+// how old the document sent is: 0 when rendered now, the age of the RSS cache file otherwise
+$feedAge = 0;
 
 eZURI::setTransformURIMode( 'full' );
 
@@ -54,12 +63,13 @@ else
         $xmlDoc = $RSSExport->attribute( 'rss-xml-content' );
         // Get current charset
         $charset = eZTextCodec::internalCharset();
-        $rssContent = trim( $xmlDoc );
+        $rssContent = trim( (string)$xmlDoc );
         $cacheFile->storeContents( $rssContent, 'rsscache', 'xml' );
     }
     else
     {
         $lastModified = gmdate( 'D, d M Y H:i:s', $cacheFile->mtime() ) . ' GMT';
+        $feedAge = max( 0, time() - $cacheFile->mtime() );
 
         if( isset( $_SERVER['HTTP_IF_MODIFIED_SINCE'] ) )
         {
@@ -82,6 +92,13 @@ else
     }
 }
 
+// A document that could not be produced leaves nothing to send: a 404, never an empty 200
+if ( !is_string( $rssContent ) || trim( $rssContent ) === '' )
+{
+    eZDebug::writeError( 'Nothing to serve for RSS feed ' . $feedName );
+    return $Module->handleError( eZError::KERNEL_NOT_AVAILABLE, 'kernel' );
+}
+
 // Set header settings
 $httpCharset = eZTextCodec::httpCharset();
 header( 'Last-Modified: ' . $lastModified );
@@ -90,6 +107,19 @@ if ( $RSSExport->attribute( 'rss_version' ) === 'ATOM' )
     header( 'Content-Type: application/xml; charset=' . $httpCharset );
 else
     header( 'Content-Type: application/rss+xml; charset=' . $httpCharset );
+
+// A feed is the same for every visitor: a shared cache in front of the site (the web
+// server's response cache, a proxy) may keep it for [RSSSettings] HTTPCacheMaxAge seconds
+// (empty: CacheTime), less the age of the copy sent, so no copy outlives that lifetime.
+// 0 keeps the no-cache headers.
+$httpMaxAge = $config->hasVariable( 'RSSSettings', 'HTTPCacheMaxAge' ) ? trim( $config->variable( 'RSSSettings', 'HTTPCacheMaxAge' ) ) : '';
+$httpMaxAge = ( $httpMaxAge === '' ? $cacheTime : (int)$httpMaxAge ) - $feedAge;
+if ( $httpMaxAge > 0 )
+{
+    header( 'Cache-Control: public, max-age=' . $httpMaxAge );
+    header( 'Expires: ' . gmdate( 'D, d M Y H:i:s', time() + $httpMaxAge ) . ' GMT' );
+    header_remove( 'Pragma' );
+}
 
 header( 'Content-Length: ' . strlen( $rssContent ) );
 header( 'X-Powered-By: ' . eZPublishSDK::EDITION );

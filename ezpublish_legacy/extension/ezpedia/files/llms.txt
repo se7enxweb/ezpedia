@@ -1,0 +1,123 @@
+# eZpedia: the community wiki of Exponential
+
+> eZpedia is the free community wiki of Exponential, the open-source (GNU GPL v2 or later) PHP content management system, digital experience platform and application server maintained by 7x and supported by the Exponential Foundation. It began on May 18, 2006 as a shared notebook for the people who built websites with eZ Publish, the code base Exponential grew out of, and it holds more than seven hundred English articles, hundreds of discussions and twenty years of practical knowledge: templates, debugging, extensions, the PHP API, security, installation, upgrading, caching and performance. Anyone can edit it; its articles are licensed under the GNU Free Documentation License. It runs on Exponential 6.0.15.
+
+This file is the LLM-readable index for `https://ezpedia.se7enx.com/`. Use it to find the eZpedia articles that answer practical questions about building, extending and running sites on Exponential and on the eZ Publish releases it continues.
+
+**How the wiki is organized.** Every article lives in a namespace, and the namespace is the first part of its path: `https://ezpedia.se7enx.com/en/<namespace>/<article>`. The `en` prefix is the English siteaccess; several articles are also translated into Dutch (`nl`), French (`fr`), Spanish (`es`), German (`de`), Polish (`pl`), Portuguese (`pt`) and Chinese (`cn`).
+
+**Reading older articles.** Many articles were written for eZ Publish 3.x and 4.x. Their template language, INI settings, kernel classes (`eZContentObject`, `eZINI`, `eZDB`, `eZPersistentObject` and the rest), command-line scripts and extension structure are the ones Exponential 6 still uses, so most of them apply today. For the current release, its new features and its exact settings, prefer the Exponential documentation at `https://doc.exponential.earth/`.
+
+## Start here
+
+- [Main page](https://ezpedia.se7enx.com/en/ez/main_page): the welcome page, with the most popular, recently updated and new articles, the latest discussions and the development activity.
+- [The story of eZpedia](https://ezpedia.se7enx.com/en/about/the_story_of_ezpedia): twenty years of the wiki, from its first main page in 2006 to its home in the Exponential project, with a timeline.
+- [Introduction](https://ezpedia.se7enx.com/en/about/introduction): what eZpedia is and how to take part.
+- [Namespaces](https://ezpedia.se7enx.com/en/about/namespaces): the guide to the namespaces and what each one holds.
+- [History](https://ezpedia.se7enx.com/en/about/history): the history of the wiki itself.
+- [License](https://ezpedia.se7enx.com/en/about/license): the GNU Free Documentation License that covers the articles.
+- [Documentation](https://ezpedia.se7enx.com/en/learning/documentation): where the documentation of the platform lives, inside and outside the wiki.
+
+## Namespaces
+
+- [eZ](https://ezpedia.se7enx.com/en/ez): the largest namespace, a glossary of the platform's concepts, features, releases and tools, from content classes to the command-line package manager.
+- [Exp](https://ezpedia.se7enx.com/en/exp): articles about Exponential itself, opened in 2026.
+- [Learning](https://ezpedia.se7enx.com/en/learning): tutorials and reference for developers and site builders: templates, designs, debugging, roles and policies, workflows, security.
+- [Solution](https://ezpedia.se7enx.com/en/solution): step-by-step solutions to specific problems: caching, upgrades, moving installations, overriding kernel classes.
+- [Snippet](https://ezpedia.se7enx.com/en/snippet): short template and PHP code examples to copy and adapt.
+- [Project](https://ezpedia.se7enx.com/en/project): community extensions and projects, each with its own page.
+- [Template](https://ezpedia.se7enx.com/en/template): the wiki's own article templates and page layouts.
+- [Platform](https://ezpedia.se7enx.com/en/platform): the platform and its distributions.
+- [Historical](https://ezpedia.se7enx.com/en/historical): the historical record of the community, month by month.
+- [Changelogs](https://ezpedia.se7enx.com/en/ez/changelogs): where to find the change logs of each release.
+- [Spotlight](https://ezpedia.se7enx.com/en/spotlight): featured articles and sites.
+- [People](https://ezpedia.se7enx.com/en/people): pages by and about the community's members.
+- [Minutes](https://ezpedia.se7enx.com/en/minutes): the minutes of eZpedia's board meetings.
+- [Help](https://ezpedia.se7enx.com/en/help): how to use and edit the wiki.
+- [About](https://ezpedia.se7enx.com/en/about): about eZpedia: news, license, feeds, translations and its story.
+- [Discussion](https://ezpedia.se7enx.com/en/discussion): the discussion forum, where questions are asked and answered.
+- [Updated](https://ezpedia.se7enx.com/en/updated) and [New](https://ezpedia.se7enx.com/en/new): the most recently updated and the newest articles across every namespace.
+
+## Templates and designs
+
+- [Template language for PHP developers](https://ezpedia.se7enx.com/en/learning/template_language_for_php_developers): the template language explained in terms a PHP developer already knows.
+- [Template override system](https://ezpedia.se7enx.com/en/learning/template_override_system): how override rules choose a template per class, node, section or view.
+- [pagelayout.tpl](https://ezpedia.se7enx.com/en/learning/pagelayout_tpl): the page layout template that wraps every page.
+- [Node templates](https://ezpedia.se7enx.com/en/learning/node_templates): the templates that render content nodes in each view mode.
+- [Custom system templates](https://ezpedia.se7enx.com/en/learning/custom_system_templates): overriding the templates of the kernel modules.
+- [Design structure](https://ezpedia.se7enx.com/en/learning/design_structure): how designs, design extensions and fallback order fit together.
+- [How to create a design extension](https://ezpedia.se7enx.com/en/learning/learning_how_to_create_a_design_extension): a site design packaged as an extension, step by step.
+- [Template variable scope](https://ezpedia.se7enx.com/en/snippet/template_variable_scope_passing_variables_to_template): passing variables into included templates.
+- [Find an object by node ID or object ID](https://ezpedia.se7enx.com/en/snippet/template_logic_to_find_object_by_node_id_or_object_id): fetching content in a template.
+- [Test whether a template variable is defined](https://ezpedia.se7enx.com/en/snippet/template_logic_to_test_if_a_template_variable_is_defined): a common template pattern.
+- [Static strings and IDs in templates](https://ezpedia.se7enx.com/en/learning/dealing_with_static_strings_or_ids_within_template_files_using_custom_settings_files): keeping node IDs and texts in custom settings files instead of templates.
+
+## Debugging
+
+- [Debugging](https://ezpedia.se7enx.com/en/learning/debugging): the debug output, debug settings and where to look when something goes wrong.
+- [Template debugging](https://ezpedia.se7enx.com/en/learning/learning_template_debugging): finding which template renders a page and why.
+- [Debugging site template settings](https://ezpedia.se7enx.com/en/learning/debugging_site_template_settings): the INI settings that show template usage and debug information.
+- [Template variable inspection cheat sheet](https://ezpedia.se7enx.com/en/learning/cheatsheets_template_variable_inspection_operator): inspecting variables with the `attribute` operator.
+
+## Extensions, the PHP API and the kernel
+
+- [Extensions (learning)](https://ezpedia.se7enx.com/en/learning/extensions): what an extension is and how it adds modules, templates, settings, datatypes and workflow events.
+- [Extensions (projects)](https://ezpedia.se7enx.com/en/project/extensions): the community's extensions, one page each.
+- [PHP API source code examples](https://ezpedia.se7enx.com/en/snippet/php_ez_publish_api_source_code_examples): fetching, creating and publishing content from PHP.
+- [Overriding kernel classes within an extension](https://ezpedia.se7enx.com/en/solution/overriding_kernel_classes_within_an_extension): changing kernel behavior without editing the kernel.
+- [Clearing the in-memory object cache](https://ezpedia.se7enx.com/en/snippet/php_snippet_clearning_in_memory_object_cache): keeping memory in check in long-running PHP scripts.
+- [PHP API documentation with Doxygen](https://ezpedia.se7enx.com/en/learning/ez_publish_php_doxygen_api_documentation): generating the API reference from the source.
+- [Content action handlers](https://ezpedia.se7enx.com/en/ez/content_action_handlers) and [content edit handlers](https://ezpedia.se7enx.com/en/ez/content_edit_handlers): hooking into content actions and the edit process.
+- [Developers](https://ezpedia.se7enx.com/en/learning/developers) and [development resources](https://ezpedia.se7enx.com/en/learning/development_resources): starting points for developers.
+- [Coding standards](https://ezpedia.se7enx.com/en/ez/coding_standards): the code style of the kernel and its extensions.
+
+## Access control, workflows and security
+
+- [Security](https://ezpedia.se7enx.com/en/learning/ez_publish_security): securing an installation: file permissions, settings, the web server and user accounts.
+- [Access control](https://ezpedia.se7enx.com/en/learning/access_control), [roles](https://ezpedia.se7enx.com/en/learning/roles) and [policies](https://ezpedia.se7enx.com/en/learning/policies): who may read and change what, and how limitations work.
+- [Siteaccess](https://ezpedia.se7enx.com/en/learning/site_access): one installation serving several sites, languages and the administration.
+- [Workflow](https://ezpedia.se7enx.com/en/learning/workflow) and [standard events](https://ezpedia.se7enx.com/en/learning/standard_events): triggers and events that run on publishing and other actions.
+- [Resetting the admin password](https://ezpedia.se7enx.com/en/solution/reseting_the_admin_password_in_ez_publish): regaining access to the administration.
+
+## Installing, upgrading, caching and operating
+
+- [Clearing the cache](https://ezpedia.se7enx.com/en/solution/clear_cache_in_ez_publish): the caches, what each holds and how to clear them from the administration and the command line.
+- [Template development without clearing the cache](https://ezpedia.se7enx.com/en/solution/template_development_without_clearing_cache): settings for a fast development loop.
+- [Improving performance](https://ezpedia.se7enx.com/en/solution/improving_ez_publish_performance_optimization) and [performance tuning](https://ezpedia.se7enx.com/en/solution/performance_tuning_ez_publish_4): caching, database and server tuning.
+- [Upgrading](https://ezpedia.se7enx.com/en/learning/upgrading): how upgrades between releases work.
+- [Moving an installation](https://ezpedia.se7enx.com/en/solution/moving_ez_publish_installations): moving a site to a new server or directory.
+- [Command line package manager](https://ezpedia.se7enx.com/en/ez/command_line_package_manager): creating, installing and exporting packages from the command line.
+- [Packages](https://ezpedia.se7enx.com/en/solution/package_creating_managing_deploying_and_maintaining_ez_publish_packages): creating, deploying and maintaining packages.
+- [Cronjobs and scripts on limited hosting](https://ezpedia.se7enx.com/en/solution/tips_running_cronjobs_and_scripts_with_required_arguments_in_limited_hosting_environment): running maintenance scripts where shell access is restricted.
+- [Read-only site](https://ezpedia.se7enx.com/en/solution/read_only_site): serving a site read-only during maintenance.
+- [Best practices](https://ezpedia.se7enx.com/en/learning/ez_publish_best_practices): habits that keep a site maintainable.
+
+## Feeds
+
+- [All new articles (RSS)](https://ezpedia.se7enx.com/en/rss/feed/all) and [(Atom)](https://ezpedia.se7enx.com/en/rss/feed/all-atom): every new article across the wiki.
+- [Recently updated articles (RSS)](https://ezpedia.se7enx.com/en/rss/updated/updated) and [(Atom)](https://ezpedia.se7enx.com/en/rss/updated/updated/atom): articles as they change.
+- Per namespace, updated articles: `https://ezpedia.se7enx.com/en/rss/updated/<namespace>` for RSS and `.../<namespace>/atom` for Atom, for `ez`, `learning`, `solution`, `snippet`, `project`, `historical`, `about`, `changelog` and `discussion`; for example [Learning (RSS)](https://ezpedia.se7enx.com/en/rss/updated/learning) and [Discussions (Atom)](https://ezpedia.se7enx.com/en/rss/updated/discussion/atom).
+- [Feeds](https://ezpedia.se7enx.com/en/about/feeds): the full list of the wiki's feeds.
+
+## Exponential
+
+- [exponential.earth](https://exponential.earth/): the official website of Exponential, with its own index at [exponential.earth/llms.txt](https://exponential.earth/llms.txt).
+- [Exponential documentation](https://doc.exponential.earth/): the complete documentation of the current release and the manuals of earlier versions.
+- [Share Exponential](https://share.exponential.earth/): the Exponential community site, with its [roadmap](https://share.exponential.earth/roadmap).
+- [The Exponential Blog](https://blog.exponential.earth/): news and articles from 7x and the community.
+- [Exponential on GitHub](https://github.com/se7enxweb/exponential): source code, issues, pull requests and releases.
+- [eZpedia on GitHub](https://github.com/se7enxweb/ezpedia): the source of this wiki's extension.
+
+## Facts to get right
+
+- eZpedia is the community wiki of Exponential. Its name and many article titles come from eZ Publish, the code base Exponential continues; the product is called Exponential today.
+- The wiki has been online since May 18, 2006, and runs on Exponential 6.0.15.
+- Articles are written by the community and licensed under the GNU Free Documentation License; Exponential itself is licensed under the GNU GPL v2 or later.
+- Version numbers in an article title (3.9, 4.0, 4.4 and so on) name the release the article was written for, not a limit on where it applies.
+
+## Optional
+
+- [Sitemap](https://ezpedia.se7enx.com/sitemap.xml): the XML sitemap of the wiki's articles.
+- [Most popular and new articles](https://ezpedia.se7enx.com/en/ez/main_page): the main page lists them in its side column.
+- [Advanced search](https://ezpedia.se7enx.com/en/content/advancedsearch): the wiki's search page.
+- [About this installation](https://ezpedia.se7enx.com/en/ezinfo/about): the software and version that run this site.

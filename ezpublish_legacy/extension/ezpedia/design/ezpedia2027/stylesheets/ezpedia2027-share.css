@@ -1,0 +1,25 @@
+/* ezpedia2027: the Share box (exp_share, 2026-12-14). eZpedia's tokens for exp_share's button and pop-up, and the
+   button's place in the sidebar. Tokens only, both themes follow by themselves (the --ezp-* values switch). */
+:root {
+    --exp-share-bg: var(--ezp-surface);
+    --exp-share-fg: var(--ezp-text);
+    --exp-share-muted: var(--ezp-muted);
+    --exp-share-border: var(--ezp-border-soft);
+    --exp-share-tile-bg: var(--ezp-surface-3);
+    --exp-share-tile-hover-bg: var(--ezp-surface-2);
+    --exp-share-accent: var(--ezp-link);
+    --exp-share-on-accent: var(--ezp-on-link);
+    --exp-share-danger: var(--ezp-del);
+    --exp-share-success: var(--ezp-ins);
+    --exp-share-focus: var(--ezp-focus);
+    --exp-share-radius: var(--ezp-radius);
+    --exp-share-radius-sm: var(--ezp-radius-sm);
+    --exp-share-shadow: var(--ezp-shadow);
+    --exp-share-backdrop: var(--ezp-scrim);
+    --exp-share-font: var(--ezp-font);
+    --exp-share-btn-border: var(--ezp-border-soft);
+    --exp-share-btn-fg: var(--ezp-link);
+    --exp-share-btn-hover-bg: var(--ezp-surface-3);
+    --exp-share-btn-radius: var(--ezp-radius-sm);
+}
+.menubox-share .exp-share-btn-menubox { inline-size: 100%; justify-content: center; }

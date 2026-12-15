@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+    <ShortName>eZpedia</ShortName>
+    <Description>Search eZpedia, the community wiki of Exponential</Description>
+    <Tags>eZpedia Exponential wiki documentation</Tags>
+    <LongName>eZpedia search</LongName>
+    <Image width="16" height="16" type="image/x-icon">https://ezpedia.se7enx.com/favicon.ico</Image>
+    <Url type="text/html" method="get" template="https://ezpedia.se7enx.com/content/search?SearchText={searchTerms}"/>
+    <Attribution>Content by the eZpedia contributors, available under the GNU Free Documentation License v1.3 or later, copyright assigned to the Exponential Foundation. Hosted by 7x.</Attribution>
+    <SyndicationRight>open</SyndicationRight>
+    <AdultContent>false</AdultContent>
+    <Language>en-us</Language>
+    <InputEncoding>UTF-8</InputEncoding>
+    <OutputEncoding>UTF-8</OutputEncoding>
+</OpenSearchDescription>

@@ -1,0 +1,29 @@
+/* ezpedia2027: the footer's page tools (owner 2026-12-13; markup parts/page_tools.tpl): Print, OPML and Outline of this
+   page, and All feeds (OPML). Icon buttons with a short label, tokens only (ezpedia2027.css), so light and dark follow
+   the design. The OPML tile (parts/feed_icon_opml.tpl) takes --ezp-opml / --ezp-on-link like the feed links of the
+   main page (.opml-link). Loaded after ezpedia2027.css through [StylesheetSettings] Ezpedia2027CSSFileList. */
+.ezp-pagetools { margin: 0 0 1.25rem; }
+.ezp-pagetools-list { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.ezp-pagetools-list li { margin: 0; }
+.ezp-pagetools-feeds { margin-left: auto; }
+.ezp-pagetool {
+    display: inline-flex; align-items: center; gap: .45rem; min-height: 2.25rem; padding: .35rem .8rem;
+    border: 1px solid var(--ezp-border); border-radius: var(--ezp-radius-sm); background: var(--ezp-surface);
+    color: var(--ezp-text); font-size: .8125rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap;
+    transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+.ezp-pagetool:hover { border-color: var(--ezp-link); color: var(--ezp-link); text-decoration: none; }
+.ezp-pagetool:focus-visible { outline: 3px solid var(--ezp-focus); outline-offset: 2px; }
+.ezp-pagetool-icon { display: block; flex: none; width: 16px; height: 16px; fill: currentColor; }
+.ezp-opml-icon .ezp-opml-icon-tile { fill: var(--ezp-opml); }
+.ezp-opml-icon .ezp-opml-icon-glyph { stroke: var(--ezp-on-link); }
+.ezp-opml-icon .ezp-opml-icon-glyph g { fill: var(--ezp-on-link); }
+@media (max-width: 600px) {
+    .ezp-pagetools-feeds { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ezp-pagetool { transition: none; }
+}
+@media print {
+    .ezp-pagetools { display: none; }
+}

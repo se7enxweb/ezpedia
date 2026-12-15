@@ -1,39 +1,6 @@
-#!/bin/bash
-
-
-if [ $(id --user) -eq 0 ]; then
-  echo "INFO: Switching to user www-data..."
-  su www-data -c $0
-  exit $?
-fi
-
-# Package Command Variables
-packageCmd='tar --dereference -zcf';
-site='ezpedia';
-dir='var';
-
-# Export Database Variable Calculations
-timestamp=$(date +"%Y%m%d-%H%M");
-dumpFilePackage="download/$site-$dir-$timestamp.tar.gz";
-
-# Clean Var Directory
-rm -vrf var/autoload/ezp_*;
-rm -vrf var/cache/* var/plain_site/cache/* var/log/*;
-
-if [ ! -d "download" ]; then
-  mkdir download
-fi
-
-# Package Var Directory
-$packageCmd $dumpFilePackage $dir;
-
-# Regenerate autoloads
-php ./bin/php/ezpgenerateautoloads.php -o;
-php ./bin/php/ezpgenerateautoloads.php -e;
-
-# Inform the user
-echo "";
-echo "Var Directory Package: "$dumpFilePackage;
-echo "";
-
-# End
+#!/usr/bin/env bash
+# Since 2026-12-14 the database dump and the var/ package are only built as a
+# pair captured at one point in time (see exportMirrorEzpediaData.sh); building
+# one alone would let them drift apart. This entry point is kept for the 2017
+# name and runs the paired export. The 2017 script is kept as *.orig-2017.
+exec "$(dirname "$(readlink -f "$0")")/exportMirrorEzpediaData.sh" "$@"

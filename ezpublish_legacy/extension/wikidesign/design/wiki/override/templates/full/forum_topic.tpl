@@ -76,8 +76,8 @@
             <input class="button forum-keep-me-updated" type="submit" name="ActionAddToNotification" value="{'Keep me updated'|i18n( 'design/base' )}" />
             <input type="hidden" name="NodeID" value="{$node.node_id}" />
             <input type="hidden" name="ClassIdentifier" value="forum_reply" />
-	    <input type="hidden" name="ContentLanguageCode" value="eng-GB" />
-            <input name="ContentObjectLanguageCode" value="eng-GB" type="hidden" />
+	    <input type="hidden" name="ContentLanguageCode" value="eng-US" />
+            <input name="ContentObjectLanguageCode" value="eng-US" type="hidden" />
         </form>
         {section-else}
            <p>
@@ -138,7 +138,7 @@
                    {case match=1}
                        <div align="right" style="position:relative;top:-33px;"><form method="post" action={"content/action/"|ezurl}>
                        <input type="hidden" name="ContentObjectID" value="{$reply.object.id}" />
-		       <input name="ContentObjectLanguageCode" value="eng-GB" type="hidden" />
+		       <input name="ContentObjectLanguageCode" value="eng-US" type="hidden" />
 
                        <input style="font-size:0.7em;" class="button" type="submit" name="EditButton" value="{'Edit'|i18n('design/base')}" />
                        </form></div>
@@ -188,7 +188,7 @@
                   {* section show=$node.object.can_edit}
                       <form method="post" action={"content/action/"|ezurl}>
                           <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
-			  <input name="ContentObjectLanguageCode" value="eng-GB" type="hidden" />
+			  <input name="ContentObjectLanguageCode" value="eng-US" type="hidden" />
                           <input class="button forum-account-edit" type="submit" name="EditButton" value="{'Edit'|i18n('design/base')}" />
                       </form>
                   {/section *}
@@ -204,7 +204,7 @@
                    {case match=1}
                        <div align="right" style="position:relative;top:-33px;"><form method="post" action={"content/action/"|ezurl}>
                        <input type="hidden" name="ContentObjectID" value="{$node.object.id}" />
-                       <input name="ContentObjectLanguageCode" value="eng-GB" type="hidden" />
+                       <input name="ContentObjectLanguageCode" value="eng-US" type="hidden" />
                        <input style="font-size:0.7em;" class="button" type="submit" name="EditButton" value="{'Edit'|i18n('design/base')}" />
 	               </form></div>
                    {/case}
@@ -237,8 +237,8 @@
                 <input class="button forum-keep-me-updated" type="submit" name="ActionAddToNotification" value="{'Keep me updated'|i18n( 'design/base' )}" />
                 <input type="hidden" name="NodeID" value="{$node.node_id}" />
                 <input type="hidden" name="ClassIdentifier" value="forum_reply" />
-  	        <input type="hidden" name="ContentLanguageCode" value="eng-GB" />
-		<input name="ContentObjectLanguageCode" value="eng-GB" type="hidden" />
+  	        <input type="hidden" name="ContentLanguageCode" value="eng-US" />
+		<input name="ContentObjectLanguageCode" value="eng-US" type="hidden" />
             </form>
             {section-else}
                <p>

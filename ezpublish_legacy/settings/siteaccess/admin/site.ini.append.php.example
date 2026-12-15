@@ -1,0 +1,15 @@
+<?php /* #?ini charset="utf-8"?
+# eZpedia mirror: the administration siteaccess. Copy to settings/siteaccess/admin/site.ini.append.php
+# in your Exponential 6.0.15 installation.
+
+[SiteSettings]
+DefaultPage=content/dashboard
+LoginPage=custom
+
+[SiteAccessSettings]
+RequireUserLogin=true
+
+[DesignSettings]
+SiteDesign=admin2
+AdditionalSiteDesignList[]=admin
+*/ ?>

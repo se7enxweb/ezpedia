@@ -8,13 +8,15 @@
 # If array is empty means the alphabetical navigation will be disabled.
 # ContentFilterList[]
 
-ContentFilterList[]=eng-GB
+ContentFilterList[]=eng-US
 ContentFilterList[]=ger-DE
 ContentFilterList[]=dut-NL
 ContentFilterList[]=fre-FR
 ContentFilterList[]=esl-ES
 ContentFilterList[]=por-PT
 ContentFilterList[]=pol-PL
+
+AlphabetList[eng-US]=97-122
 
 # EnableUnusedLetters=true/false
 EnableUnusedLetters=false
