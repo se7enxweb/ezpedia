@@ -1,0 +1,51 @@
+name: Site
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: php -l (PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.3', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Syntax check of the eZpedia extensions
+        run: |
+          set -euo pipefail
+          exts="ezpedia wikidesign bcauthorconnect bcfetchxml wrapoperator str_replace changelog bccontentdiffnotifications bcsoapsearch nusoap nxc_social_networks"
+          fail=0; n=0
+          for e in $exts; do
+            while IFS= read -r -d '' f; do
+              n=$((n+1))
+              php -l "$f" > /dev/null || { echo "FAIL: $f"; fail=1; }
+            done < <(find "extension/$e" -name '*.php' -not -path '*/vendor/*' -print0)
+          done
+          echo "$n files checked"
+          exit $fail
+
+  composer:
+    name: composer validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --no-check-publish --no-check-all
