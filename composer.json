@@ -147,7 +147,8 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "6.0.x-dev"
+            "dev-main": "6.0.x-dev",
+            "dev-master": "6.0.x-dev"
         },
         "symfony-app-dir": "app",
         "symfony-bin-dir": "bin",

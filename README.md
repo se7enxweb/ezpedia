@@ -63,16 +63,17 @@ find settings -name '*.example' | while read -r f; do cp -n "$f" "${f%.example}"
 # 3. Download the newest matched pair: database dump + var package + manifest
 BASE=https://ezpedia.exponential.earth/download
 TS=$(curl -fsS "$BASE/" | grep -o 'ezpedia-mirror-manifest-[0-9]\{8\}-[0-9]\{4\}\.json' | sort -u | tail -n 1 | sed 's/^ezpedia-mirror-manifest-//; s/\.json$//')
-curl -fO "$BASE/ezpedia-mirror-manifest-$TS.json"
-curl -fO "$BASE/ezpedia_live-mirror-of-db-$TS.sql.gz"
-curl -fO "$BASE/ezpedia-var-$TS.tar.gz"
+mkdir -p ../ezpedia-download
+curl -fo "../ezpedia-download/ezpedia-mirror-manifest-$TS.json" "$BASE/ezpedia-mirror-manifest-$TS.json"
+curl -fo "../ezpedia-download/ezpedia_live-mirror-of-db-$TS.sql.gz" "$BASE/ezpedia_live-mirror-of-db-$TS.sql.gz"
+curl -fo "../ezpedia-download/ezpedia-var-$TS.tar.gz" "$BASE/ezpedia-var-$TS.tar.gz"
 
 # 4. Verify both files against the manifest (both lines must say OK)
-jq -r '.pair[] | "\(.sha256)  \(.file)"' "ezpedia-mirror-manifest-$TS.json" | sha256sum -c -
+(cd ../ezpedia-download && jq -r '.pair[] | "\(.sha256)  \(.file)"' "ezpedia-mirror-manifest-$TS.json" | sha256sum -c -)
 
 # 5. Import the database into an empty database ezpedia (user ezpedia) and unpack the storage files
-zcat "ezpedia_live-mirror-of-db-$TS.sql.gz" | mysql -u ezpedia -p ezpedia
-tar -xzf "ezpedia-var-$TS.tar.gz"
+zcat "../ezpedia-download/ezpedia_live-mirror-of-db-$TS.sql.gz" | mysql -u ezpedia -p ezpedia
+tar -xzf "../ezpedia-download/ezpedia-var-$TS.tar.gz"
 
 # 6. Permissions, admin password, autoloads, search index, caches
 chown -R www-data:www-data var
@@ -82,7 +83,9 @@ php bin/php/updatesearchindex.php --clean
 php bin/php/ezcache.php --clear-all
 ```
 
-Then open `https://<your host>/en/`. Every step is explained on the
+Run the commands of steps 5 and 6 as the web server user (or add
+`--allow-root-user` to the `php bin/php/...` commands when you run them as root).
+Then open `https://<your host>/en/`; `/admin` is the administration. Every step is explained on the
 installation guide, together with the database setup, the web server, cron
 jobs and a script that keeps a mirror up to date every day.
 
