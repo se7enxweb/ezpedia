@@ -1,0 +1,11 @@
+<?php /* #?ini charset="utf-8"?
+
+# After every share import, user and user group objects get eZpedia's default language (wiki.ini
+# [RegionalSettings] DefaultLanguage, eng-US) as their main, always-available translation: users registered on a
+# language site and objects imported from share otherwise keep another main language (2026-12-13).
+[CronjobPart-import_feed]
+Scripts[]
+Scripts[]=syndication_import.php
+Scripts[]=ezpedia_user_main_language.php
+
+*/ ?>

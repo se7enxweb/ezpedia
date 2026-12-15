@@ -1,0 +1,59 @@
+<?php /* #?ini charset="utf-8"?
+
+[DatabaseSettings]
+DatabaseImplementation=ezmysql
+Charset=
+SQLOutput=disabled
+
+[SiteSettings]
+SiteName=eZpedia
+LoginPage=embedded
+
+[SiteAccessSettings]
+RequireUserLogin=false
+ShowHiddenNodes=false
+
+[DesignSettings]
+# ezpedia2027 launch (2026-12-13, owner): the 2027 design is the default; SiteDesign=ezpedia (and the
+# design switch lines below removed) puts the classic design back.
+SiteDesign=ezpedia2027
+AdditionalSiteDesignList[]=ezpedia
+# Design switch: visitors may choose Classic (cookie ezpedia_design; /(design)/classic and /(design)/2027 on any
+# address choose and redirect, ezpediaDesignSwitch). The default 2027 page has no cookie.
+SwitchableDesigns[]
+SwitchableDesigns[]=ezpedia
+SwitchableDesignChain[ezpedia]=wiki;standard;base;plain_site
+SwitchableDesignLabel[ezpedia]=Classic
+SwitchableDesignLabel[ezpedia2027]=2027
+SwitchableDesignAlias[classic]=ezpedia
+SwitchableDesignAlias[2027]=ezpedia2027
+DesignSwitchCookie=ezpedia_design
+SwitchableDesignSidebar[ezpedia]=<div id="leftmenu-design">
+SwitchableDesignSidebar[ezpedia2027]=<nav id="leftmenu"
+DesignSwitchEdgeCacheControl=max-age=300, stale-while-revalidate=600
+AdditionalSiteDesignList[]=wiki
+# AdditionalSiteDesignList[]=standard
+AdditionalSiteDesignList[]=base
+AdditionalSiteDesignList[]=plain_site
+
+[RegionalSettings]
+# fin-FI siteaccess (added 2026-12-13): its own locale for dates and the interface translation;
+# untranslated articles fall back to English (eng-US).
+Locale=fin-FI
+ContentObjectLocale=fin-FI
+SiteLanguageList[]
+SiteLanguageList[]=fin-FI
+SiteLanguageList[]=eng-US
+TextTranslation=enabled
+[FileSettings]
+VarDir=var/plain_site
+
+[ContentSettings]
+TranslationList=fin-FI;eng-US
+# StaticCache=enabled
+
+[Event]
+Listeners[]=request/preinput@ezpediaDesignSwitch::preinput
+Listeners[]=response/output@ezpediaDesignSwitch::output
+
+*/ ?>

@@ -1,0 +1,68 @@
+<?php /* #?ini charset="utf-8"?
+# eZpedia mirror: global settings. Copy to settings/override/site.ini.append.php
+# and replace every example value (database, host name, e-mail addresses).
+# The siteaccess list, MatchOrder and the designs come from extension/ezpedia/settings.
+
+[DatabaseSettings]
+DatabaseImplementation=ezmysqli
+Server=localhost
+Port=3306
+User=ezpedia
+Password=choose-a-strong-password
+Database=ezpedia
+Charset=
+Socket=disabled
+
+[ExtensionSettings]
+# The same list and order as the live site. Templates of extensions earlier in the list win.
+# The live site also runs sevenx_valkey_cache, which needs a Valkey or Redis server; add it here if you have one.
+ActiveExtensions[]=ezoe
+ActiveExtensions[]=OWSimpleOperator
+ActiveExtensions[]=bcauthorconnect
+ActiveExtensions[]=bcsoapsearch
+ActiveExtensions[]=nxc_social_networks
+ActiveExtensions[]=changelog
+ActiveExtensions[]=nusoap
+ActiveExtensions[]=wikidesign
+ActiveExtensions[]=ezgmaplocation
+ActiveExtensions[]=ezjscore
+ActiveExtensions[]=str_replace
+ActiveExtensions[]=bccontentdiffnotifications
+ActiveExtensions[]=bcfetchxml
+ActiveExtensions[]=bcgooglesitemaps
+ActiveExtensions[]=ezpedia
+ActiveExtensions[]=wrapoperator
+ActiveExtensions[]=exp_request_shield
+ActiveExtensions[]=syndication
+ActiveExtensions[]=exp_sso
+ActiveExtensions[]=exp_share
+
+[SiteSettings]
+DefaultAccess=en
+SiteName=eZpedia mirror
+SiteURL=ezpedia.example.org
+
+[SiteAccessSettings]
+CheckValidity=false
+AvailableSiteAccessList[]=admin
+
+[ContentSettings]
+ViewCaching=enabled
+StaticCache=disabled
+
+[DebugSettings]
+DebugOutput=disabled
+
+[SearchSettings]
+DelayedIndexing=enabled
+
+[URLTranslator]
+TransformationGroup=urlalias_compat
+
+[RegionalSettings]
+TextTranslation=enabled
+
+[MailSettings]
+AdminEmail=webmaster@example.org
+EmailSender=noreply@example.org
+*/ ?>

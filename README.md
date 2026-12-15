@@ -1,81 +1,66 @@
 # eZpedia
 
-eZpedia is the community wiki of Exponential: documentation, tutorials, snippets
-and solutions for the Exponential CMS, written by its community since 2007. It
-runs on Exponential itself.
+eZpedia is the community wiki of Exponential: documentation, tutorials,
+snippets and solutions for the Exponential CMS, written by its community since
+2007. It runs on Exponential itself.
 
 - Live site: https://ezpedia.exponential.earth/
-- Mirror installation guide: https://ezpedia.exponential.earth/en/help/installation
+- Installation guide: https://ezpedia.exponential.earth/en/help/installation
 - Quick installation: https://ezpedia.exponential.earth/en/project/ezpedia_quick_installation
-- Downloads (daily database dump, var package and manifest): https://ezpedia.exponential.earth/download/
+- Downloads: https://ezpedia.exponential.earth/download/
 
-This repository holds the eZpedia-specific code: the site extensions with their
-designs, and safe example settings for a mirror. The upstream project tree it
-started from is described in [README.default.md](README.default.md).
+## What this repository is
 
-## What is in this repository
+This repository is the eZpedia installation, ready to run: the complete
+Exponential 6.0.15 site tree exactly as it is deployed for
+ezpedia.exponential.earth, with every eZpedia extension and design in
+`extension/`, the site's `composer.json` and `composer.lock`, and the site
+settings as `*.example` files.
 
-Everything a mirror needs lives under `ezpublish_legacy/`:
+What is **not** in it, on purpose:
+
+- `vendor/` and the extensions installed by Composer: `composer install` brings them back
+- `var/` (content storage, caches, logs): the storage files come from the daily var package
+- the database: it comes from the daily database dump
+- real settings: every password, key, host name and e-mail address is removed;
+  copy the `*.example` files and fill in your own values
+
+The eZpedia-specific code lives in:
 
 | Path | Contents |
 | --- | --- |
-| `ezpublish_legacy/extension/ezpedia` | The eZpedia extension: the 2027 design (`design/ezpedia2027`), the Classic design (`design/ezpedia`), wiki templates, classes, modules, translations, the mirror export scripts (`bin/shell/exportMirrorDB.sh`, `bin/shell/exportMirrorVar.sh`, `bin/php/exportmirror.php`), the eZpedia Book builder (`bin/php/book.php`, `bin/shell/book_build.sh`, `lib/book/composer.json`) |
-| `ezpublish_legacy/extension/wikidesign` | The base wiki design (`design/wiki`) |
-| `ezpublish_legacy/extension/bcauthorconnect` | Author contact forms |
-| `ezpublish_legacy/extension/bcfetchxml` | Template operator that fetches remote XML (recent activity feeds) |
-| `ezpublish_legacy/extension/wrapoperator` | Template operator `wrap` |
-| `ezpublish_legacy/settings/override/site.ini.append.php.example` | Global settings for a mirror |
-| `ezpublish_legacy/settings/siteaccess/en/site.ini.append.php.example` | The English siteaccess (2027 design, Classic switch) |
-| `ezpublish_legacy/settings/siteaccess/admin/site.ini.append.php.example` | The administration siteaccess |
+| `extension/ezpedia` | The site extension: the 2027 design (`design/ezpedia2027`, the default), the Classic design (`design/ezpedia`), classes, modules, translations, the siteaccess list and design settings (`settings/`), the mirror export scripts (`bin/shell/exportMirrorDB.sh`, `bin/shell/exportMirrorVar.sh`, `bin/php/exportmirror.php`) and the eZpedia Book builder (`bin/php/book.php`) |
+| `extension/wikidesign` | The wiki design both eZpedia designs build on |
+| `extension/bcauthorconnect`, `bcfetchxml`, `wrapoperator`, `str_replace`, `changelog`, `bccontentdiffnotifications`, `bcsoapsearch`, `nusoap`, `nxc_social_networks` | Further extensions the live site runs |
+| `settings/override/*.example`, `settings/siteaccess/*/*.example` | The site settings, without secrets |
 
-The example settings contain no secrets, host names or keys: replace every
-example value with your own. Real settings, `var/`, caches, logs and user data
-are never committed here.
-
-Extensions that are published as Composer packages are not copied here; a
-mirror installs them with Composer:
-
-- Included with Exponential 6.0.15: `ezoe`, `ezjscore`, `OWSimpleOperator`, `ezgmaplocation`
-- Added for eZpedia: `se7enxweb/changelog`, `se7enxweb/str_replace`,
-  `se7enxweb/syndication`, `se7enxweb/exp_share`, `se7enxweb/exp_sso`
-
-Other directories of this repository (older copies of third-party extensions
-and the upstream project files) are kept for history and are not needed for a
-mirror.
+The upstream README of the project this repository started from is kept as
+[README.default.md](README.default.md).
 
 ## Requirements
 
-- Exponential 6.0.15 (https://github.com/se7enxweb/exponential)
 - PHP 8.x, 8.0 up to and including 8.6, with mysqli, gd or imagick, intl,
-  mbstring, xml and zip, and Composer
-- MariaDB 10.6 or newer, or MySQL 8.0 or newer
-- A web server: Exponential Velocity, Apache or nginx
+  mbstring, xml and zip
+- Composer 2
+- MariaDB 10.6 or newer (the dumps are made with MariaDB 10.11), or MySQL 8.0 or newer
+- A web server that rewrites every request that is not a static file to
+  `index.php`: Exponential Velocity, Apache or nginx
 - curl, gzip, tar, sha256sum and jq
+- About 2 GB of free disk space
 
-## Setting up a mirror
-
-The full explanation of every step is the installation guide linked above.
-The commands, run from an empty working directory:
+## Quick start: run a mirror
 
 ```bash
-# 1. Exponential 6.0.15
-git clone https://github.com/se7enxweb/exponential.git ezpedia
+# 1. Get the installation and its libraries
+git clone https://github.com/se7enxweb/ezpedia.git ezpedia
 cd ezpedia
 composer install --no-dev
 
-# 2. The eZpedia extensions and example settings
-composer require --no-dev se7enxweb/changelog se7enxweb/str_replace se7enxweb/syndication se7enxweb/exp_share se7enxweb/exp_sso
-git clone --depth 1 https://github.com/se7enxweb/ezpedia.git ../ezpedia-source
-for e in ezpedia wikidesign bcauthorconnect bcfetchxml wrapoperator; do
-  cp -a ../ezpedia-source/ezpublish_legacy/extension/$e extension/
-done
-for f in override/site.ini.append.php siteaccess/en/site.ini.append.php siteaccess/admin/site.ini.append.php; do
-  mkdir -p settings/$(dirname $f)
-  cp ../ezpedia-source/ezpublish_legacy/settings/$f.example settings/$f
-done
-# edit settings/override/site.ini.append.php: database password, host name, e-mail addresses
+# 2. Settings: copy every example, then set your database and host name
+find settings -name '*.example' | while read -r f; do cp -n "$f" "${f%.example}"; done
+#    edit settings/override/site.ini.append.php: Password, SiteURL, AdminEmail, EmailSender
 
-# 3. The newest matched pair: database dump + var package + manifest
+# 3. Download the newest matched pair: database dump + var package + manifest
 BASE=https://ezpedia.exponential.earth/download
 TS=$(curl -fsS "$BASE/" | grep -o 'ezpedia-mirror-manifest-[0-9]\{8\}-[0-9]\{4\}\.json' | sort -u | tail -n 1 | sed 's/^ezpedia-mirror-manifest-//; s/\.json$//')
 curl -fO "$BASE/ezpedia-mirror-manifest-$TS.json"
@@ -85,7 +70,7 @@ curl -fO "$BASE/ezpedia-var-$TS.tar.gz"
 # 4. Verify both files against the manifest (both lines must say OK)
 jq -r '.pair[] | "\(.sha256)  \(.file)"' "ezpedia-mirror-manifest-$TS.json" | sha256sum -c -
 
-# 5. Import the database (an empty database ezpedia with a user ezpedia) and unpack the storage files
+# 5. Import the database into an empty database ezpedia (user ezpedia) and unpack the storage files
 zcat "ezpedia_live-mirror-of-db-$TS.sql.gz" | mysql -u ezpedia -p ezpedia
 tar -xzf "ezpedia-var-$TS.tar.gz"
 
@@ -97,7 +82,9 @@ php bin/php/updatesearchindex.php --clean
 php bin/php/ezcache.php --clear-all
 ```
 
-Then open `https://<your host>/en/`.
+Then open `https://<your host>/en/`. Every step is explained on the
+installation guide, together with the database setup, the web server, cron
+jobs and a script that keeps a mirror up to date every day.
 
 ## The daily mirror package
 
@@ -105,23 +92,22 @@ Every day at 23:40 Pacific time eZpedia publishes a matched pair built from one
 consistent database snapshot, and keeps the newest 30 pairs:
 
 - `ezpedia_live-mirror-of-db-YYYYMMDD-HHMM.sql.gz`: the database dump, scrubbed
-  of personal data and secrets (anonymous user names, no e-mail addresses,
+  of personal data and secrets (anonymous user names; no e-mail addresses,
   password hashes, sessions, keys or private messages)
 - `ezpedia-var-YYYYMMDD-HHMM.tar.gz`: exactly the storage files the dump refers
   to, under `var/plain_site/storage`
 - `ezpedia-mirror-manifest-YYYYMMDD-HHMM.json`: the consistency point, row
   counts and the SHA-256 checksum of both files; written last
 
-Never mix files with different timestamps. The search index and the site
-settings are not part of the package. The export scripts that build the pair
-are in `ezpublish_legacy/extension/ezpedia/bin/`.
+Never mix files with different timestamps. The search index is not part of the
+package; step 6 builds it.
 
 ## License
 
 - Code: GNU General Public License, version 2 or (at your option) any later
-  version (GPLv2+). See [LICENSE](LICENSE).
-- Content (the wiki articles in the database dump and the storage files): GNU
-  Free Documentation License, version 1.3 or any later version (GFDL v1.3 or
-  later). Copyright is assigned to the Exponential Foundation. A mirror must
-  keep these license and copyright notices. See
-  https://ezpedia.exponential.earth/en/about/license
+  version (GPLv2+). See [LICENSE](LICENSE); the Exponential copyright notices
+  are in [LICENSE.md](LICENSE.md) and [COPYRIGHT.md](COPYRIGHT.md).
+- Content (the articles in the database dump and the storage files): GNU Free
+  Documentation License, version 1.3 or any later version (GFDL v1.3 or later).
+  Copyright is assigned to the Exponential Foundation. A mirror must keep these
+  license and copyright notices. See https://ezpedia.exponential.earth/en/about/license

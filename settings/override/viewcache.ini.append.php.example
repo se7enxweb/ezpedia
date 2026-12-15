@@ -1,0 +1,57 @@
+<?php /* #?ini charset="utf-8"?
+
+# The recent-changes lists (2026-12-13, owner): the front page (IndexPage = node 4408, object 59 ez/main_page, with the
+# updatedarticles and updateddiscussions boxes; object 1 is the root node 2), /updated (56188), /new (56196) and /discussion (56310) list content from the whole site, so the view cache of
+# those pages is cleared whenever an object of a listed class is published, wherever it is. The default clearing
+# (object, parent, relating, keyword) stays: no ClearCacheMethod is set. Enabled here for every siteaccess, the admin
+# ones included, since the siteaccess an editor publishes from is the one whose settings decide.
+[ViewCacheSettings]
+SmartCacheClear=enabled
+
+# An article also clears every wiki_namespace above it (up to 3 levels): a namespace page lists its articles,
+# also when the article sits below another article (the kernel's default clearing reaches the direct parent only).
+[wiki_article]
+DependentClassIdentifier[]
+DependentClassIdentifier[]=wiki_namespace
+MaxParents=3
+AdditionalObjectIDs[]
+AdditionalObjectIDs[]=1
+AdditionalObjectIDs[]=59
+AdditionalObjectIDs[]=56188
+AdditionalObjectIDs[]=56196
+
+[wiki_namespace]
+AdditionalObjectIDs[]
+AdditionalObjectIDs[]=1
+AdditionalObjectIDs[]=59
+AdditionalObjectIDs[]=56188
+AdditionalObjectIDs[]=56196
+
+[folder]
+AdditionalObjectIDs[]
+AdditionalObjectIDs[]=1
+AdditionalObjectIDs[]=59
+AdditionalObjectIDs[]=56188
+AdditionalObjectIDs[]=56196
+
+[forum]
+AdditionalObjectIDs[]
+AdditionalObjectIDs[]=1
+AdditionalObjectIDs[]=59
+AdditionalObjectIDs[]=56196
+AdditionalObjectIDs[]=56310
+
+[forum_topic]
+AdditionalObjectIDs[]
+AdditionalObjectIDs[]=1
+AdditionalObjectIDs[]=59
+AdditionalObjectIDs[]=56196
+AdditionalObjectIDs[]=56310
+
+[forum_reply]
+AdditionalObjectIDs[]
+AdditionalObjectIDs[]=1
+AdditionalObjectIDs[]=59
+AdditionalObjectIDs[]=56196
+AdditionalObjectIDs[]=56310
+*/ ?>

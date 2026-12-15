@@ -1,0 +1,9 @@
+<?php /* #?ini charset="utf-8"?
+
+[ImportSettings]
+# eZpedia retired eng-GB on 2026-12-13: objects imported from share (users, user groups) are stored in eng-US,
+# and no language the exporting site has is created here again.
+LanguageMap[eng-GB]=eng-US
+MissingLanguage=eng-US
+
+*/ ?>

@@ -1,38 +1,62 @@
-# .svn dirs of git
-.git/
-# .svn dirs of subversion
-.svn/
-# desktop services store file on mac os x
-\.DS_Store
-# jedit backup files
-\#*#
-# emacs backup files
-*~
-# vi backup files
-*.swp
-# jedit marker files
-\.*.marks
-# unix user trash dirs
-.Trash-*/
-# merge conflict files
-*\.orig
-# phpstorm project files
-.idea
-#eclipse stuff
-\.project
-\.buildpath
-.settings/
+/var/autoload/
+/var/cache/
+/var/*/cache/
+/var/*_site/
+/var/log/
+/var/*/log/
+/var/storage/
+/var/vc/
+/var/test*
+*.DS_Store
+/.project
+/.idea/
+/nbproject/
+/bin/linux/ezlupdate
+/bin/win32
+/vendor
+# Development tools of make devtools (composer.dev.json) and their caches
+/.devtools/
+# The PHPUnit workflow builds these per run from composer.json and resolves them
+# fresh; a committed copy froze every package and broke CI at each repin.
+/composer.ci-phpunit.json
+/composer.ci-phpunit.lock
+/coverage
+/ai/
 
-### eZp related //start
-ezpublish_legacy/var
-ezpublish_legacy/extension/ezpedia/settings/settings/override/site.ini
-ezpublish_legacy/extension/ezpedia/settings/settings/override/solr.ini
-ezpublish_legacy/extension/ezpedia/settings/settings/override/nxcsocialnetworks.ini
-ezpublish_legacy/extension/ezfind/java/logs
-ezpublish_legacy/extension/ezpedia/sql/ezpedia.dump.auto.sql
-ezpublish_legacy/extension/ezpedia/sql/ezpedia.dump.auto.sql.tar.gz
-ezpublish_legacy/sitemap_en.xml
-ezpublish_legacy/download
-ezpublish_legacy/extension/nxc_social_networks
-ezpublish_legacy/extension/nxc_social_networks/classes
-### eZp related //end
+.aider*
+dist/
+
+# Machine settings, like the EXP_ENV environment name (see config.env.php.example)
+/config.env.php
+# The audit keys an installation generates for itself (expAuditKeys): secret, and different on every installation
+/settings/override/audit.ini.append.php
+
+# Private working notes in the root, never part of the project
+/qbix.md
+/qbix-settings.md
+/var/*/secrets/
+__pycache__/
+*.pyc
+
+# The database password of the docker/compose.*.yml examples
+/docker/db_password.txt
+
+# eZpedia mirror: real settings, data and generated files are never committed;
+# only the *.example settings are.
+/var/
+/static
+/sitemap*.xml
+/download/
+/tmp/
+/settings/override/*
+!/settings/override/*.example
+/settings/siteaccess/*/*
+!/settings/siteaccess/*/*.example
+/extension/ezpedia/settings/settings/
+/extension/ezpedia/lib/book/vendor/
+*.before-*
+*.bak
+*.bak-*
+bak_*
+*~
+.env
