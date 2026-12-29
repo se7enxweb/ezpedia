@@ -7,6 +7,17 @@ Disallow: /content/tipafriend/
 Disallow: /Content/Tipafriend/
 Disallow: /layout/set/print/
 Disallow: /Layout/Set/Print/
+# 2026-12-22: language switches (redirects only), alternative layouts and big list page sizes: nothing to index
+Disallow: /switchlanguage/
+Disallow: /*/switchlanguage/
+Disallow: /layout/set/
+Disallow: /*/layout/set/
+Disallow: /*(limit)/100
+Disallow: /*(limit)/250
+Disallow: /*(limit)/500
+Disallow: /*%28limit%29/100
+Disallow: /*%28limit%29/250
+Disallow: /*%28limit%29/500
 Disallow: /media/
 Disallow: /Media/
 Disallow: /ezinfo/
