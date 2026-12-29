@@ -7,13 +7,14 @@
    Decorative: aria-hidden and focusable="false"; the namespace name next to it is what a screen reader reads. *}
 {def $nsi_key=cond( is_set( $key ), $key|downcase, '' )
      $nsi_known=array( 'updated', 'exp', 'platform', 'discussion', 'learning', 'solution', 'snippet', 'snippets_for_ez_publish_3',
-                       'project', 'ez', 'people', 'minutes', 'about', 'new', 'help' )}
+                       'project', 'ez', 'people', 'minutes', 'about', 'new', 'help', 'basic' )}
 {if $nsi_known|contains( $nsi_key )|not}{set $nsi_key='default'}{/if}
 <span class="ezp-nsi ezp-nsi-{$nsi_key}" aria-hidden="true"><svg class="ezp-nsi-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 {switch match=$nsi_key}
 {case match='updated'}<path d="M20 11a8 8 0 0 0-14.4-4.6L4 8"/><path d="M4 3.5V8h4.5"/><path d="M4 13a8 8 0 0 0 14.4 4.6L20 16"/><path d="M20 20.5V16h-4.5"/>{/case}
 {case match='exp'}<rect x="3" y="3" width="12" height="12" rx="1.5"/><rect class="ezp-nsi-fill" x="9" y="9" width="12" height="12" rx="1.5"/>{/case}
 {case match='platform'}<path class="ezp-nsi-fill" d="m12 2.5 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>{/case}
+{case match='basic'}<path class="ezp-nsi-fill" d="m12 2.5 8.5 4.75L12 12 3.5 7.25z"/><path d="M3.5 7.25v9.5L12 21.5l8.5-4.75v-9.5"/><path d="M12 12v9.5"/>{/case}
 {case match='discussion'}<path d="M4 3.5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-3.5 3v-3H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z"/><path class="ezp-nsi-fill" d="M19 8.5h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1.5v3L15 17.5h-2a2 2 0 0 1-2-2v-1"/>{/case}
 {case match='learning'}<path class="ezp-nsi-fill" d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/>{/case}
 {case match='solution'}<path class="ezp-nsi-fill" d="M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.1.9 1.8v.5h6V16c0-.7.3-1.3.9-1.8A6.5 6.5 0 0 0 12 2.5z"/><path d="M9.5 19.5h5"/><path d="M10.5 22h3"/>{/case}

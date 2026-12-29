@@ -6,6 +6,7 @@
     --ezp-ns-updated: #0ca678;
     --ezp-ns-exp: #f05a28;
     --ezp-ns-platform: #4263eb;
+    --ezp-ns-basic: #4a6fa5;
     --ezp-ns-discussion: #1c7ed6;
     --ezp-ns-learning: #7048e8;
     --ezp-ns-solution: #f59f00;
@@ -29,6 +30,7 @@
 .ezp-nsi-updated { --ezp-nsi-c: var(--ezp-ns-updated); }
 .ezp-nsi-exp { --ezp-nsi-c: var(--ezp-ns-exp); }
 .ezp-nsi-platform { --ezp-nsi-c: var(--ezp-ns-platform); }
+.ezp-nsi-basic { --ezp-nsi-c: var(--ezp-ns-basic); }
 .ezp-nsi-discussion { --ezp-nsi-c: var(--ezp-ns-discussion); }
 .ezp-nsi-learning { --ezp-nsi-c: var(--ezp-ns-learning); }
 .ezp-nsi-solution { --ezp-nsi-c: var(--ezp-ns-solution); }

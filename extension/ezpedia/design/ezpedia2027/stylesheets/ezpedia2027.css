@@ -328,6 +328,7 @@ html[data-theme="dark"] .ezp-icon-moon { display: none; }
     --ezp-ns-updated: #0ca678;
     --ezp-ns-exp: #f05a28;
     --ezp-ns-platform: #4263eb;
+    --ezp-ns-basic: #4a6fa5;
     --ezp-ns-discussion: #1c7ed6;
     --ezp-ns-learning: #7048e8;
     --ezp-ns-solution: #f59f00;
@@ -356,6 +357,7 @@ html[data-theme="dark"] {
     --ezp-ns-updated: #20c997;
     --ezp-ns-exp: #ff7043;
     --ezp-ns-platform: #5c7cfa;
+    --ezp-ns-basic: #7d9fd3;
     --ezp-ns-discussion: #339af0;
     --ezp-ns-learning: #845ef7;
     --ezp-ns-solution: #fab005;
@@ -385,6 +387,7 @@ html[data-theme="dark"] {
         --ezp-ns-updated: #20c997;
         --ezp-ns-exp: #ff7043;
         --ezp-ns-platform: #5c7cfa;
+        --ezp-ns-basic: #7d9fd3;
         --ezp-ns-discussion: #339af0;
         --ezp-ns-learning: #845ef7;
         --ezp-ns-solution: #fab005;
@@ -413,6 +416,7 @@ html[data-theme="dark"] {
 .ezp-nsi-updated { --ezp-nsi-c: var(--ezp-ns-updated); }
 .ezp-nsi-exp { --ezp-nsi-c: var(--ezp-ns-exp); }
 .ezp-nsi-platform { --ezp-nsi-c: var(--ezp-ns-platform); }
+.ezp-nsi-basic { --ezp-nsi-c: var(--ezp-ns-basic); }
 .ezp-nsi-discussion { --ezp-nsi-c: var(--ezp-ns-discussion); }
 .ezp-nsi-learning { --ezp-nsi-c: var(--ezp-ns-learning); }
 .ezp-nsi-solution { --ezp-nsi-c: var(--ezp-ns-solution); }
