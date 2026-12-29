@@ -23,3 +23,46 @@ if ( $mainHost !== '' )
 }
 
 include 'extension/bcgooglesitemaps/cronjobs/generate.php';
+
+// The main page (node 4408) as its canonical link names it (parts/canonical.tpl): / in English and /de, /fr ... in the
+// other languages, instead of its article address
+$sitemapNode = eZContentObjectTreeNode::fetch( 4408 );
+$sitemapINI = eZINI::instance( 'bcgooglesitemaps.ini' );
+$sitemapFile = $sitemapINI->variable( 'BCGoogleSitemapSettings', 'Path' ) . '/' .
+               $sitemapINI->variable( 'BCGoogleSitemapSettings', 'Filename' ) . '_en' .
+               $sitemapINI->variable( 'BCGoogleSitemapSettings', 'Filesuffix' );
+$sitemapDom = new DOMDocument();
+if ( $mainHost !== '' && $sitemapNode && is_file( $sitemapFile ) && @$sitemapDom->load( $sitemapFile ) )
+{
+    $sitemapFronts = array();
+    $sitemapArticle = '';
+    foreach ( ezpediaTranslationTabs::forNode( $sitemapNode ) as $sitemapTab )
+    {
+        if ( !$sitemapTab['direct'] )
+            continue;
+        list( , $sitemapPrefix, $sitemapPath ) = explode( '/', $sitemapTab['url'], 3 );
+        $sitemapEnglish = $sitemapTab['locale'] === 'eng-US';
+        if ( $sitemapEnglish )
+            $sitemapArticle = "https://$mainHost/$sitemapPath";
+        else
+            $sitemapFronts[] = "https://$mainHost/$sitemapPrefix";
+    }
+    foreach ( iterator_to_array( $sitemapDom->getElementsByTagName( 'loc' ) ) as $sitemapLoc )
+    {
+        if ( $sitemapArticle === '' || $sitemapLoc->textContent !== $sitemapArticle )
+            continue;
+        $sitemapLoc->textContent = "https://$mainHost/";
+        $sitemapEntry = $sitemapLoc->parentNode;
+        foreach ( array_reverse( $sitemapFronts ) as $sitemapFront )
+        {
+            $sitemapCopy = $sitemapEntry->cloneNode( true );
+            $sitemapCopy->getElementsByTagName( 'loc' )->item( 0 )->textContent = $sitemapFront;
+            $sitemapEntry->parentNode->insertBefore( $sitemapCopy, $sitemapEntry->nextSibling );
+        }
+        // written beside it and moved, so nobody reads half a file
+        $sitemapDom->save( $sitemapFile . '.new' );
+        rename( $sitemapFile . '.new', $sitemapFile );
+        eZClusterFileHandler::instance()->fileStore( $sitemapFile, 'sitemap', false, 'text/xml' );
+        break;
+    }
+}
