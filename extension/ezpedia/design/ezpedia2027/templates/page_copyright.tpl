@@ -10,7 +10,7 @@
 </nav>
 <div class="ezp-colophon">
     <p>{'Article provided by'|i18n( 'design/ezpedia2027' )} <a href={"/"|ezurl}>eZpedia</a>, {'the community wiki of Exponential'|i18n( 'design/ezpedia2027' )}.</p>
-    <p><a href={"/about/disclaimer"|ezurl}>{'All text is available under the terms of the GNU Free Documentation License v1.3 or later'|i18n( 'design/ezpedia2027' )}</a></p>
+    <p><a href={"/about/disclaimer"|ezurl}>{'All text is available under the terms of the GNU Free Documentation License v1.3 or later'|i18n( 'design/ezpedia2027' )}</a> &middot; <a href={"/about/privacy"|ezurl}>{'Privacy'|i18n( 'design/ezpedia2027' )}</a> &middot; <a href="#cookie-settings">{'Cookie settings'|i18n( 'design/ezpedia2027' )}</a></p>
     <p>{'Powered by'|i18n( 'design/ezpedia2027' )} <a href="https://exponential.earth/">Exponential</a> {$site.version|wash} &middot; {'Hosted by'|i18n( 'design/ezpedia2027' )} <a href="https://se7enx.com/">7x</a></p>
     <p class="ezp-copyright">{'Copyright'|i18n( 'design/ezpedia2027' )} &copy; 1998 - 2026 Exponential Foundation. {'Licensed under the GNU Free Documentation License v1.3 or later.'|i18n( 'design/ezpedia2027' )}</p>
 </div>

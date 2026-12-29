@@ -6,6 +6,66 @@
 <context>
     <name>design/ezpedia2027</name>
     <message>
+        <source>Cookie settings</source>
+        <translation>Cookie-Einstellungen</translation>
+    </message>
+    <message>
+        <source>Cookies on this website</source>
+        <translation>Cookies auf dieser Website</translation>
+    </message>
+    <message>
+        <source>Close without changes</source>
+        <translation>Ohne Änderungen schließen</translation>
+    </message>
+    <message>
+        <source>This website stores what it needs to work, such as a session cookie when you sign in and the classic design if you choose it. Only if you agree, it also uses Google Analytics to count visits and loads the Scarf usage pixel; until then nothing is loaded from Google or Scarf. Your choice is kept in a cookie for 6 months, and you can change it at any time under "Cookie settings" at the foot of every page. Details are on the page %policy_link.</source>
+        <translation>Diese Website speichert, was sie zum Funktionieren braucht, etwa ein Sitzungs-Cookie bei der Anmeldung und das klassische Design, wenn Sie es wählen. Nur wenn Sie zustimmen, nutzt sie außerdem Google Analytics, um Besuche zu zählen, und lädt das Scarf-Nutzungspixel; bis dahin wird nichts von Google oder Scarf geladen. Ihre Wahl wird 6 Monate in einem Cookie gespeichert, und Sie können sie jederzeit unter „Cookie-Einstellungen“ am Fuß jeder Seite ändern. Einzelheiten stehen auf der Seite %policy_link.</translation>
+    </message>
+    <message>
+        <source>Reject all</source>
+        <translation>Alle ablehnen</translation>
+    </message>
+    <message>
+        <source>Accept all</source>
+        <translation>Alle akzeptieren</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Einstellungen</translation>
+    </message>
+    <message>
+        <source>Strictly necessary</source>
+        <translation>Unbedingt erforderlich</translation>
+    </message>
+    <message>
+        <source>Always on</source>
+        <translation>Immer aktiv</translation>
+    </message>
+    <message>
+        <source>The session cookie for signing in and for forms, the cookie that keeps the classic design when you choose it, and the cookie that keeps this choice. They stay on because the website needs them; you can delete them in your browser settings at any time.</source>
+        <translation>Das Sitzungs-Cookie für die Anmeldung und für Formulare, das Cookie, das das klassische Design speichert, wenn Sie es wählen, und das Cookie, das diese Wahl speichert. Sie bleiben aktiv, weil die Website sie braucht; Sie können sie jederzeit in den Einstellungen Ihres Browsers löschen.</translation>
+    </message>
+    <message>
+        <source>Statistics (Google Analytics, Scarf)</source>
+        <translation>Statistik (Google Analytics, Scarf)</translation>
+    </message>
+    <message>
+        <source>Google Analytics counts visits and shows us which pages are read: the pages you open, the page you came from, your browser, device and screen size, and your approximate location derived from your IP address. Google processes the data for us and may transfer it to the USA. It sets the cookies _ga and _ga_* for up to 2 years.</source>
+        <translation>Google Analytics zählt Besuche und zeigt uns, welche Seiten gelesen werden: die Seiten, die Sie öffnen, die Seite, von der Sie kommen, Ihren Browser, Ihr Gerät und Ihre Bildschirmgröße sowie Ihren ungefähren Standort, abgeleitet aus Ihrer IP-Adresse. Google verarbeitet die Daten für uns und kann sie in die USA übermitteln. Es setzt die Cookies _ga und _ga_* für bis zu 2 Jahre.</translation>
+    </message>
+    <message>
+        <source>Scarf (Scarf Systems, Inc., USA) receives one image request per page with your IP address, browser user agent and the page you came from, and gives us aggregate statistics about the use of Exponential and eZpedia and the companies that use them. It sets no cookie. Both are off until you turn them on; when you turn them off again, neither is loaded and the Google cookies are deleted.</source>
+        <translation>Scarf (Scarf Systems, Inc., USA) erhält pro Seite eine Bildanfrage mit Ihrer IP-Adresse, dem User-Agent Ihres Browsers und der Seite, von der Sie kommen, und liefert uns zusammengefasste Statistiken über die Nutzung von Exponential und eZpedia und die Firmen, die sie nutzen. Es setzt kein Cookie. Beides ist aus, bis Sie es einschalten; schalten Sie es wieder aus, wird keines von beiden mehr geladen und die Google-Cookies werden gelöscht.</translation>
+    </message>
+    <message>
+        <source>Save my choice</source>
+        <translation>Meine Wahl speichern</translation>
+    </message>
+    <message>
+        <source>Privacy</source>
+        <translation>Datenschutz</translation>
+    </message>
+    <message>
         <source>%n unread</source>
         <translation>%n ungelesen</translation>
     </message>

@@ -225,6 +225,12 @@ if(u&&!/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.user
         {include uri="design:page_copyright.tpl"}
     </footer>
 
+    {* Scarf usage pixel (owner 2026-12-16), only with the visitor's consent to statistics: the image sits inert
+       in a <template> (its content is never requested); javascript/exp-statistics-consent.js copies it into the
+       page once, when the cookie banner's "Statistics (Google Analytics, Scarf)" is accepted. No cookie of our
+       own. Scarf Systems, Inc. receives the IP address, user agent and referrer (see /about/privacy). *}
+    <template id="exp-scarf-pixel"><img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=869297bb-1dda-405a-a9e2-5536a4422dde" alt="" /></template>
+
 </div>
 
 {* the design's script, at the end of the page so it never holds up the first paint *}
@@ -232,30 +238,11 @@ if(u&&!/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.user
 
 <!--DEBUG_REPORT-->
 
-{* Google Analytics (perf 2026-12-13): the tag is loaded at the visitor's first interaction, or 6 s after the load
-   event when the browser is idle, whichever comes first; it never holds up the load event or the first paint.
-   The dataLayer and the config are queued at once, so nothing is lost. *}
-<script>
-{literal}
-(function (w, d) {
-  w.dataLayer = w.dataLayer || [];
-  w.gtag = function () { w.dataLayer.push(arguments); };
-  w.gtag('js', new Date());
-  w.gtag('config', 'G-V57ZKYER4K');
-  var done = false, evs = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
-  function go() {
-    if (done) { return; } done = true;
-    evs.forEach(function (e) { w.removeEventListener(e, go, true); });
-    var s = d.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-V57ZKYER4K';
-    d.head.appendChild(s);
-  }
-  evs.forEach(function (e) { w.addEventListener(e, go, { capture: true, passive: true, once: true }); });
-  function idle() { if (w.requestIdleCallback) { w.requestIdleCallback(go, { timeout: 4000 }); } else { setTimeout(go, 2500); } }
-  // without an interaction: 6 s after load, when the browser is idle (outside the page's own start-up work)
-  function later() { setTimeout(idle, 6000); }
-  if (d.readyState === 'complete') { later(); } else { w.addEventListener('load', later); }
-})(window, document);
-{/literal}
-</script>
+{* Google Analytics (owner 2026-12-16): only with the visitor's consent. Google's tag and its configuration sit
+   inert in a <template>; javascript/exp-statistics-consent.js starts them once the cookie banner's "Statistics
+   (Google Analytics, Scarf)" is accepted (now or by the stored choice). Before a choice, after "Reject all" or
+   a withdrawal nothing is loaded from Google. *}
+<template id="exp-deferred-gtag"><script async src="https://www.googletagmanager.com/gtag/js?id=G-V57ZKYER4K"></script><script>{literal}window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-V57ZKYER4K');{/literal}</script></template>
+{include uri="design:ezpedia/cookie_consent.tpl"}
 </body>
 </html>

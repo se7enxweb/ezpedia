@@ -183,21 +183,22 @@ ui_component: {$ui_component}
         {include uri="design:page_copyright.tpl"}
     </div>
 
+    {* Scarf usage pixel (owner 2026-12-16), only with the visitor's consent to statistics: the image sits inert
+       in a <template> (its content is never requested); javascript/exp-statistics-consent.js copies it into the
+       page once, when the cookie banner's "Statistics (Google Analytics, Scarf)" is accepted. No cookie of our
+       own. Scarf Systems, Inc. receives the IP address, user agent and referrer (see /about/privacy). *}
+    <template id="exp-scarf-pixel"><img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=869297bb-1dda-405a-a9e2-5536a4422dde" alt="" /></template>
+
 </div>{* id="allcontent" *}
 
 <!--DEBUG_REPORT-->
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-V57ZKYER4K"></script>
-<script>
-{literal}
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-V57ZKYER4K');
-{/literal}
-</script>
+{* Google Analytics (owner 2026-12-16): only with the visitor's consent. Google's tag and its configuration sit
+   inert in a <template>; javascript/exp-statistics-consent.js starts them once the cookie banner's "Statistics
+   (Google Analytics, Scarf)" is accepted (now or by the stored choice). Before a choice, after "Reject all" or
+   a withdrawal nothing is loaded from Google. *}
+<template id="exp-deferred-gtag"><script async src="https://www.googletagmanager.com/gtag/js?id=G-V57ZKYER4K"></script><script>{literal}window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-V57ZKYER4K');{/literal}</script></template>
+{include uri="design:ezpedia/cookie_consent.tpl"}
 
 </body>
 </html>
