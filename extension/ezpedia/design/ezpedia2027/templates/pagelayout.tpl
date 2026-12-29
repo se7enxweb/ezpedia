@@ -34,9 +34,9 @@ if(u&&!/bot|crawl|spider|slurp|headless|lighthouse|preview/i.test(navigator.user
 })(document,window);{/literal}</script>
 
 {include uri="design:page_head.tpl"}
-{* the one address of this page for search engines (parts/canonical.tpl); not on the main page, on further pages of
-   a list and on other views *}
-{if and( is_set( $module_result.node_id ), is_set( $module_result.content_info.viewmode ), $module_result.node_id|ne( 4408 ) )}
+{* the one address of this page for search engines (parts/canonical.tpl); not on further pages of a list and on
+   other views *}
+{if and( is_set( $module_result.node_id ), is_set( $module_result.content_info.viewmode ) )}
 {if and( $module_result.content_info.viewmode|eq( 'full' ), first_set( $module_result.view_parameters.offset, 0 )|not )}
 {include uri="design:parts/canonical.tpl" node_id=$module_result.node_id}
 {/if}

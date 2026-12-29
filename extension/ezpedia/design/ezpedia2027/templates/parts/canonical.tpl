@@ -2,6 +2,7 @@
    other host names, and in the languages it has no translation for). The canonical link names the one that counts:
    the translation of this language site, else the English one, else the first; English without /en, as sitemap.xml
    lists it. The alternate links name the other translations. Full views only, no further pages of a list.
+   The main page is / in English and /de, /fr ... in the other languages.
    The host is wiki.ini [MainAddress] Host, at whichever name the page is read; empty: site.ini SiteURL.
    Parameters: node_id. *}
 {def $cn_host=ezini( 'MainAddress', 'Host', 'wiki.ini' )
@@ -15,6 +16,7 @@
 {if $cn_node}
 {foreach ezpedia_translation_urls( $cn_node ) as $cn_tab}{if $cn_tab.direct}
 {set $cn_url=concat( $cn_base, cond( eq( $cn_tab.locale, 'eng-US' ), $cn_tab.url|extract( 3 ), $cn_tab.url ) )}
+{if eq( $node_id, 4408 )}{set $cn_url=concat( $cn_base, '/', cond( eq( $cn_tab.locale, 'eng-US' ), '', $cn_tab.url|explode( '/' ).1 ) )}{/if}
 {set $cn_links=$cn_links|append( hash( 'lang', $cn_tab.http_locale, 'url', $cn_url ) )}
 {if $cn_tab.current}{set $cn_this=$cn_url}{/if}
 {if eq( $cn_tab.locale, 'eng-US' )}{set $cn_eng=$cn_url}{/if}
