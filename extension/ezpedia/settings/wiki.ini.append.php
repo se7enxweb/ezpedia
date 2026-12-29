@@ -1,5 +1,11 @@
 <?php /*
 
+[MainAddress]
+# The host search engines are told to list (owner 2026-12-29): the canonical and alternate links of every page
+# (parts/canonical.tpl) and the addresses in sitemap.xml (cronjob part ezpediasitemap). The wiki answers in full on its
+# other names too; nothing redirects, and the links, sign-in and mails do not read this. Empty: site.ini SiteURL.
+Host=ezpedia.exponential.earth
+
 [RegionalSettings]
 # eng-US is the language of the en siteaccess (2026-12-13); British English was retired the same day.
 DefaultLanguage=eng-US

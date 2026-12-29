@@ -41,6 +41,11 @@ Scripts[]=removeunactivatedusers.php
 Scripts[]
 Scripts[]=generate.php
 
+# sitemap.xml with the addresses of the main host (wiki.ini [MainAddress] Host), 2026-12-29: instead of googlesitemaps
+[CronjobPart-ezpediasitemap]
+Scripts[]
+Scripts[]=ezpediasitemap.php
+
 # the main page's "Ecosystem" block: fetch the ecosystem news and blog feeds into a cache file (2026-12-13)
 [CronjobPart-ecosystemfeeds]
 Scripts[]

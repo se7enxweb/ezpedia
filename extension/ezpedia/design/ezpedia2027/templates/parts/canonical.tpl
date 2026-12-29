@@ -2,8 +2,10 @@
    other host names, and in the languages it has no translation for). The canonical link names the one that counts:
    the translation of this language site, else the English one, else the first; English without /en, as sitemap.xml
    lists it. The alternate links name the other translations. Full views only, no further pages of a list.
+   The host is wiki.ini [MainAddress] Host, at whichever name the page is read; empty: site.ini SiteURL.
    Parameters: node_id. *}
-{def $cn_base=concat( 'https://', ezini( 'SiteSettings', 'SiteURL' ) )
+{def $cn_host=ezini( 'MainAddress', 'Host', 'wiki.ini' )
+     $cn_base=concat( 'https://', cond( $cn_host, $cn_host, ezini( 'SiteSettings', 'SiteURL' ) ) )
      $cn_node=fetch( 'content', 'node', hash( 'node_id', $node_id ) )
      $cn_links=array()
      $cn_url=''
@@ -28,4 +30,4 @@
 {/if}
 {/if}
 {/if}
-{undef $cn_base $cn_node $cn_links $cn_url $cn_this $cn_eng $cn_first}
+{undef $cn_host $cn_base $cn_node $cn_links $cn_url $cn_this $cn_eng $cn_first}

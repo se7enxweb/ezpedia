@@ -14,4 +14,4 @@ Disallow: /Ezinfo/
 Disallow: /test-area/
 Disallow: /Test-Area/
 
-Sitemap: https://ezpedia.se7enx.com/sitemap.xml
+Sitemap: https://ezpedia.exponential.earth/sitemap.xml
